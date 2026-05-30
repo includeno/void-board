@@ -1,0 +1,18 @@
+{
+  "name": "netviz-drawio-pen",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "netviz-format": "./bin/netviz-format.js"
+  },
+  "scripts": {
+    "dev": "node ./scripts/serve-web.js",
+    "validate": "node ./bin/netviz-format.js validate ./examples/basic.netviz.json",
+    "test": "node ./tests/run-tests.js",
+    "mcp": "node ./mcp/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

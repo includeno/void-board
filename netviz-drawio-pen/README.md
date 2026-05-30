@@ -1,0 +1,20 @@
+# Netviz Drawio Pen
+
+Netviz Drawio Pen is a small implementation workspace for the PRD in
+`docs/netviz_drawio_pen_prd.md`.
+
+It keeps Netviz snapshot JSON as the source of truth and exposes the same
+conversion primitives through a browser page, a CLI, and an MCP server.
+
+## Version
+
+Current release: `0.0.1`
+
+Version history and release rules are tracked in `docs/version.md`.
+
+## Planned Entrypoints
+
+- Web page: `apps/web/index.html`
+- CLI: `bin/netviz-format.js`
+- MCP server: `mcp/server.js`
+
