@@ -44,7 +44,7 @@ export function addUnsupported(report, objectId, reason, fallback) {
 }
 
 export function normalizeSnapshot(input, options = {}) {
-  const report = options.report ?? createReport("netviz", "netviz");
+  const report = options.report ?? createReport("topoboard", "topoboard");
   const source = isObject(input) ? input : {};
   const rawNodes = Array.isArray(source.nodes) ? source.nodes : [];
   const rawEdges = Array.isArray(source.edges) ? source.edges : [];

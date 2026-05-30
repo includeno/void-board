@@ -1,21 +1,21 @@
-# Netviz Drawio Pen
+# TopoBoard
 
-Netviz Drawio Pen is a small implementation workspace for the PRD in
-`docs/netviz_drawio_pen_prd.md`.
+TopoBoard is a small implementation workspace for the PRD in
+`docs/topoboard_prd.md`.
 
-It keeps Netviz snapshot JSON as the source of truth and exposes the same
+It keeps TopoBoard snapshot JSON as the source of truth and exposes the same
 conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.12`
+Current release: `0.0.13`
 
 Version history and release rules are tracked in `docs/version.md`.
 
 ## Entrypoints
 
 - Web app: `index.html`, `src/main.tsx`, `src/App.tsx`
-- CLI: `bin/netviz-format.ts`
+- CLI: `bin/topoboard.ts`
 - MCP server: `mcp/server.ts`
 - Production image: `Dockerfile` with Nginx on port `8080`
 
@@ -27,7 +27,7 @@ Run the local web workbench:
 bun run dev
 ```
 
-Open the printed localhost URL to validate Netviz JSON, preview topology,
+Open the printed localhost URL to validate TopoBoard JSON, preview topology,
 export `.drawio`, import uncompressed `.drawio`, and inspect `.pen` files.
 
 Blocks are resolved through `src/blocks/registry.ts`, so the sidebar palette,
@@ -48,7 +48,7 @@ bun run preview
 
 ## Web Architecture
 
-The browser app mirrors the `netviz-master` layout with root-level TS/TSX
+The browser app mirrors the `reference-app` layout with root-level TS/TSX
 source folders. Source code defaults to `.ts` and `.tsx`; only the generated
 browser bundle in `dist/` is JavaScript.
 
@@ -57,17 +57,17 @@ browser bundle in `dist/` is JavaScript.
 - `src/components/`: canvas, sidebar, inspector, toolbar, node, and edge views.
 - `src/blocks/`: block registry and icon rendering.
 - `src/store/`: selection, undo/redo, and mutation helpers.
-- `src/format/`: Netviz, draw.io, and `.pen` conversion primitives.
+- `src/format/`: TopoBoard, draw.io, and `.pen` conversion primitives.
 - `src/lib/`: DOM helpers, downloads, and escaping utilities.
-- `src/data/`: sample Netviz snapshot data.
+- `src/data/`: sample TopoBoard snapshot data.
 
 ## CLI
 
 ```bash
-bun ./bin/netviz-format.ts validate ./examples/basic.netviz.json
-bun ./bin/netviz-format.ts export ./examples/basic.netviz.json --format drawio -o ./out/basic.drawio
-bun ./bin/netviz-format.ts import ./out/basic.drawio -o ./out/basic.netviz.json
-bun ./bin/netviz-format.ts inspect ./samples/basic.pen
+bun ./bin/topoboard.ts validate ./examples/basic.topoboard.json
+bun ./bin/topoboard.ts export ./examples/basic.topoboard.json --format drawio -o ./out/basic.drawio
+bun ./bin/topoboard.ts import ./out/basic.drawio -o ./out/basic.topoboard.json
+bun ./bin/topoboard.ts inspect ./samples/basic.pen
 ```
 
 ## MCP
@@ -80,16 +80,16 @@ bun run mcp
 
 Tools exposed by `mcp/server.ts`:
 
-- `validate_netviz_snapshot`
-- `convert_netviz_to_drawio`
-- `convert_drawio_to_netviz`
+- `validate_topoboard_snapshot`
+- `convert_topoboard_to_drawio`
+- `convert_drawio_to_topoboard`
 - `inspect_pen_file`
-- `convert_pen_to_netviz`
+- `convert_pen_to_topoboard`
 - `generate_conversion_report`
 
 ## Deployment
 
-The deployment files follow the `netviz-master` pattern:
+The deployment files follow the `reference-app` pattern:
 
 - `Dockerfile`: Bun build stage plus `nginxinc/nginx-unprivileged`.
 - `nginx.conf`: static SPA serving with security headers.

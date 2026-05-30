@@ -4,10 +4,10 @@ import { dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { normalizeSnapshot, validateSnapshot } from "../src/format/core";
-import { drawioToNetviz, netvizToDrawio } from "../src/format/drawio";
+import { drawioToTopoBoard, topoboardToDrawio } from "../src/format/drawio";
 import { inspectPen } from "../src/format/pen-inspect";
 
-const VERSION = "0.0.12";
+const VERSION = "0.0.13";
 
 async function main(argv) {
   const [command, ...rest] = argv;
@@ -51,7 +51,7 @@ async function exportCommand(flags) {
   if (format !== "drawio") throw new CliError(`Unsupported export format '${format}'.`, 2);
   const outputPath = requireOutput(flags);
   const snapshot = normalizeSnapshot(JSON.parse(await readFile(inputPath, "utf8")));
-  const result = netvizToDrawio(snapshot, { pageName: flags.page || "Netviz", preserveNetvizMetadata: true });
+  const result = topoboardToDrawio(snapshot, { pageName: flags.page || "TopoBoard", preserveTopoBoardMetadata: true });
   await writeOutput(outputPath, result.xml);
   console.log(`Exported ${outputPath}: ${result.report.converted.nodes} nodes, ${result.report.converted.edges} edges`);
   if (flags.json) console.log(JSON.stringify(result.report, null, 2));
@@ -65,7 +65,7 @@ async function importCommand(flags) {
   if (ext !== ".drawio" && ext !== ".xml") {
     throw new CliError(`Only uncompressed .drawio/.xml import is supported in ${VERSION}.`, 2);
   }
-  const result = drawioToNetviz(await readFile(inputPath, "utf8"), { fileName: inputPath });
+  const result = drawioToTopoBoard(await readFile(inputPath, "utf8"), { fileName: inputPath });
   await writeOutput(outputPath, `${JSON.stringify(result.snapshot, null, 2)}\n`);
   console.log(`Imported ${outputPath}: ${result.snapshot.nodes.length} nodes, ${result.snapshot.edges.length} edges`);
   if (flags.json) console.log(JSON.stringify(result.report, null, 2));
@@ -134,7 +134,7 @@ function summarize(snapshot) {
 
 function printHelp() {
   const bin = fileURLToPath(import.meta.url).split("/").pop();
-  console.log(`Netviz Format CLI ${VERSION}
+  console.log(`TopoBoard CLI ${VERSION}
 
 Usage:
   ${bin} validate <snapshot.json> [--json]

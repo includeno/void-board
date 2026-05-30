@@ -14,7 +14,7 @@ import {
   stringOrEmpty,
   validateSnapshot,
 } from "../src/format/core";
-import { drawioToNetviz, netvizToDrawio } from "../src/format/drawio";
+import { drawioToTopoBoard, topoboardToDrawio } from "../src/format/drawio";
 import { inspectPen } from "../src/format/pen-inspect";
 import { blockExists, blocksForSnapshot, createCustomBlock, normalizeColor, resolveBlock } from "../src/blocks/registry";
 import { sampleSnapshot } from "../src/data/sample";
@@ -22,11 +22,11 @@ import { sampleSnapshot } from "../src/data/sample";
 const normalized = normalizeSnapshot(sampleSnapshot);
 assert.equal(validateSnapshot(normalized).ok, true);
 
-const exported = netvizToDrawio(normalized, { modified: "2026-05-30T00:00:00.000Z" });
+const exported = topoboardToDrawio(normalized, { modified: "2026-05-30T00:00:00.000Z" });
 assert.match(exported.xml, /<mxfile/);
 assert.match(exported.xml, /edge-client-gateway/);
 
-const imported = drawioToNetviz(exported.xml, { fileName: "roundtrip.drawio" });
+const imported = drawioToTopoBoard(exported.xml, { fileName: "roundtrip.drawio" });
 assert.equal(imported.snapshot.nodes.length, normalized.nodes.length);
 assert.equal(imported.snapshot.edges.length, normalized.edges.length);
 assert.equal(validateSnapshot(imported.snapshot).ok, true);
@@ -80,12 +80,12 @@ assert.equal(customSnapshot.nodes[0].type, "partner-provider");
 assert.equal(validateSnapshot(customSnapshot).ok, true);
 assert.equal(resolveBlock(customSnapshot, "partner-provider").fill, "hsl(210 80% 92%)");
 
-const customDrawio = netvizToDrawio(customSnapshot, { preserveNetvizMetadata: true });
-const customImported = drawioToNetviz(customDrawio.xml, { fileName: "custom.drawio" });
+const customDrawio = topoboardToDrawio(customSnapshot, { preserveTopoBoardMetadata: true });
+const customImported = drawioToTopoBoard(customDrawio.xml, { fileName: "custom.drawio" });
 assert.equal(customImported.snapshot.nodes[0].type, "partner-provider");
 assert.equal(customImported.snapshot.nodes[0].data.blockId, "partner-provider");
 
-const warningReport = createReport("netviz", "netviz");
+const warningReport = createReport("topoboard", "topoboard");
 const normalizedFallbacks = normalizeSnapshot({
   nodes: [
     {},
@@ -172,8 +172,8 @@ assert.equal(inspectPen("plain text page node connector").detectedFormat, "text"
 assert.equal(inspectPen(new Uint8Array([0, 1, 2, 3, 255])).detectedFormat, "unknown-binary");
 assert.equal(inspectPen(new TextEncoder().encode(JSON.stringify({ layers: [] })).buffer).supportDepth, "candidate-import");
 
-assert.throws(() => drawioToNetviz("not drawio"), /uncompressed draw.io/);
-assert.equal(drawioToNetviz("<mxfile></mxfile>").snapshot.nodes.length, 0);
+assert.throws(() => drawioToTopoBoard("not drawio"), /uncompressed draw.io/);
+assert.equal(drawioToTopoBoard("<mxfile></mxfile>").snapshot.nodes.length, 0);
 const manualDrawio = [
   '<mxfile><diagram><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>',
   '<mxCell id="db" value="Redis db" style="rounded=1;fillColor=#fff;strokeColor=#111;" vertex="1" parent="1"><mxGeometry x="1" y="2" width="80" height="40" as="geometry"/></mxCell>',
@@ -186,7 +186,7 @@ const manualDrawio = [
   '<mxCell id="edge-missing" edge="1" parent="1" source="db" target="missing"><mxGeometry relative="1" as="geometry"/></mxCell>',
   "</root></mxGraphModel></diagram></mxfile>",
 ].join("");
-const manualImported = drawioToNetviz(manualDrawio);
+const manualImported = drawioToTopoBoard(manualDrawio);
 assert.equal(manualImported.snapshot.nodes.find((node) => node.id === "db").data.blockId, "database");
 assert.equal(manualImported.snapshot.nodes.find((node) => node.id === "image").type, "image");
 assert.equal(manualImported.snapshot.nodes.find((node) => node.id === "ellipse").data.shape, "circle");
@@ -208,16 +208,16 @@ const styleSnapshot = normalizeSnapshot({
   customBlocks: [],
   settings: {},
 });
-const styleDrawio = netvizToDrawio(styleSnapshot, { preserveNetvizMetadata: false });
+const styleDrawio = topoboardToDrawio(styleSnapshot, { preserveTopoBoardMetadata: false });
 assert.match(styleDrawio.xml, /shape=image/);
 assert.match(styleDrawio.xml, /ellipse/);
 assert.match(styleDrawio.xml, /rhombus/);
-assert.doesNotMatch(styleDrawio.xml, /netvizType=/);
+assert.doesNotMatch(styleDrawio.xml, /topoboardType=/);
 
-const tmp = await mkdtemp(join(tmpdir(), "netviz-format-"));
-const snapshotPath = join(tmp, "basic.netviz.json");
+const tmp = await mkdtemp(join(tmpdir(), "topoboard-"));
+const snapshotPath = join(tmp, "basic.topoboard.json");
 const drawioPath = join(tmp, "basic.drawio");
-const importedPath = join(tmp, "imported.netviz.json");
+const importedPath = join(tmp, "imported.topoboard.json");
 const penPath = join(tmp, "sample.pen");
 await writeFile(snapshotPath, `${JSON.stringify(sampleSnapshot, null, 2)}\n`);
 await writeFile(penPath, JSON.stringify({ pages: [], nodes: [], connectors: [] }));
@@ -235,20 +235,20 @@ const mcpList = runMcp([
   { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
   { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
 ]);
-assert.equal(mcpList[0].result.serverInfo.version, "0.0.12");
-assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "convert_netviz_to_drawio"));
+assert.equal(mcpList[0].result.serverInfo.version, "0.0.13");
+assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "convert_topoboard_to_drawio"));
 
 const mcpCall = runMcp([
   { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
-  { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "validate_netviz_snapshot", arguments: { snapshot: sampleSnapshot } } },
+  { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "validate_topoboard_snapshot", arguments: { snapshot: sampleSnapshot } } },
 ]);
 const mcpValidation = JSON.parse(mcpCall[1].result.content[0].text);
 assert.equal(mcpValidation.ok, true);
 
-console.log("All netviz-drawio-pen checks passed.");
+console.log("All topoboard checks passed.");
 
 function runCli(args) {
-  const result = spawnSync(process.execPath, ["./bin/netviz-format.ts", ...args], {
+  const result = spawnSync(process.execPath, ["./bin/topoboard.ts", ...args], {
     cwd: new URL("..", import.meta.url),
     encoding: "utf8",
   });

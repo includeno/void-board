@@ -1,6 +1,0 @@
-services:
-  netviz-drawio-pen:
-    image: 'ghcr.io/includeno/netviz-drawio-pen:latest'
-    pull_policy: always
-    environment:
-      - SERVICE_URL_NETVIZ_DRAWIO_PEN_8080

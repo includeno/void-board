@@ -34,7 +34,7 @@ export const sampleSnapshot = {
       position: { x: 306, y: 260 },
       width: 210,
       height: 56,
-      data: { label: "Netviz snapshot stays the source of truth" },
+      data: { label: "TopoBoard snapshot stays the source of truth" },
       style: { width: 210, height: 56 },
     },
   ],

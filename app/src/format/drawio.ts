@@ -30,8 +30,8 @@ const BLOCK_COLORS = {
   cloud: ["#eef7ff", "#3178c6"],
 };
 
-export function netvizToDrawio(input, options = {}) {
-  const report = createReport("netviz", "drawio");
+export function topoboardToDrawio(input, options = {}) {
+  const report = createReport("topoboard", "drawio");
   const snapshot = normalizeSnapshot(input, { report });
   assertValidSnapshot(snapshot);
 
@@ -49,7 +49,7 @@ export function netvizToDrawio(input, options = {}) {
   report.converted.groups = snapshot.groups.length;
 
   const xml =
-    `<mxfile host="netviz-drawio-pen" modified="${escapeXml(modified)}" agent="netviz-drawio-pen" version="0.0.2">` +
+    `<mxfile host="topoboard" modified="${escapeXml(modified)}" agent="topoboard" version="0.0.2">` +
     `<diagram id="${escapeXml(idForXml(pageName))}" name="${escapeXml(pageName)}">` +
     '<mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">' +
     `<root>${cells.join("")}</root>` +
@@ -58,8 +58,8 @@ export function netvizToDrawio(input, options = {}) {
   return { xml, snapshot, report };
 }
 
-export function drawioToNetviz(xml, options = {}) {
-  const report = createReport("drawio", "netviz");
+export function drawioToTopoBoard(xml, options = {}) {
+  const report = createReport("drawio", "topoboard");
   if (typeof xml !== "string" || !xml.includes("<mxfile")) {
     throw new Error("Input is not an uncompressed draw.io XML document.");
   }
@@ -119,7 +119,7 @@ export function drawioToNetviz(xml, options = {}) {
 function nodeToCell(node, options) {
   const { fill, stroke, style } = nodeStyle(node);
   const label = labelForNode(node);
-  const metadata = options.preserveNetvizMetadata === false ? "" : metadataAttrs(node);
+  const metadata = options.preserveTopoBoardMetadata === false ? "" : metadataAttrs(node);
   return (
     `<mxCell id="${escapeXml(idForXml(node.id))}" value="${escapeXml(label)}" style="${escapeXml(style)}" vertex="1" parent="1"${metadata}>` +
     `<mxGeometry x="${round(node.position.x)}" y="${round(node.position.y)}" width="${round(node.width || node.style.width)}" height="${round(node.height || node.style.height)}" as="geometry"/>` +
@@ -173,9 +173,9 @@ function cellToNode(cell, report) {
   const geometry = cell.geometry;
   const label = stripHtml(decodeXml(cell.attrs.value || ""));
   const id = decodeXml(cell.attrs.id || `node-${Math.random().toString(16).slice(2)}`);
-  const metadataType = decodeXml(cell.attrs.netvizType || "");
-  const metadata = parseMetadata(cell.attrs.netvizData);
-  const metadataBlockId = stringOrEmpty(cell.attrs.netvizBlockId) || stringOrEmpty(metadata?.data?.blockId);
+  const metadataType = decodeXml(cell.attrs.topoboardType || "");
+  const metadata = parseMetadata(cell.attrs.topoboardData);
+  const metadataBlockId = stringOrEmpty(cell.attrs.topoboardBlockId) || stringOrEmpty(metadata?.data?.blockId);
   const inferred = inferNodeType(style, label, metadataType);
 
   if (inferred.warning) addWarning(report, "NODE_TYPE_INFERRED", inferred.warning, id);
@@ -236,7 +236,7 @@ function styleToEdgeStyle(style) {
 function metadataAttrs(node) {
   const data = escapeXml(JSON.stringify({ data: node.data, type: node.type }));
   const blockId = stringOrEmpty(node.data?.blockId);
-  return ` netvizType="${escapeXml(node.type)}"${blockId ? ` netvizBlockId="${escapeXml(blockId)}"` : ""} netvizDataVersion="1" netvizData="${data}"`;
+  return ` topoboardType="${escapeXml(node.type)}"${blockId ? ` topoboardBlockId="${escapeXml(blockId)}"` : ""} topoboardDataVersion="1" topoboardData="${data}"`;
 }
 
 function parseCells(xml) {

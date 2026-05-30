@@ -1,5 +1,5 @@
 import { validateSnapshot } from "./format/core";
-import { drawioToNetviz, netvizToDrawio } from "./format/drawio";
+import { drawioToTopoBoard, topoboardToDrawio } from "./format/drawio";
 import { inspectPen } from "./format/pen-inspect";
 import { renderCanvas, fitCanvas as fitCanvasView } from "./components/canvas";
 import { renderInspector, renderJson } from "./components/inspector";
@@ -74,8 +74,8 @@ function validateCurrent() {
 
 function exportDrawio() {
   try {
-    const result = netvizToDrawio(store.state.snapshot, { pageName: "Netviz", preserveNetvizMetadata: true });
-    download("netviz.drawio", result.xml, "application/xml");
+    const result = topoboardToDrawio(store.state.snapshot, { pageName: "TopoBoard", preserveTopoBoardMetadata: true });
+    download("topoboard.drawio", result.xml, "application/xml");
     writeReport(dom, { status: "ok", conversion: result.report });
     store.setInspectorTab("report");
     setInspectorTab("report");
@@ -88,7 +88,7 @@ function exportDrawio() {
 }
 
 function downloadJson() {
-  download("netviz.snapshot.json", `${JSON.stringify(store.state.snapshot, null, 2)}\n`, "application/json");
+  download("topoboard.snapshot.json", `${JSON.stringify(store.state.snapshot, null, 2)}\n`, "application/json");
   updateStatus("Saved JSON snapshot");
 }
 
@@ -111,7 +111,7 @@ async function importDrawio(event) {
   const file = event.target.files?.[0];
   if (!file) return;
   try {
-    const result = drawioToNetviz(await file.text(), { fileName: file.name });
+    const result = drawioToTopoBoard(await file.text(), { fileName: file.name });
     commit(() => store.importSnapshot(result.snapshot), `Imported ${file.name}`);
     writeReport(dom, { status: "ok", conversion: result.report });
     store.setInspectorTab("report");

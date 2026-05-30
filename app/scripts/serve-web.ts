@@ -44,7 +44,7 @@ function listen(port, maxPort) {
   });
 
   server.listen(port, "127.0.0.1", () => {
-    console.log(`Netviz Format Workbench: http://127.0.0.1:${port}/`);
+    console.log(`TopoBoard Workbench: http://127.0.0.1:${port}/`);
   });
 }
 

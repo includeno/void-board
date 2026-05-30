@@ -2,37 +2,37 @@
 import { Buffer } from "node:buffer";
 
 import { createReport, normalizeSnapshot, validateSnapshot } from "../src/format/core";
-import { drawioToNetviz, netvizToDrawio } from "../src/format/drawio";
+import { drawioToTopoBoard, topoboardToDrawio } from "../src/format/drawio";
 import { inspectPen } from "../src/format/pen-inspect";
 
-const VERSION = "0.0.12";
+const VERSION = "0.0.13";
 const TOOLS = [
   {
-    name: "validate_netviz_snapshot",
-    description: "Validate and normalize a Netviz snapshot.",
+    name: "validate_topoboard_snapshot",
+    description: "Validate and normalize a TopoBoard snapshot.",
     inputSchema: {
       type: "object",
       properties: {
-        snapshot: { description: "Netviz snapshot object or JSON string." },
+        snapshot: { description: "TopoBoard snapshot object or JSON string." },
       },
       required: ["snapshot"],
     },
   },
   {
-    name: "convert_netviz_to_drawio",
-    description: "Convert a Netviz snapshot into uncompressed draw.io XML.",
+    name: "convert_topoboard_to_drawio",
+    description: "Convert a TopoBoard snapshot into uncompressed draw.io XML.",
     inputSchema: {
       type: "object",
       properties: {
-        snapshot: { description: "Netviz snapshot object or JSON string." },
-        pageName: { type: "string", default: "Netviz" },
+        snapshot: { description: "TopoBoard snapshot object or JSON string." },
+        pageName: { type: "string", default: "TopoBoard" },
       },
       required: ["snapshot"],
     },
   },
   {
-    name: "convert_drawio_to_netviz",
-    description: "Convert uncompressed draw.io XML into a Netviz snapshot.",
+    name: "convert_drawio_to_topoboard",
+    description: "Convert uncompressed draw.io XML into a TopoBoard snapshot.",
     inputSchema: {
       type: "object",
       properties: {
@@ -56,8 +56,8 @@ const TOOLS = [
     },
   },
   {
-    name: "convert_pen_to_netviz",
-    description: "Attempt .pen to Netviz conversion when the payload is clearly JSON-like; otherwise return an unsupported report.",
+    name: "convert_pen_to_topoboard",
+    description: "Attempt .pen to TopoBoard conversion when the payload is clearly JSON-like; otherwise return an unsupported report.",
     inputSchema: {
       type: "object",
       properties: {
@@ -141,7 +141,7 @@ async function route(message) {
     return {
       protocolVersion: params.protocolVersion || "2024-11-05",
       capabilities: { tools: {} },
-      serverInfo: { name: "netviz-drawio-pen", version: VERSION },
+      serverInfo: { name: "topoboard", version: VERSION },
     };
   }
   if (message.method === "ping") return {};
@@ -151,19 +151,19 @@ async function route(message) {
 }
 
 function callTool(name, args) {
-  if (name === "validate_netviz_snapshot") {
+  if (name === "validate_topoboard_snapshot") {
     const snapshot = normalizeSnapshot(parseSnapshotArg(args.snapshot));
     const validation = validateSnapshot(snapshot);
     return toolJson({ ok: validation.ok, snapshot, validation });
   }
 
-  if (name === "convert_netviz_to_drawio") {
-    const result = netvizToDrawio(parseSnapshotArg(args.snapshot), { pageName: args.pageName || "Netviz", preserveNetvizMetadata: true });
+  if (name === "convert_topoboard_to_drawio") {
+    const result = topoboardToDrawio(parseSnapshotArg(args.snapshot), { pageName: args.pageName || "TopoBoard", preserveTopoBoardMetadata: true });
     return toolJson({ xml: result.xml, report: result.report });
   }
 
-  if (name === "convert_drawio_to_netviz") {
-    const result = drawioToNetviz(requireString(args.xml, "xml"), { fileName: args.fileName || "diagram.drawio" });
+  if (name === "convert_drawio_to_topoboard") {
+    const result = drawioToTopoBoard(requireString(args.xml, "xml"), { fileName: args.fileName || "diagram.drawio" });
     return toolJson({ snapshot: result.snapshot, report: result.report });
   }
 
@@ -171,8 +171,8 @@ function callTool(name, args) {
     return toolJson(inspectPen(decodeContent(args), args.fileName || "sample.pen"));
   }
 
-  if (name === "convert_pen_to_netviz") {
-    return toolJson(convertPenToNetviz(args));
+  if (name === "convert_pen_to_topoboard") {
+    return toolJson(convertPenToTopoBoard(args));
   }
 
   if (name === "generate_conversion_report") {
@@ -187,10 +187,10 @@ function callTool(name, args) {
   throw rpcError(-32602, `Unknown tool: ${name}`);
 }
 
-function convertPenToNetviz(args) {
+function convertPenToTopoBoard(args) {
   const bytes = decodeContent(args);
   const inspection = inspectPen(bytes, args.fileName || "sample.pen");
-  const report = createReport("pen", "netviz");
+  const report = createReport("pen", "topoboard");
   if (inspection.detectedFormat !== "json") {
     report.unsupported.push({
       objectId: args.fileName || "sample.pen",

@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Netviz Format Workbench</title>
+    <title>TopoBoard Workbench</title>
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
     <main class="shell">
       <header class="topbar">
         <div class="brand">
-          <h1>Netviz Format Workbench</h1>
+          <h1>TopoBoard Workbench</h1>
           <p>Architecture diagram editor with draw.io and .pen tools</p>
         </div>
         <nav class="toolbar" aria-label="Editor commands">
@@ -24,7 +24,7 @@
           <button id="fitBtn" type="button" title="Fit canvas">Fit</button>
           <span class="divider"></span>
           <button id="validateBtn" type="button" title="Validate snapshot">Validate</button>
-          <label class="file-button" title="Open Netviz JSON">
+          <label class="file-button" title="Open TopoBoard JSON">
             JSON
             <input id="jsonFile" type="file" accept=".json,application/json" />
           </label>
@@ -36,13 +36,13 @@
             .pen
             <input id="penFile" type="file" accept=".pen,application/octet-stream" />
           </label>
-          <button id="downloadJsonBtn" type="button" title="Save Netviz JSON">Save JSON</button>
+          <button id="downloadJsonBtn" type="button" title="Save TopoBoard JSON">Save JSON</button>
           <button id="exportDrawioBtn" type="button" title="Export draw.io XML">Export .drawio</button>
         </nav>
-        <div class="version">0.0.12</div>
+        <div class="version">0.0.13</div>
       </header>
 
-      <section class="workspace" aria-label="Netviz architecture editor">
+      <section class="workspace" aria-label="TopoBoard architecture editor">
         <aside class="panel sidebar">
           <div class="panel-head">
             <div class="tabs" role="tablist" aria-label="Sidebar">

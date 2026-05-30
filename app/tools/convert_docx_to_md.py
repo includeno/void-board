@@ -66,10 +66,10 @@ def paragraph_to_markdown(paragraph) -> str | None:
         return f"1. {text}"
 
     command_like = (
-        text.startswith("netviz ")
+        text.startswith("topoboard ")
         or text.startswith("type ")
         or text.startswith("External File")
-        or text.startswith("NetvizSnapshot")
+        or text.startswith("TopoBoardSnapshot")
         or bool(re.match(r"^[a-z][a-zA-Z0-9_]+\\(.*\\) =>", text))
     )
     if command_like:

@@ -1,5 +1,5 @@
-netviz-master
-netviz_drawio_pen_prd.docx
+*-master/
+*_prd.docx
 
 # OS and editor noise
 .DS_Store
@@ -28,5 +28,5 @@ __pycache__/
 .pytest_cache/
 
 # Local generated conversion output
-netviz-drawio-pen/tmp/
-netviz-drawio-pen/out/
+app/tmp/
+app/out/

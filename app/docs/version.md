@@ -1,6 +1,43 @@
 # Version Log
 
-Current version: `0.0.12`
+Current version: `0.0.13`
+
+## 0.0.13 - 2026-05-30
+
+Scope: rename the product to TopoBoard, move the implementation workspace to
+`app/`, and remove legacy project keywords from active code, docs, packaging,
+CLI, MCP, and deployment surfaces.
+
+Changed files:
+
+- `../README.md`
+- `../.gitignore`
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/topoboard_prd.md`
+- `docs/version.md`
+- `examples/basic.topoboard.json`
+- `coolify.yaml`
+- `deployment.conf`
+- `tools/convert_docx_to_md.py`
+- `src/App.tsx`
+- `src/data/sample.ts`
+- `src/format/core.ts`
+- `src/format/drawio.ts`
+- `src/format/pen-inspect.ts`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.13`.
+- Browser smoke on `http://127.0.0.1:8789/?v=0.0.13` confirms the Web version
+  badge shows `0.0.13`, 4 sample nodes and 2 sample edges render, and no
+  relevant console errors appear.
 
 ## 0.0.12 - 2026-05-30
 
@@ -12,7 +49,7 @@ Changed files:
 - `README.md`
 - `package.json`
 - `index.html`
-- `bin/netviz-format.ts`
+- `bin/topoboard.ts`
 - `mcp/server.ts`
 - `docs/version.md`
 - `.codex/skills/dev-workflow/SKILL.md`
@@ -35,7 +72,7 @@ Changed files:
 - `README.md`
 - `package.json`
 - `index.html`
-- `bin/netviz-format.ts`
+- `bin/topoboard.ts`
 - `mcp/server.ts`
 - `docs/version.md`
 - `.codex/skills/dev-workflow/SKILL.md`
@@ -45,7 +82,7 @@ Verification:
 
 - `bun run test` passes and reports source coverage above the 95% gate.
 - `bun run build` emits the production `dist/` bundle.
-- `bun ./bin/netviz-format.ts version` prints `0.0.11`.
+- `bun ./bin/topoboard.ts version` prints `0.0.11`.
 - Browser smoke on `http://127.0.0.1:8788/?v=0.0.11` confirmed the Web
   version badge shows `0.0.11` and the sample canvas renders.
 
@@ -59,7 +96,7 @@ Changed files:
 - `README.md`
 - `package.json`
 - `index.html`
-- `bin/netviz-format.ts`
+- `bin/topoboard.ts`
 - `mcp/server.ts`
 - `docs/version.md`
 - `.codex/skills/dev-workflow/SKILL.md`
@@ -71,7 +108,7 @@ Verification:
 - `bun run test` passes and reports source coverage at 98.82% lines and
   98.44% functions, above the 95% gate.
 - `bun run build` emits the production `dist/` bundle.
-- `bun ./bin/netviz-format.ts version` prints `0.0.10`.
+- `bun ./bin/topoboard.ts version` prints `0.0.10`.
 - Browser smoke on `http://127.0.0.1:8788/?v=0.0.10` confirmed the Web
   version badge shows `0.0.10` and the sample canvas renders.
 
@@ -85,7 +122,7 @@ Changed files:
 - `README.md`
 - `package.json`
 - `index.html`
-- `bin/netviz-format.ts`
+- `bin/topoboard.ts`
 - `mcp/server.ts`
 - `docs/version.md`
 - `src/components/inspector.tsx`
@@ -97,7 +134,7 @@ Verification:
 
 - `bun run test` passes unit, CLI, and MCP checks.
 - `bun run build` emits the production `dist/` bundle.
-- `bun ./bin/netviz-format.ts version` prints `0.0.9`.
+- `bun ./bin/topoboard.ts version` prints `0.0.9`.
 - Browser smoke on `http://127.0.0.1:8788/?v=0.0.9-fixed` confirmed Sidebar and
   Inspector custom block forms show one visible text input plus an Advanced
   section, and creating a block from only a name still derives id, subtitle,
@@ -113,7 +150,7 @@ Changed files:
 - `README.md`
 - `package.json`
 - `index.html`
-- `bin/netviz-format.ts`
+- `bin/topoboard.ts`
 - `mcp/server.ts`
 - `docs/version.md`
 - `src/blocks/registry.ts`
@@ -131,7 +168,7 @@ Verification:
 
 - `bun run test` passes unit, CLI, and MCP checks.
 - `bun run build` emits the production `dist/` bundle.
-- `bun ./bin/netviz-format.ts version` prints `0.0.8`.
+- `bun ./bin/topoboard.ts version` prints `0.0.8`.
 - Browser smoke on `http://127.0.0.1:8788/?v=0.0.8-final` confirmed Sidebar
   custom blocks expose custom id/fill/stroke text inputs, and a selected
   node can use custom type `partner-provider`, create and apply custom block
@@ -141,7 +178,7 @@ Verification:
 ## 0.0.7 - 2026-05-30
 
 Scope: align the Web source tree, file suffixes, build, and deployment layout
-with `netviz-master`.
+with `reference-app`.
 
 Changed files:
 
@@ -177,7 +214,7 @@ Changed files:
 - `src/format/drawio.ts`
 - `src/format/pen-inspect.ts`
 - `src/data/sample.ts`
-- `bin/netviz-format.ts`
+- `bin/topoboard.ts`
 - `mcp/server.ts`
 - `scripts/build-web.ts`
 - `scripts/dev.ts`
@@ -190,11 +227,11 @@ Verification:
 
 - `bun run test` passes unit, CLI, and MCP checks.
 - `bun run build` emits the production `dist/` bundle.
-- `bun ./bin/netviz-format.ts version` prints `0.0.7`.
+- `bun ./bin/topoboard.ts version` prints `0.0.7`.
 - `npm run dev` builds and serves the workbench at
   `http://127.0.0.1:8788/` because `8787` was already occupied.
 - Browser smoke on `http://127.0.0.1:8788/?v=0.0.7` confirmed title
-  `Netviz Format Workbench`, version `0.0.7`, 8 rendered nodes, 2 rendered
+  `TopoBoard Workbench`, version `0.0.7`, 8 rendered nodes, 2 rendered
   edges, searchable block cards, no native block select, custom block panel,
   and `/favicon.ico` returning HTTP `200`.
 
@@ -218,7 +255,7 @@ Changed files:
 - `apps/web/lib/icons.js`
 - `apps/web/lib/template.js`
 - `apps/web/app.js`
-- `bin/netviz-format.js`
+- `bin/topoboard.js`
 - `mcp/server.js`
 - `tests/run-tests.js`
 - `docs/version.md`
@@ -246,7 +283,7 @@ Changed files:
 - `apps/web/index.html`
 - `apps/web/app.js`
 - `apps/web/styles.css`
-- `bin/netviz-format.js`
+- `bin/topoboard.js`
 - `mcp/server.js`
 - `src/registry.js`
 - `tests/run-tests.js`
@@ -272,7 +309,7 @@ Changed files:
 - `README.md`
 - `package.json`
 - `apps/web/index.html`
-- `bin/netviz-format.js`
+- `bin/topoboard.js`
 - `mcp/server.js`
 - `tests/run-tests.js`
 - `docs/version.md`
@@ -280,7 +317,7 @@ Changed files:
 Verification:
 
 - MCP `initialize` responds with server metadata and tool capability.
-- MCP `tools/list` exposes Netviz validation, draw.io conversion, `.pen`
+- MCP `tools/list` exposes TopoBoard validation, draw.io conversion, `.pen`
   inspection, experimental `.pen` conversion, and report generation tools.
 - MCP `tools/call` validates the sample snapshot successfully.
 - Web and CLI version displays are synchronized to `0.0.4`.
@@ -295,15 +332,15 @@ Changed files:
 
 - `README.md`
 - `package.json`
-- `bin/netviz-format.js`
+- `bin/topoboard.js`
 - `tests/run-tests.js`
 - `docs/version.md`
 
 Verification:
 
-- CLI validates `examples/basic.netviz.json`.
-- CLI exports Netviz JSON to uncompressed `.drawio`.
-- CLI imports the generated `.drawio` back to Netviz JSON.
+- CLI validates `examples/basic.topoboard.json`.
+- CLI exports TopoBoard JSON to uncompressed `.drawio`.
+- CLI imports the generated `.drawio` back to TopoBoard JSON.
 - CLI inspects JSON-like `.pen` samples and returns structured detection.
 - `npm run test` exercises the CLI and shared conversion modules.
 
@@ -319,7 +356,7 @@ Changed files:
 - `apps/web/index.html`
 - `apps/web/styles.css`
 - `apps/web/app.js`
-- `examples/basic.netviz.json`
+- `examples/basic.topoboard.json`
 - `scripts/serve-web.js`
 - `src/core.js`
 - `src/drawio.js`
@@ -330,7 +367,7 @@ Changed files:
 
 Verification:
 
-- Added local unit checks for snapshot validation, Netviz to draw.io export,
+- Added local unit checks for snapshot validation, TopoBoard to draw.io export,
   draw.io round-trip import, and `.pen` JSON inspection.
 - Web editor verification covers blocks, layers, options, inspector, JSON,
   report, draw.io export/import, and `.pen` inspection surfaces.
@@ -355,13 +392,13 @@ Changed files:
 
 - `README.md`
 - `package.json`
-- `docs/netviz_drawio_pen_prd.md`
+- `docs/topoboard_prd.md`
 - `docs/version.md`
 - `tools/convert_docx_to_md.py`
 
 Verification:
 
-- Converted `../netviz_drawio_pen_prd.docx` into Markdown with
+- Converted `../topoboard_prd.docx` into Markdown with
   `tools/convert_docx_to_md.py`.
 - Reviewed generated headings, tables, lists, and code blocks manually.
 

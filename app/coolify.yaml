@@ -1,0 +1,6 @@
+services:
+  topoboard:
+    image: 'ghcr.io/includeno/topoboard:latest'
+    pull_policy: always
+    environment:
+      - SERVICE_URL_TOPOBOARD_8080

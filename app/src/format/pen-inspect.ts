@@ -94,7 +94,7 @@ function inspectJsonPen(json, base) {
     confidence: objectSignals.length > 0 ? "high" : "medium",
     signals: [`JSON root keys: ${keys.slice(0, 12).join(", ") || "none"}`, ...objectSignals],
     nextAction: objectSignals.length > 0
-      ? "Map JSON pages, nodes, and connectors into Netviz snapshot fixtures."
+      ? "Map JSON pages, nodes, and connectors into TopoBoard snapshot fixtures."
       : "Compare against richer .pen samples before implementing import.",
   };
 }
