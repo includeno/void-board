@@ -235,7 +235,7 @@ const mcpList = runMcp([
   { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
   { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
 ]);
-assert.equal(mcpList[0].result.serverInfo.version, "0.0.10");
+assert.equal(mcpList[0].result.serverInfo.version, "0.0.11");
 assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "convert_netviz_to_drawio"));
 
 const mcpCall = runMcp([

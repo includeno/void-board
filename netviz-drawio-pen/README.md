@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.10`
+Current release: `0.0.11`
 
 Version history and release rules are tracked in `docs/version.md`.
 
@@ -99,7 +99,7 @@ The deployment files follow the `netviz-master` pattern:
 ## Development
 
 The project-local workflow skill lives at
-`.codex/skills/netviz-drawio-pen-dev-workflow/SKILL.md`.
+`.codex/skills/dev-workflow/SKILL.md`.
 
 `bun run test` is the required gate for releases. It runs the local checks with
 Bun coverage and fails unless both `src/` line coverage and function coverage

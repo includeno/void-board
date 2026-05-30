@@ -1,9 +1,9 @@
 ---
-name: netviz-drawio-pen-dev-workflow
-description: Use for development work inside netviz-drawio-pen, especially Web/CLI/MCP changes, versioned releases, local verification, and the required 95%+ coverage gate.
+name: dev-workflow
+description: Use for development work inside this project, especially Web/CLI/MCP changes, versioned releases, local verification, and the required 95%+ coverage gate.
 ---
 
-# Netviz Drawio Pen Development Workflow
+# Development Workflow
 
 Use this skill when changing `netviz-drawio-pen`.
 

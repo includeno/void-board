@@ -7,7 +7,7 @@ import { normalizeSnapshot, validateSnapshot } from "../src/format/core";
 import { drawioToNetviz, netvizToDrawio } from "../src/format/drawio";
 import { inspectPen } from "../src/format/pen-inspect";
 
-const VERSION = "0.0.10";
+const VERSION = "0.0.11";
 
 async function main(argv) {
   const [command, ...rest] = argv;

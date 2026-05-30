@@ -1,6 +1,29 @@
 # Version Log
 
-Current version: `0.0.10`
+Current version: `0.0.11`
+
+## 0.0.11 - 2026-05-30
+
+Scope: rename the project-local Skill to a short generic name.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/netviz-format.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `.codex/skills/dev-workflow/SKILL.md`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun ./bin/netviz-format.ts version` prints `0.0.11`.
+- Browser smoke on `http://127.0.0.1:8788/?v=0.0.11` confirmed the Web
+  version badge shows `0.0.11` and the sample canvas renders.
 
 ## 0.0.10 - 2026-05-30
 
@@ -15,7 +38,7 @@ Changed files:
 - `bin/netviz-format.ts`
 - `mcp/server.ts`
 - `docs/version.md`
-- `.codex/skills/netviz-drawio-pen-dev-workflow/SKILL.md`
+- `.codex/skills/dev-workflow/SKILL.md`
 - `scripts/check-coverage.ts`
 - `tests/run-tests.ts`
 
