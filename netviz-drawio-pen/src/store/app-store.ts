@@ -1,6 +1,6 @@
-import { normalizeSnapshot, labelForNode } from "../../../src/core.js";
-import { sampleSnapshot } from "../../../src/sample.js";
-import { createCustomBlock, resolveBlock } from "../../../src/registry.js";
+import { normalizeSnapshot, labelForNode } from "../format/core";
+import { sampleSnapshot } from "../data/sample";
+import { createCustomBlock, resolveBlock } from "../blocks/registry";
 
 export function createStore() {
   const state = {

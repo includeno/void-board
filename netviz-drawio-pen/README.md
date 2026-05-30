@@ -8,48 +8,61 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.6`
+Current release: `0.0.7`
 
 Version history and release rules are tracked in `docs/version.md`.
 
-## Planned Entrypoints
+## Entrypoints
 
-- Web page: `apps/web/index.html`
-- CLI: `bin/netviz-format.js`
-- MCP server: `mcp/server.js`
+- Web app: `index.html`, `src/main.tsx`, `src/App.tsx`
+- CLI: `bin/netviz-format.ts`
+- MCP server: `mcp/server.ts`
+- Production image: `Dockerfile` with Nginx on port `8080`
 
 ## Web
 
 Run the local web workbench:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 Open the printed localhost URL to validate Netviz JSON, preview topology,
 export `.drawio`, import uncompressed `.drawio`, and inspect `.pen` files.
 
-Blocks are resolved through `src/registry.js`, so the sidebar palette,
-inspector picker, canvas rendering, and custom block persistence all share the
-same block model.
+Blocks are resolved through `src/blocks/registry.ts`, so the sidebar palette,
+inspector picker, node renderer, and custom block persistence all share the
+same extensible block model.
+
+Build and preview the production bundle:
+
+```bash
+bun run build
+bun run preview
+```
 
 ## Web Architecture
 
-The browser app mirrors the `netviz-master` shape with separate folders for
-components, state, and shared helpers:
+The browser app mirrors the `netviz-master` layout with root-level TS/TSX
+source folders. Source code defaults to `.ts` and `.tsx`; only the generated
+browser bundle in `dist/` is JavaScript.
 
-- `apps/web/main.js`: bootstrap and app-level command orchestration.
-- `apps/web/components/`: sidebar, canvas, inspector, and toolbar wiring.
-- `apps/web/state/`: snapshot selection, undo/redo, mutation helpers.
-- `apps/web/lib/`: DOM helpers, downloads, icons, and escaping utilities.
+- `src/main.tsx`: browser bootstrap.
+- `src/App.tsx`: app-level command orchestration.
+- `src/components/`: canvas, sidebar, inspector, toolbar, node, and edge views.
+- `src/blocks/`: block registry and icon rendering.
+- `src/store/`: selection, undo/redo, and mutation helpers.
+- `src/format/`: Netviz, draw.io, and `.pen` conversion primitives.
+- `src/lib/`: DOM helpers, downloads, and escaping utilities.
+- `src/data/`: sample Netviz snapshot data.
 
 ## CLI
 
 ```bash
-node ./bin/netviz-format.js validate ./examples/basic.netviz.json
-node ./bin/netviz-format.js export ./examples/basic.netviz.json --format drawio -o ./out/basic.drawio
-node ./bin/netviz-format.js import ./out/basic.drawio -o ./out/basic.netviz.json
-node ./bin/netviz-format.js inspect ./samples/basic.pen
+bun ./bin/netviz-format.ts validate ./examples/basic.netviz.json
+bun ./bin/netviz-format.ts export ./examples/basic.netviz.json --format drawio -o ./out/basic.drawio
+bun ./bin/netviz-format.ts import ./out/basic.drawio -o ./out/basic.netviz.json
+bun ./bin/netviz-format.ts inspect ./samples/basic.pen
 ```
 
 ## MCP
@@ -57,10 +70,10 @@ node ./bin/netviz-format.js inspect ./samples/basic.pen
 Start the stdio MCP server:
 
 ```bash
-npm run mcp
+bun run mcp
 ```
 
-Tools exposed by `mcp/server.js`:
+Tools exposed by `mcp/server.ts`:
 
 - `validate_netviz_snapshot`
 - `convert_netviz_to_drawio`
@@ -68,3 +81,12 @@ Tools exposed by `mcp/server.js`:
 - `inspect_pen_file`
 - `convert_pen_to_netviz`
 - `generate_conversion_report`
+
+## Deployment
+
+The deployment files follow the `netviz-master` pattern:
+
+- `Dockerfile`: Bun build stage plus `nginxinc/nginx-unprivileged`.
+- `nginx.conf`: static SPA serving with security headers.
+- `coolify.yaml`: Coolify service declaration.
+- `Taskfile.yaml` and `deployment.conf`: optional deployment-pipeline bridge.

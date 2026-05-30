@@ -1,7 +1,7 @@
-import { labelForNode } from "../../../src/core.js";
-import { SHAPE_BLOCKS, blocksForSnapshot, customBlocksForSnapshot } from "../../../src/registry.js";
-import { iconSvg } from "../lib/icons.js";
-import { escapeAttr, escapeHtml } from "../lib/template.js";
+import { labelForNode } from "../format/core";
+import { SHAPE_BLOCKS, blocksForSnapshot, customBlocksForSnapshot } from "../blocks/registry";
+import { iconSvg } from "../blocks/icons";
+import { escapeAttr, escapeHtml } from "../lib/template";
 
 export function renderSidebar({ dom, store, commit, renderAll }) {
   renderPalette({ dom, store, commit });

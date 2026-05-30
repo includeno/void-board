@@ -8,8 +8,19 @@ Thumbs.db
 # Node runtime and build output
 node_modules/
 dist/
+dist-ssr/
+build/
+out/
+.vite/
 coverage/
 *.log
+*.tsbuildinfo
+
+# Local env and deployment overrides
+.env
+.env.*
+!.env.example
+*.local
 
 # Python runtime output
 __pycache__/

@@ -1,13 +1,13 @@
-import { labelForNode } from "../../../src/core.js";
+import { labelForNode } from "../format/core";
 import {
   FILL_PRESETS,
   NODE_TYPE_DEFS,
   STROKE_PRESETS,
   blocksForSnapshot,
   resolveBlock,
-} from "../../../src/registry.js";
-import { iconSvg } from "../lib/icons.js";
-import { escapeAttr, escapeHtml, numberFrom } from "../lib/template.js";
+} from "../blocks/registry";
+import { iconSvg } from "../blocks/icons";
+import { escapeAttr, escapeHtml, numberFrom } from "../lib/template";
 
 export function renderInspector({ dom, store, commit }) {
   const node = store.selectedNode();

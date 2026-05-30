@@ -1,6 +1,66 @@
 # Version Log
 
-Current version: `0.0.6`
+Current version: `0.0.7`
+
+## 0.0.7 - 2026-05-30
+
+Scope: align the Web source tree, file suffixes, build, and deployment layout
+with `netviz-master`.
+
+Changed files:
+
+- `.gitignore`
+- `README.md`
+- `package.json`
+- `.dockerignore`
+- `Dockerfile`
+- `Taskfile.yaml`
+- `coolify.yaml`
+- `deployment.conf`
+- `nginx.conf`
+- `index.html`
+- `public/favicon.ico`
+- `public/.gitkeep`
+- `tsconfig.json`
+- `src/main.tsx`
+- `src/App.tsx`
+- `src/index.css`
+- `src/blocks/icons.tsx`
+- `src/blocks/registry.ts`
+- `src/components/canvas.tsx`
+- `src/components/edges/edge-view.tsx`
+- `src/components/nodes/node-view.tsx`
+- `src/components/inspector.tsx`
+- `src/components/sidebar.tsx`
+- `src/components/toolbar.tsx`
+- `src/store/app-store.ts`
+- `src/lib/dom.ts`
+- `src/lib/files.ts`
+- `src/lib/template.ts`
+- `src/format/core.ts`
+- `src/format/drawio.ts`
+- `src/format/pen-inspect.ts`
+- `src/data/sample.ts`
+- `bin/netviz-format.ts`
+- `mcp/server.ts`
+- `scripts/build-web.ts`
+- `scripts/dev.ts`
+- `scripts/serve-web.ts`
+- `tests/run-tests.ts`
+- deleted legacy `.js` source entrypoints under `apps/web/`, `src/`,
+  `bin/`, `mcp/`, `scripts/`, and `tests/`.
+
+Verification:
+
+- `bun run test` passes unit, CLI, and MCP checks.
+- `bun run build` emits the production `dist/` bundle.
+- `bun ./bin/netviz-format.ts version` prints `0.0.7`.
+- `npm run dev` builds and serves the workbench at
+  `http://127.0.0.1:8788/` because `8787` was already occupied.
+- Browser smoke on `http://127.0.0.1:8788/?v=0.0.7` confirmed title
+  `Netviz Format Workbench`, version `0.0.7`, 8 rendered nodes, 2 rendered
+  edges, searchable block cards, no native block select, custom block panel,
+  and `/favicon.ico` returning HTTP `200`.
 
 ## 0.0.6 - 2026-05-30
 

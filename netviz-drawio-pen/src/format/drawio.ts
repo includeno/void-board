@@ -8,7 +8,7 @@ import {
   labelForNode,
   normalizeSnapshot,
   stringOrEmpty,
-} from "./core.js";
+} from "./core";
 
 const NETWORK_KEYWORDS = [
   ["database", ["database", "db", "postgres", "mysql", "redis", "mongo"]],

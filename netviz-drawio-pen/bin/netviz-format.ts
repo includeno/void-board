@@ -1,13 +1,13 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { normalizeSnapshot, validateSnapshot } from "../src/core.js";
-import { drawioToNetviz, netvizToDrawio } from "../src/drawio.js";
-import { inspectPen } from "../src/pen-inspect.js";
+import { normalizeSnapshot, validateSnapshot } from "../src/format/core";
+import { drawioToNetviz, netvizToDrawio } from "../src/format/drawio";
+import { inspectPen } from "../src/format/pen-inspect";
 
-const VERSION = "0.0.6";
+const VERSION = "0.0.7";
 
 async function main(argv) {
   const [command, ...rest] = argv;
@@ -63,7 +63,7 @@ async function importCommand(flags) {
   const outputPath = requireOutput(flags);
   const ext = extname(inputPath).toLowerCase();
   if (ext !== ".drawio" && ext !== ".xml") {
-    throw new CliError("Only uncompressed .drawio/.xml import is supported in 0.0.3.", 2);
+    throw new CliError(`Only uncompressed .drawio/.xml import is supported in ${VERSION}.`, 2);
   }
   const result = drawioToNetviz(await readFile(inputPath, "utf8"), { fileName: inputPath });
   await writeOutput(outputPath, `${JSON.stringify(result.snapshot, null, 2)}\n`);

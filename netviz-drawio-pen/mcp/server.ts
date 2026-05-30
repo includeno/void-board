@@ -1,11 +1,11 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { Buffer } from "node:buffer";
 
-import { createReport, normalizeSnapshot, validateSnapshot } from "../src/core.js";
-import { drawioToNetviz, netvizToDrawio } from "../src/drawio.js";
-import { inspectPen } from "../src/pen-inspect.js";
+import { createReport, normalizeSnapshot, validateSnapshot } from "../src/format/core";
+import { drawioToNetviz, netvizToDrawio } from "../src/format/drawio";
+import { inspectPen } from "../src/format/pen-inspect";
 
-const VERSION = "0.0.6";
+const VERSION = "0.0.7";
 const TOOLS = [
   {
     name: "validate_netviz_snapshot",

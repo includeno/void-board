@@ -1,19 +1,22 @@
 {
   "name": "netviz-drawio-pen",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "private": true,
   "type": "module",
   "bin": {
-    "netviz-format": "./bin/netviz-format.js"
+    "netviz-format": "./bin/netviz-format.ts"
   },
   "scripts": {
-    "dev": "node ./scripts/serve-web.js",
-    "cli": "node ./bin/netviz-format.js",
-    "validate": "node ./tests/run-tests.js",
-    "test": "node ./tests/run-tests.js",
-    "mcp": "node ./mcp/server.js"
+    "dev": "bun ./scripts/dev.ts",
+    "build": "bun ./scripts/build-web.ts",
+    "preview": "bun ./scripts/serve-web.ts",
+    "cli": "bun ./bin/netviz-format.ts",
+    "validate": "bun ./tests/run-tests.ts",
+    "test": "bun ./tests/run-tests.ts",
+    "mcp": "bun ./mcp/server.ts"
   },
   "engines": {
+    "bun": ">=1.1.0",
     "node": ">=20"
   }
 }

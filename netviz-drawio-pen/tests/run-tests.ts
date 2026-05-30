@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-import { normalizeSnapshot, validateSnapshot } from "../src/core.js";
-import { drawioToNetviz, netvizToDrawio } from "../src/drawio.js";
-import { inspectPen } from "../src/pen-inspect.js";
-import { blocksForSnapshot, createCustomBlock, resolveBlock } from "../src/registry.js";
-import { sampleSnapshot } from "../src/sample.js";
+import { normalizeSnapshot, validateSnapshot } from "../src/format/core";
+import { drawioToNetviz, netvizToDrawio } from "../src/format/drawio";
+import { inspectPen } from "../src/format/pen-inspect";
+import { blocksForSnapshot, createCustomBlock, resolveBlock } from "../src/blocks/registry";
+import { sampleSnapshot } from "../src/data/sample";
 
 const normalized = normalizeSnapshot(sampleSnapshot);
 assert.equal(validateSnapshot(normalized).ok, true);
@@ -60,7 +60,7 @@ const mcpList = runMcp([
   { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
   { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
 ]);
-assert.equal(mcpList[0].result.serverInfo.version, "0.0.6");
+assert.equal(mcpList[0].result.serverInfo.version, "0.0.7");
 assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "convert_netviz_to_drawio"));
 
 const mcpCall = runMcp([
@@ -73,7 +73,7 @@ assert.equal(mcpValidation.ok, true);
 console.log("All netviz-drawio-pen checks passed.");
 
 function runCli(args) {
-  const result = spawnSync(process.execPath, ["./bin/netviz-format.js", ...args], {
+  const result = spawnSync(process.execPath, ["./bin/netviz-format.ts", ...args], {
     cwd: new URL("..", import.meta.url),
     encoding: "utf8",
   });
@@ -86,7 +86,7 @@ function runMcp(messages) {
     const body = JSON.stringify(message);
     return `Content-Length: ${Buffer.byteLength(body, "utf8")}\r\n\r\n${body}`;
   }).join("");
-  const result = spawnSync(process.execPath, ["./mcp/server.js"], {
+  const result = spawnSync(process.execPath, ["./mcp/server.ts"], {
     cwd: new URL("..", import.meta.url),
     input,
     encoding: "utf8",

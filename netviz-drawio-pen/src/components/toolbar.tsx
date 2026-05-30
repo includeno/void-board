@@ -1,4 +1,4 @@
-import { setInspectorTab, setSidebarTab } from "../lib/dom.js";
+import { setInspectorTab, setSidebarTab } from "../lib/dom";
 
 export function wireToolbar({ dom, store, actions }) {
   document.querySelector("#loadSample").addEventListener("click", () => actions.commit(() => store.resetSample(), "Sample loaded"));

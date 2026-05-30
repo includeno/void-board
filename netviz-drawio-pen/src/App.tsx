@@ -1,13 +1,13 @@
-import { validateSnapshot } from "../../src/core.js";
-import { drawioToNetviz, netvizToDrawio } from "../../src/drawio.js";
-import { inspectPen } from "../../src/pen-inspect.js";
-import { renderCanvas, fitCanvas as fitCanvasView } from "./components/canvas.js";
-import { renderInspector, renderJson } from "./components/inspector.js";
-import { renderSidebar } from "./components/sidebar.js";
-import { wireToolbar } from "./components/toolbar.js";
-import { download } from "./lib/files.js";
-import { queryDom, setInspectorTab, setSidebarTab, updateStatus as setStatusText, updateToolbarButtons, writeReport } from "./lib/dom.js";
-import { createStore } from "./state/store.js";
+import { validateSnapshot } from "./format/core";
+import { drawioToNetviz, netvizToDrawio } from "./format/drawio";
+import { inspectPen } from "./format/pen-inspect";
+import { renderCanvas, fitCanvas as fitCanvasView } from "./components/canvas";
+import { renderInspector, renderJson } from "./components/inspector";
+import { renderSidebar } from "./components/sidebar";
+import { wireToolbar } from "./components/toolbar";
+import { download } from "./lib/files";
+import { queryDom, setInspectorTab, setSidebarTab, updateStatus as setStatusText, updateToolbarButtons, writeReport } from "./lib/dom";
+import { createStore } from "./store/app-store";
 
 const dom = queryDom();
 const store = createStore();
