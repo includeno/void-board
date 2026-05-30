@@ -1,6 +1,33 @@
 # Version Log
 
-Current version: `0.0.17`
+Current version: `0.0.18`
+
+## 0.0.18 - 2026-05-30
+
+Scope: make Preview use the exact same canvas, grid, node, text, and edge
+visual styling as Design while keeping the Preview workspace read-only and
+fit-to-view. This removes the dark Preview-only canvas theme introduced in the
+previous chrome pass.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/index.css`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.18`.
+- Browser smoke confirms Design and Preview share the same white grid canvas
+  and node/edge styling, Preview remains read-only, and no relevant console
+  errors occur.
 
 ## 0.0.17 - 2026-05-30
 

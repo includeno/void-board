@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.17`
+Current release: `0.0.18`
 
 Version history and release rules are tracked in `docs/version.md`.
 

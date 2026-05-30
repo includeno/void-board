@@ -396,51 +396,12 @@ body.is-preview .canvas-panel > .panel-head {
 }
 
 body.is-preview .canvas-viewport {
-  background:
-    radial-gradient(circle at 1px 1px, #2c3442 1.5px, transparent 1.6px),
-    var(--chrome-bg);
-  background-size: 40px 40px;
   scrollbar-width: none;
 }
 
 body.is-preview .canvas-viewport::-webkit-scrollbar {
   width: 0;
   height: 0;
-}
-
-body.is-preview .diagram-node {
-  border-color: #2f3745 !important;
-  background: #15191f !important;
-  color: #f8fafc !important;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
-  cursor: default;
-}
-
-body.is-preview .diagram-node.is-selected {
-  outline-color: #20c997;
-}
-
-body.is-preview .node-icon {
-  background: rgba(92, 99, 154, 0.34);
-}
-
-body.is-preview .node-subtitle {
-  color: #aeb6c6 !important;
-}
-
-body.is-preview .edge-path {
-  stroke: #a5afbd;
-  stroke-width: 2.75px;
-}
-
-body.is-preview .edge-hit.is-selected + .edge-path,
-body.is-preview .edge-path.is-selected {
-  stroke: #5daeff;
-}
-
-body.is-preview .edge-label {
-  fill: #f5f7fb;
-  stroke: #0b0d12;
 }
 
 .panel {
@@ -927,14 +888,6 @@ body.is-preview .mini-map {
   right: 16px;
   bottom: 16px;
   opacity: 0.94;
-}
-
-body.is-preview .diagram-node.type-text {
-  border-color: transparent !important;
-  background: transparent !important;
-  color: #dbe7f7 !important;
-  box-shadow: none;
-  opacity: 0.78;
 }
 
 .mini-map.is-hidden {
