@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.1`
+Current release: `0.0.2`
 
 Version history and release rules are tracked in `docs/version.md`.
 
@@ -18,3 +18,13 @@ Version history and release rules are tracked in `docs/version.md`.
 - CLI: `bin/netviz-format.js`
 - MCP server: `mcp/server.js`
 
+## Web
+
+Run the local web workbench:
+
+```bash
+npm run dev
+```
+
+Open the printed localhost URL to validate Netviz JSON, preview topology,
+export `.drawio`, import uncompressed `.drawio`, and inspect `.pen` files.

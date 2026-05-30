@@ -1,6 +1,37 @@
 # Version Log
 
-Current version: `0.0.1`
+Current version: `0.0.2`
+
+## 0.0.2 - 2026-05-30
+
+Scope: web editor workbench and shared browser conversion core.
+
+Changed files:
+
+- `.gitignore`
+- `README.md`
+- `package.json`
+- `apps/web/index.html`
+- `apps/web/styles.css`
+- `apps/web/app.js`
+- `examples/basic.netviz.json`
+- `scripts/serve-web.js`
+- `src/core.js`
+- `src/drawio.js`
+- `src/pen-inspect.js`
+- `src/sample.js`
+- `tests/run-tests.js`
+- `docs/version.md`
+
+Verification:
+
+- Added local unit checks for snapshot validation, Netviz to draw.io export,
+  draw.io round-trip import, and `.pen` JSON inspection.
+- Web editor verification covers blocks, layers, options, inspector, JSON,
+  report, draw.io export/import, and `.pen` inspection surfaces.
+- Browser smoke checked desktop three-column layout, mobile single-column
+  layout, node creation, connect mode, selected-edge inspector, and console
+  errors.
 
 ## Versioning Rules
 

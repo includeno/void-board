@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Netviz Format Workbench</title>
+    <link rel="stylesheet" href="/apps/web/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Netviz Format Workbench</h1>
+          <p>Architecture diagram editor with draw.io and .pen tools</p>
+        </div>
+        <nav class="toolbar" aria-label="Editor commands">
+          <button id="undoBtn" type="button" title="Undo">↶</button>
+          <button id="redoBtn" type="button" title="Redo">↷</button>
+          <button id="duplicateBtn" type="button" title="Duplicate selected">⧉</button>
+          <button id="deleteBtn" type="button" title="Delete selected">⌫</button>
+          <span class="divider"></span>
+          <button id="selectModeBtn" class="is-active" type="button" title="Select and move">Select</button>
+          <button id="connectModeBtn" type="button" title="Connect nodes">Connect</button>
+          <button id="fitBtn" type="button" title="Fit canvas">Fit</button>
+          <span class="divider"></span>
+          <button id="validateBtn" type="button" title="Validate snapshot">Validate</button>
+          <label class="file-button" title="Open Netviz JSON">
+            JSON
+            <input id="jsonFile" type="file" accept=".json,application/json" />
+          </label>
+          <label class="file-button" title="Import draw.io XML">
+            .drawio
+            <input id="drawioFile" type="file" accept=".drawio,.xml,text/xml" />
+          </label>
+          <label class="file-button" title="Inspect Pencil .pen">
+            .pen
+            <input id="penFile" type="file" accept=".pen,application/octet-stream" />
+          </label>
+          <button id="downloadJsonBtn" type="button" title="Save Netviz JSON">Save JSON</button>
+          <button id="exportDrawioBtn" type="button" title="Export draw.io XML">Export .drawio</button>
+        </nav>
+        <div class="version">0.0.2</div>
+      </header>
+
+      <section class="workspace" aria-label="Netviz architecture editor">
+        <aside class="panel sidebar">
+          <div class="panel-head">
+            <div class="tabs" role="tablist" aria-label="Sidebar">
+              <button id="blocksTab" class="tab is-active" type="button">Blocks</button>
+              <button id="layersTab" class="tab" type="button">Layers</button>
+              <button id="optionsTab" class="tab" type="button">Options</button>
+            </div>
+          </div>
+          <div class="side-content">
+            <section id="blocksPane" class="pane is-active" aria-label="Blocks"></section>
+            <section id="layersPane" class="pane" aria-label="Layers"></section>
+            <section id="optionsPane" class="pane" aria-label="Options">
+              <label class="toggle-row">
+                <input id="gridToggle" type="checkbox" checked />
+                <span>Grid</span>
+              </label>
+              <label class="toggle-row">
+                <input id="snapToggle" type="checkbox" checked />
+                <span>Snap</span>
+              </label>
+              <label class="toggle-row">
+                <input id="miniMapToggle" type="checkbox" checked />
+                <span>Minimap</span>
+              </label>
+              <div class="field">
+                <label for="zoomSlider">Zoom</label>
+                <input id="zoomSlider" type="range" min="55" max="140" value="100" />
+              </div>
+              <div class="button-grid">
+                <button id="loadSample" type="button">Sample</button>
+                <button id="clearBtn" type="button">Clear</button>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <section class="panel canvas-panel">
+          <div class="panel-head">
+            <h2 id="canvasTitle">Design</h2>
+            <div id="statusLine" class="status-line">Ready</div>
+          </div>
+          <div id="canvasViewport" class="canvas-viewport">
+            <div id="canvasStage" class="canvas-stage">
+              <svg id="edgeLayer" class="edge-layer" width="2200" height="1400" aria-hidden="true"></svg>
+              <div id="nodeLayer" class="node-layer"></div>
+            </div>
+            <div id="miniMap" class="mini-map" aria-label="Minimap"></div>
+          </div>
+        </section>
+
+        <aside class="panel inspector">
+          <div class="panel-head">
+            <div class="tabs" role="tablist" aria-label="Inspector">
+              <button id="inspectTab" class="tab is-active" type="button">Inspector</button>
+              <button id="jsonTab" class="tab" type="button">JSON</button>
+              <button id="reportTab" class="tab" type="button">Report</button>
+            </div>
+          </div>
+          <div class="inspector-content">
+            <section id="inspectPane" class="pane is-active" aria-label="Inspector"></section>
+            <section id="jsonPane" class="pane" aria-label="JSON source">
+              <textarea id="snapshotInput" spellcheck="false"></textarea>
+              <div class="json-actions">
+                <button id="applyJsonBtn" type="button">Apply JSON</button>
+              </div>
+            </section>
+            <section id="reportPane" class="pane" aria-label="Conversion report">
+              <pre id="reportOutput"></pre>
+            </section>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/apps/web/app.js"></script>
+  </body>
+</html>
