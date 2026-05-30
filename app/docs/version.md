@@ -1,6 +1,32 @@
 # Version Log
 
-Current version: `0.0.20`
+Current version: `0.0.21`
+
+## 0.0.21 - 2026-05-30
+
+Scope: simplify the Preview chrome by hiding editor command groups and
+application action buttons while keeping the centered Design/Preview switch
+available for returning to edit mode.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/index.css`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.21`.
+- Browser smoke confirms Preview hides the history, edit, tools, check, file,
+  version, theme, and settings controls while retaining the Design/Preview
+  switch and full-canvas view.
 
 ## 0.0.20 - 2026-05-30
 

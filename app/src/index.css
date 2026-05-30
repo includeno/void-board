@@ -430,6 +430,11 @@ body.is-preview {
   background: var(--chrome-bg);
 }
 
+body.is-preview .toolbar,
+body.is-preview .topbar-actions {
+  display: none;
+}
+
 body.is-preview .sidebar,
 body.is-preview .inspector {
   display: none;
