@@ -30,3 +30,6 @@ __pycache__/
 # Local generated conversion output
 app/tmp/
 app/out/
+
+# Local browser automation snapshots
+.playwright-mcp/

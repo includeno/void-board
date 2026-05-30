@@ -6,7 +6,7 @@ import { createReport, normalizeSnapshot, validateSnapshot } from "../src/format
 import { drawioToTopoBoard, topoboardToDrawio } from "../src/format/drawio";
 import { inspectPen } from "../src/format/pen-inspect";
 
-const VERSION = "0.0.19";
+const VERSION = "0.0.20";
 const TOOLS = [
   {
     name: "list_topoboard_examples",

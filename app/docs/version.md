@@ -1,6 +1,33 @@
 # Version Log
 
-Current version: `0.0.19`
+Current version: `0.0.20`
+
+## 0.0.20 - 2026-05-30
+
+Scope: fix the day-mode color leak in the Web inspector and workspace chrome
+by moving hard-coded dark control, card, custom block, code, and minimap
+surfaces onto shared chrome variables with day-mode equivalents.
+
+Changed files:
+
+- `../.gitignore`
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/index.css`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.20`.
+- Browser smoke confirms day mode no longer leaves inspector search inputs,
+  custom block controls, geometry fields, color inputs, workspace gutters, or
+  the minimap on dark chrome colors.
 
 ## 0.0.19 - 2026-05-30
 
