@@ -1,6 +1,37 @@
 # Version Log
 
-Current version: `0.0.15`
+Current version: `0.0.16`
+
+## 0.0.16 - 2026-05-30
+
+Scope: correct the Web chrome sizing by moving workspace state into compact
+Design/Preview tabs, shrinking Select/Connect/Fit back into tool icons, adding
+a Preview layout that hides side panels, renders diagrams as a scaled dark
+presentation view, and reduces the minimap default size.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/components/canvas.tsx`
+- `src/components/toolbar.tsx`
+- `src/lib/dom.ts`
+- `src/store/app-store.ts`
+- `src/index.css`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.16`.
+- Browser smoke confirms the compact toolbar, Design/Preview tabs, Preview
+  layout, dark scaled preview rendering, hidden preview scrollbars, smaller
+  minimap, and no relevant console errors.
 
 ## 0.0.15 - 2026-05-30
 

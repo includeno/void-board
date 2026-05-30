@@ -13,6 +13,10 @@
           <h1>TopoBoard Workbench</h1>
           <p>Architecture diagram editor with draw.io and .pen tools</p>
         </div>
+        <div class="work-tabs" role="tablist" aria-label="Workspace view">
+          <button id="designViewBtn" class="work-tab is-active" type="button" role="tab" aria-selected="true">Design</button>
+          <button id="previewViewBtn" class="work-tab" type="button" role="tab" aria-selected="false">Preview</button>
+        </div>
         <nav class="toolbar" aria-label="Editor commands">
           <div class="toolbar-cluster compact-cluster" aria-label="History">
             <span class="cluster-label">History</span>
@@ -24,35 +28,19 @@
             <button id="duplicateBtn" class="icon-button" type="button" title="Duplicate selected node" aria-label="Duplicate selected node"><span aria-hidden="true">⧉</span></button>
             <button id="deleteBtn" class="icon-button danger-action" type="button" title="Delete selected node or edge" aria-label="Delete selected node or edge"><span aria-hidden="true">⌫</span></button>
           </div>
-          <div class="toolbar-cluster mode-cluster" aria-label="Work mode">
-            <span class="cluster-label">Mode</span>
-            <button id="selectModeBtn" class="command-button is-active" type="button" title="Select and move nodes">
-              <span class="command-icon" aria-hidden="true">⌁</span>
-              <span class="command-copy"><strong>Select</strong><small>Move nodes</small></span>
-            </button>
-            <button id="connectModeBtn" class="command-button" type="button" title="Connect nodes with an edge">
-              <span class="command-icon" aria-hidden="true">⛓</span>
-              <span class="command-copy"><strong>Connect</strong><small>Draw edge</small></span>
-            </button>
-          </div>
-          <div class="toolbar-cluster compact-cluster" aria-label="View">
-            <span class="cluster-label">View</span>
-            <button id="fitBtn" class="command-button slim-command" type="button" title="Fit the canvas into view">
-              <span class="command-icon" aria-hidden="true">⛶</span>
-              <span class="command-copy"><strong>Fit</strong></span>
-            </button>
+          <div class="toolbar-cluster compact-cluster" aria-label="Canvas tools">
+            <span class="cluster-label">Tools</span>
+            <button id="selectModeBtn" class="icon-button is-active" type="button" title="Select and move nodes" aria-label="Select and move nodes"><span aria-hidden="true">⌁</span></button>
+            <button id="connectModeBtn" class="icon-button" type="button" title="Connect nodes with an edge" aria-label="Connect nodes with an edge"><span aria-hidden="true">⛓</span></button>
+            <button id="fitBtn" class="icon-button" type="button" title="Fit the canvas into view" aria-label="Fit the canvas into view"><span aria-hidden="true">⛶</span></button>
           </div>
           <div class="toolbar-cluster compact-cluster" aria-label="Validation">
             <span class="cluster-label">Check</span>
-            <button id="validateBtn" class="command-button slim-command" type="button" title="Validate the current TopoBoard snapshot">
-              <span class="command-icon" aria-hidden="true">✓</span>
-              <span class="command-copy"><strong>Validate</strong></span>
-            </button>
+            <button id="validateBtn" class="icon-button" type="button" title="Validate the current TopoBoard snapshot" aria-label="Validate the current TopoBoard snapshot"><span aria-hidden="true">✓</span></button>
           </div>
           <details class="toolbar-menu">
-            <summary class="menu-trigger" title="Import, inspect, save, and export files">
+            <summary class="menu-trigger compact-trigger" title="Import, inspect, save, and export files" aria-label="File actions">
               <span class="command-icon" aria-hidden="true">▤</span>
-              <span class="command-copy"><strong>Files</strong><small>Import / export</small></span>
             </summary>
             <div class="menu-panel">
               <label class="menu-item" title="Open a TopoBoard JSON snapshot">
@@ -81,7 +69,7 @@
             </div>
           </details>
         </nav>
-        <div class="version">0.0.15</div>
+        <div class="version">0.0.16</div>
       </header>
 
       <section class="workspace" aria-label="TopoBoard architecture editor">

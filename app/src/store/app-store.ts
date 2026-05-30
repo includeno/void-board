@@ -8,6 +8,7 @@ export function createStore() {
     selectedNodeId: "gateway",
     selectedEdgeId: "",
     mode: "select",
+    viewMode: "design",
     connectSourceId: "",
     zoom: 1,
     showGrid: true,
@@ -75,6 +76,13 @@ export function createStore() {
     setMode(mode) {
       state.mode = mode;
       state.connectSourceId = "";
+    },
+    setViewMode(mode) {
+      state.viewMode = mode === "preview" ? "preview" : "design";
+      if (state.viewMode === "preview") {
+        state.mode = "select";
+        state.connectSourceId = "";
+      }
     },
     setSidebarTab(tab) {
       state.sidebarTab = tab;
@@ -260,6 +268,7 @@ function snapshotState(state) {
     snapshot: structuredClone(state.snapshot),
     selectedNodeId: state.selectedNodeId,
     selectedEdgeId: state.selectedEdgeId,
+    viewMode: state.viewMode,
   };
 }
 
@@ -267,6 +276,7 @@ function restoreState(state, saved) {
   state.snapshot = normalizeSnapshot(saved.snapshot);
   state.selectedNodeId = saved.selectedNodeId;
   state.selectedEdgeId = saved.selectedEdgeId;
+  state.viewMode = saved.viewMode || state.viewMode || "design";
   state.connectSourceId = "";
 }
 

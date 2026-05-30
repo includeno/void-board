@@ -54,19 +54,20 @@ pre {
 }
 
 .topbar {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(240px, auto) minmax(160px, 1fr) auto auto;
   align-items: center;
-  justify-content: stretch;
-  gap: 16px;
+  gap: 10px;
   min-width: 0;
-  padding: 8px 12px;
+  padding: 6px 12px;
   border-bottom: 1px solid var(--chrome-line);
   background: var(--chrome-bg);
   color: var(--chrome-text);
 }
 
 .brand {
-  min-width: 210px;
+  min-width: 240px;
 }
 
 h1,
@@ -92,6 +93,7 @@ h2 {
 }
 
 .version {
+  grid-column: 4;
   padding: 5px 9px;
   border: 1px solid var(--chrome-line);
   border-radius: 999px;
@@ -101,13 +103,55 @@ h2 {
 }
 
 .toolbar {
+  grid-column: 3;
   display: flex;
-  flex: 1;
+  justify-self: end;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
+  justify-content: flex-end;
+  gap: 6px;
   min-width: 0;
+}
+
+.work-tabs {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(78px, auto));
+  transform: translate(-50%, -50%);
+  gap: 3px;
+  min-height: 36px;
+  padding: 3px;
+  border: 1px solid var(--chrome-line);
+  border-radius: 11px;
+  background: var(--chrome-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.work-tab {
+  min-height: 28px;
+  min-width: 78px;
+  padding: 0 16px;
+  border-color: transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.work-tab:hover {
+  border-color: transparent;
+  background: var(--chrome-panel-3);
+  color: var(--chrome-text);
+}
+
+.work-tab.is-active {
+  border-color: var(--chrome-line-strong);
+  background: var(--chrome-panel-3);
+  color: var(--chrome-text);
 }
 
 .toolbar-cluster,
@@ -116,10 +160,10 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 42px;
-  padding: 4px;
+  min-height: 36px;
+  padding: 3px;
   border: 1px solid var(--chrome-line);
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--chrome-panel);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.22);
 }
@@ -128,7 +172,7 @@ h2 {
   align-self: stretch;
   display: inline-flex;
   align-items: center;
-  padding: 0 7px;
+  padding: 0 6px;
   color: var(--chrome-muted);
   font-size: 10px;
   font-weight: 760;
@@ -164,11 +208,11 @@ h2 {
 }
 
 .icon-button {
-  width: 34px;
-  min-height: 34px;
+  width: 30px;
+  min-height: 30px;
   padding: 0;
-  border-radius: 8px;
-  font-size: 16px;
+  border-radius: 7px;
+  font-size: 15px;
 }
 
 .command-icon,
@@ -241,7 +285,7 @@ h2 {
 }
 
 .toolbar-menu {
-  padding: 4px;
+  padding: 3px;
 }
 
 .toolbar-menu summary {
@@ -254,6 +298,17 @@ h2 {
 
 .menu-trigger {
   cursor: pointer;
+}
+
+.compact-trigger {
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+}
+
+.compact-trigger .command-icon {
+  width: 24px;
+  height: 24px;
 }
 
 .menu-panel {
@@ -304,6 +359,93 @@ h2 {
   min-height: 0;
   padding: 10px;
   background: #0d1117;
+}
+
+body.is-preview .workspace {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  min-height: 0;
+  background: var(--chrome-bg);
+}
+
+body.is-preview {
+  overflow: hidden;
+  background: var(--chrome-bg);
+}
+
+body.is-preview .shell {
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+body.is-preview .sidebar,
+body.is-preview .inspector {
+  display: none;
+}
+
+body.is-preview .canvas-panel {
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+body.is-preview .canvas-panel > .panel-head {
+  display: none;
+}
+
+body.is-preview .canvas-viewport {
+  background:
+    radial-gradient(circle at 1px 1px, #2c3442 1.5px, transparent 1.6px),
+    var(--chrome-bg);
+  background-size: 40px 40px;
+  scrollbar-width: none;
+}
+
+body.is-preview .canvas-viewport::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+body.is-preview .canvas-stage {
+  transform: translate(80px, 70px) scale(calc(var(--zoom) * 1.45));
+}
+
+body.is-preview .diagram-node {
+  border-color: #2f3745 !important;
+  background: #15191f !important;
+  color: #f8fafc !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  cursor: default;
+}
+
+body.is-preview .diagram-node.is-selected {
+  outline-color: #20c997;
+}
+
+body.is-preview .node-icon {
+  background: rgba(92, 99, 154, 0.34);
+}
+
+body.is-preview .node-subtitle {
+  color: #aeb6c6 !important;
+}
+
+body.is-preview .edge-path {
+  stroke: #a5afbd;
+  stroke-width: 2.75px;
+}
+
+body.is-preview .edge-hit.is-selected + .edge-path,
+body.is-preview .edge-path.is-selected {
+  stroke: #5daeff;
+}
+
+body.is-preview .edge-label {
+  fill: #f5f7fb;
+  stroke: #0b0d12;
 }
 
 .panel {
@@ -762,16 +904,31 @@ input[type="file"] {
 }
 
 .mini-map {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 154px;
-  height: 98px;
+  position: fixed;
+  right: 410px;
+  bottom: 20px;
+  z-index: 12;
+  width: 124px;
+  height: 76px;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--chrome-line-strong);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 10px 30px rgba(23, 32, 51, 0.12);
+  background: rgba(17, 21, 26, 0.92);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+}
+
+body.is-preview .mini-map {
+  right: 16px;
+  bottom: 16px;
+  opacity: 0.94;
+}
+
+body.is-preview .diagram-node.type-text {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: #dbe7f7 !important;
+  box-shadow: none;
+  opacity: 0.78;
 }
 
 .mini-map.is-hidden {
@@ -989,27 +1146,22 @@ pre {
   }
 
   .topbar {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .toolbar {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 720px) {
-  .topbar {
-    display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "brand version"
+      "worktabs worktabs"
       "toolbar toolbar";
-    gap: 8px;
   }
 
   .brand {
     grid-area: brand;
+  }
+
+  .work-tabs {
+    grid-area: worktabs;
+    position: static;
+    transform: none;
+    justify-self: center;
   }
 
   .version {
@@ -1018,7 +1170,31 @@ pre {
 
   .toolbar {
     grid-area: toolbar;
+    justify-self: start;
+    justify-content: flex-start;
+  }
+
+  .mini-map {
+    right: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand version"
+      "worktabs worktabs"
+      "toolbar toolbar";
+    gap: 8px;
+  }
+
+  .toolbar {
     width: 100%;
+  }
+
+  .work-tabs {
+    justify-self: stretch;
   }
 
   .toolbar button,

@@ -18,6 +18,7 @@ export function queryDom() {
     gridToggle: document.querySelector("#gridToggle"),
     snapToggle: document.querySelector("#snapToggle"),
     miniMapToggle: document.querySelector("#miniMapToggle"),
+    canvasTitle: document.querySelector("#canvasTitle"),
   };
 }
 
@@ -42,6 +43,13 @@ export function updateToolbarButtons(state) {
   document.querySelector("#deleteBtn").disabled = !state.selectedNodeId && !state.selectedEdgeId;
   document.querySelector("#selectModeBtn").classList.toggle("is-active", state.mode === "select");
   document.querySelector("#connectModeBtn").classList.toggle("is-active", state.mode === "connect");
+  document.querySelector("#designViewBtn").classList.toggle("is-active", state.viewMode === "design");
+  document.querySelector("#previewViewBtn").classList.toggle("is-active", state.viewMode === "preview");
+  document.querySelector("#designViewBtn").setAttribute("aria-selected", String(state.viewMode === "design"));
+  document.querySelector("#previewViewBtn").setAttribute("aria-selected", String(state.viewMode === "preview"));
+  document.body.classList.toggle("is-preview", state.viewMode === "preview");
+  const title = document.querySelector("#canvasTitle");
+  if (title) title.textContent = state.viewMode === "preview" ? "Preview" : "Design";
 }
 
 export function writeReport(dom, value) {

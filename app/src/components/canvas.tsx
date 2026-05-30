@@ -37,8 +37,8 @@ function renderMiniMap({ dom, store }) {
   }), { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity });
   const width = Math.max(1, bounds.maxX - bounds.minX);
   const height = Math.max(1, bounds.maxY - bounds.minY);
-  const scale = Math.min(130 / width, 74 / height);
+  const scale = Math.min(100 / width, 52 / height);
   dom.miniMap.innerHTML = nodes.map((node) => `
-    <span class="mini-node" style="left:${10 + (node.position.x - bounds.minX) * scale}px;top:${10 + (node.position.y - bounds.minY) * scale}px;width:${Math.max(3, node.width * scale)}px;height:${Math.max(3, node.height * scale)}px;background:${nodeStroke(store.state.snapshot, node)}"></span>
+    <span class="mini-node" style="left:${9 + (node.position.x - bounds.minX) * scale}px;top:${9 + (node.position.y - bounds.minY) * scale}px;width:${Math.max(3, node.width * scale)}px;height:${Math.max(3, node.height * scale)}px;background:${nodeStroke(store.state.snapshot, node)}"></span>
   `).join("");
 }

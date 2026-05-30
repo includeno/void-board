@@ -15,6 +15,17 @@ export function wireToolbar({ dom, store, actions }) {
   document.querySelector("#duplicateBtn").addEventListener("click", () => actions.commit(() => store.duplicateSelected(), "Node duplicated"));
   document.querySelector("#deleteBtn").addEventListener("click", () => actions.commit(() => store.deleteSelected(), "Selection deleted"));
   document.querySelector("#fitBtn").addEventListener("click", actions.fitCanvas);
+  document.querySelector("#designViewBtn").addEventListener("click", () => {
+    store.setViewMode("design");
+    actions.updateStatus("Design view");
+    actions.renderAll();
+  });
+  document.querySelector("#previewViewBtn").addEventListener("click", () => {
+    store.setViewMode("preview");
+    actions.updateStatus("Preview view");
+    actions.renderAll();
+    requestAnimationFrame(actions.fitCanvas);
+  });
   document.querySelector("#selectModeBtn").addEventListener("click", () => {
     store.setMode("select");
     actions.updateStatus("Select mode");
