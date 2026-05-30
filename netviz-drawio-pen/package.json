@@ -1,6 +1,6 @@
 {
   "name": "netviz-drawio-pen",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
   "type": "module",
   "bin": {
@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "node ./scripts/serve-web.js",
+    "cli": "node ./bin/netviz-format.js",
     "validate": "node ./tests/run-tests.js",
     "test": "node ./tests/run-tests.js",
     "mcp": "node ./mcp/server.js"

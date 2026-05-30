@@ -1,6 +1,27 @@
 # Version Log
 
-Current version: `0.0.2`
+Current version: `0.0.3`
+
+## 0.0.3 - 2026-05-30
+
+Scope: CLI entrypoint for validation, draw.io conversion, and `.pen`
+inspection.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `bin/netviz-format.js`
+- `tests/run-tests.js`
+- `docs/version.md`
+
+Verification:
+
+- CLI validates `examples/basic.netviz.json`.
+- CLI exports Netviz JSON to uncompressed `.drawio`.
+- CLI imports the generated `.drawio` back to Netviz JSON.
+- CLI inspects JSON-like `.pen` samples and returns structured detection.
+- `npm run test` exercises the CLI and shared conversion modules.
 
 ## 0.0.2 - 2026-05-30
 
