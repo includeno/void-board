@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.4`
+Current release: `0.0.5`
 
 Version history and release rules are tracked in `docs/version.md`.
 
@@ -28,6 +28,10 @@ npm run dev
 
 Open the printed localhost URL to validate Netviz JSON, preview topology,
 export `.drawio`, import uncompressed `.drawio`, and inspect `.pen` files.
+
+Blocks are resolved through `src/registry.js`, so the sidebar palette,
+inspector picker, canvas rendering, and custom block persistence all share the
+same block model.
 
 ## CLI
 

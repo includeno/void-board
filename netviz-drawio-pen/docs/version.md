@@ -1,6 +1,35 @@
 # Version Log
 
-Current version: `0.0.4`
+Current version: `0.0.5`
+
+## 0.0.5 - 2026-05-30
+
+Scope: make the Web block palette and inspector extensible through a shared
+registry model.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `apps/web/index.html`
+- `apps/web/app.js`
+- `apps/web/styles.css`
+- `bin/netviz-format.js`
+- `mcp/server.js`
+- `src/registry.js`
+- `tests/run-tests.js`
+- `docs/version.md`
+
+Verification:
+
+- Left palette and right inspector now resolve blocks from one shared registry.
+- Inspector no longer uses the native block dropdown; it uses searchable block
+  cards that include custom blocks.
+- Palette can create custom blocks and stores them in `snapshot.customBlocks`.
+- Project version displays are synchronized to `0.0.5`.
+- Browser smoke confirmed no native Inspector block select remains and custom
+  blocks appear in both sidebar and Inspector picker.
+- `npm run test` covers registry custom-block resolution.
 
 ## 0.0.4 - 2026-05-30
 

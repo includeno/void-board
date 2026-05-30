@@ -1,29 +1,18 @@
 import { normalizeSnapshot, validateSnapshot, labelForNode } from "../../src/core.js";
 import { drawioToNetviz, netvizToDrawio } from "../../src/drawio.js";
 import { inspectPen } from "../../src/pen-inspect.js";
+import {
+  FILL_PRESETS,
+  NODE_TYPE_DEFS,
+  SHAPE_BLOCKS,
+  STROKE_PRESETS,
+  blocksForSnapshot,
+  createCustomBlock,
+  customBlocksForSnapshot,
+  resolveBlock,
+} from "../../src/registry.js";
 import { sampleSnapshot } from "../../src/sample.js";
 
-const CORE_BLOCKS = [
-  { id: "server", label: "Server", subtitle: "Linux host", accent: "#1d65a6", fill: "#e8f2ff" },
-  { id: "loadbalancer", label: "Load Balancer", subtitle: "L4 / L7", accent: "#1b7c63", fill: "#e9f7ef" },
-  { id: "firewall", label: "Firewall", subtitle: "Perimeter", accent: "#a33b3b", fill: "#fff0e6" },
-  { id: "proxy", label: "Proxy", subtitle: "Forward / reverse", accent: "#6d55b8", fill: "#f1edff" },
-  { id: "container", label: "Container", subtitle: "Runtime unit", accent: "#036985", fill: "#e9fbfb" },
-  { id: "database", label: "Database", subtitle: "Postgres / MySQL", accent: "#a86216", fill: "#fff7df" },
-  { id: "service-provider", label: "Service Provider", subtitle: "External system", accent: "#0f766e", fill: "#e8f7f3" },
-];
-
-const SHAPES = [
-  { type: "shape", shape: "rectangle", label: "Rectangle", subtitle: "Generic block" },
-  { type: "shape", shape: "circle", label: "Circle", subtitle: "Boundary or service" },
-  { type: "text", label: "Text", subtitle: "Annotation" },
-  { type: "step", label: "Step", subtitle: "Numbered action" },
-  { type: "tunnel", label: "Tunnel", subtitle: "Network path" },
-  { type: "code", label: "Code", subtitle: "Snippet note" },
-];
-
-const COLORS = ["#e8f2ff", "#e9f7ef", "#fff0e6", "#f1edff", "#e9fbfb", "#fff7df", "#f8fafc", "#172033"];
-const STROKES = ["#2463a6", "#20865a", "#b85c18", "#6d55b8", "#1d7c82", "#a86216", "#475569", "#111827"];
 const GRID_SIZE = 24;
 
 const dom = {
@@ -167,21 +156,43 @@ function renderCanvasOnly() {
 }
 
 function renderPalette() {
+  const allBlocks = blocksForSnapshot(state.snapshot);
+  const coreBlocks = allBlocks.filter((block) => block.builtin);
+  const customBlocks = customBlocksForSnapshot(state.snapshot);
   dom.blocksPane.innerHTML = `
     <div class="palette-section">
       <div class="section-label">Core</div>
       <div class="chip-list">
-        ${CORE_BLOCKS.map((block) => chipHtml({ kind: "infra", blockId: block.id, label: block.label, subtitle: block.subtitle })).join("")}
+        ${coreBlocks.map((block) => chipHtml({ kind: "infra", blockId: block.id, label: block.label, subtitle: block.subtitle })).join("")}
       </div>
+      ${customBlocks.length > 0 ? `
+        <div class="section-label">Custom</div>
+        <div class="chip-list">
+          ${customBlocks.map((block) => chipHtml({ kind: "infra", blockId: block.id, label: block.label, subtitle: block.subtitle })).join("")}
+        </div>
+      ` : ""}
       <div class="section-label">Shapes</div>
       <div class="chip-list">
-        ${SHAPES.map((item) => chipHtml({ kind: item.type, shape: item.shape, label: item.label, subtitle: item.subtitle })).join("")}
+        ${SHAPE_BLOCKS.map((item) => chipHtml({ kind: item.type, shape: item.shape, label: item.label, subtitle: item.subtitle })).join("")}
       </div>
+      <details class="custom-block-panel">
+        <summary>New custom block</summary>
+        <div class="custom-block-grid">
+          <input id="customBlockLabel" placeholder="Label, e.g. Redis Cache" />
+          <input id="customBlockSubtitle" placeholder="Subtitle, e.g. In-memory cache" />
+          <div class="inline-colors">
+            <label>Fill <input id="customBlockFill" type="color" value="#f8fafc" /></label>
+            <label>Stroke <input id="customBlockAccent" type="color" value="#475569" /></label>
+          </div>
+          <button id="addCustomBlockBtn" type="button">Add Block</button>
+        </div>
+      </details>
     </div>
   `;
   dom.blocksPane.querySelectorAll(".block-chip").forEach((button) => {
     button.addEventListener("click", () => addPaletteItem(JSON.parse(button.dataset.payload)));
   });
+  dom.blocksPane.querySelector("#addCustomBlockBtn")?.addEventListener("click", addCustomBlockFromPalette);
 }
 
 function chipHtml(payload) {
@@ -233,25 +244,35 @@ function renderInspector() {
 
 function nodeInspectorHtml(node) {
   const data = node.data || {};
+  const activeBlock = resolveBlock(state.snapshot, data.blockId);
+  const blockCards = blocksForSnapshot(state.snapshot).map((block) => `
+    <button class="block-picker-card ${block.id === activeBlock.id ? "is-selected" : ""}" type="button" data-block-id="${escapeAttr(block.id)}">
+      <span class="chip-icon" style="color:${block.accent};background:${block.fill}">${iconSvg(block.id)}</span>
+      <span>
+        <span class="chip-title">${escapeHtml(block.label)}</span>
+        <span class="chip-subtitle">${escapeHtml(block.subtitle)}${block.builtin ? "" : " · Custom"}</span>
+      </span>
+    </button>
+  `).join("");
   return `
     <div class="inspector-form">
       <div class="control">
         <label for="nodeLabel">Label</label>
         <input id="nodeLabel" value="${escapeAttr(labelForNode(node))}" />
       </div>
-      <div class="control-grid">
-        <div class="control">
-          <label for="nodeType">Type</label>
-          <select id="nodeType">
-            ${["infra", "shape", "text", "step", "tunnel", "code"].map((type) => `<option value="${type}" ${node.type === type ? "selected" : ""}>${type}</option>`).join("")}
-          </select>
+      <div class="control">
+        <label>Type</label>
+        <div class="segmented-control" id="nodeTypeGroup">
+          ${NODE_TYPE_DEFS.map((type) => `<button class="${node.type === type.id ? "is-active" : ""}" type="button" data-node-type="${type.id}">${type.label}</button>`).join("")}
         </div>
-        <div class="control">
-          <label for="blockId">Block</label>
-          <select id="blockId">
-            ${CORE_BLOCKS.map((block) => `<option value="${block.id}" ${data.blockId === block.id ? "selected" : ""}>${block.label}</option>`).join("")}
-          </select>
+      </div>
+      <div class="control">
+        <div class="label-row">
+          <label for="blockSearch">Block</label>
+          <span>${escapeHtml(activeBlock.builtin ? "Built-in" : "Custom")}</span>
         </div>
+        <input id="blockSearch" placeholder="Search blocks" value="" />
+        <div class="block-picker" id="blockPicker">${blockCards}</div>
       </div>
       <div class="control-grid">
         <div class="control">
@@ -273,11 +294,11 @@ function nodeInspectorHtml(node) {
       </div>
       <div class="control">
         <label>Fill</label>
-        <div class="swatches" id="fillSwatches">${COLORS.map((color) => `<button class="swatch" type="button" data-fill="${color}" style="background:${color}" title="${color}"></button>`).join("")}</div>
+        <div class="swatches" id="fillSwatches">${FILL_PRESETS.map((color) => `<button class="swatch" type="button" data-fill="${color}" style="background:${color}" title="${color}"></button>`).join("")}</div>
       </div>
       <div class="control">
         <label>Stroke</label>
-        <div class="swatches" id="strokeSwatches">${STROKES.map((color) => `<button class="swatch" type="button" data-stroke="${color}" style="background:${color}" title="${color}"></button>`).join("")}</div>
+        <div class="swatches" id="strokeSwatches">${STROKE_PRESETS.map((color) => `<button class="swatch" type="button" data-stroke="${color}" style="background:${color}" title="${color}"></button>`).join("")}</div>
       </div>
       <div class="button-grid">
         <button id="frontBtn" type="button">Front</button>
@@ -306,7 +327,7 @@ function edgeInspectorHtml(edge) {
       </div>
       <div class="control">
         <label>Stroke</label>
-        <div class="swatches" id="edgeStrokeSwatches">${STROKES.map((color) => `<button class="swatch" type="button" data-stroke="${color}" style="background:${color}" title="${color}"></button>`).join("")}</div>
+        <div class="swatches" id="edgeStrokeSwatches">${STROKE_PRESETS.map((color) => `<button class="swatch" type="button" data-stroke="${color}" style="background:${color}" title="${color}"></button>`).join("")}</div>
       </div>
     </div>
   `;
@@ -314,8 +335,21 @@ function edgeInspectorHtml(edge) {
 
 function wireNodeInspector(node) {
   bindInput("#nodeLabel", (value) => updateSelectedNode({ data: { ...node.data, label: value } }));
-  bindInput("#nodeType", (value) => updateSelectedNode({ type: value }));
-  bindInput("#blockId", (value) => updateSelectedNode({ data: { ...node.data, blockId: value } }));
+  document.querySelector("#nodeTypeGroup")?.addEventListener("click", (event) => {
+    const type = event.target?.dataset?.nodeType;
+    if (type) updateSelectedNode({ type });
+  });
+  document.querySelector("#blockPicker")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-block-id]");
+    if (!button) return;
+    applyBlockToSelected(button.dataset.blockId);
+  });
+  document.querySelector("#blockSearch")?.addEventListener("input", (event) => {
+    const query = event.target.value.trim().toLowerCase();
+    document.querySelectorAll("#blockPicker [data-block-id]").forEach((button) => {
+      button.hidden = query && !button.textContent.toLowerCase().includes(query);
+    });
+  });
   bindInput("#nodeX", (value) => updateSelectedNode({ position: { ...node.position, x: numberFrom(value, node.position.x) } }));
   bindInput("#nodeY", (value) => updateSelectedNode({ position: { ...node.position, y: numberFrom(value, node.position.y) } }));
   bindInput("#nodeW", (value) => updateSelectedNode({ width: numberFrom(value, node.width), style: { ...node.style, width: numberFrom(value, node.width) } }));
@@ -507,7 +541,7 @@ function handleNodeClick(id) {
 function addPaletteItem(payload) {
   commit(() => {
     const index = state.snapshot.nodes.length;
-    const block = CORE_BLOCKS.find((item) => item.id === payload.blockId);
+    const block = payload.blockId ? resolveBlock(state.snapshot, payload.blockId) : null;
     const node = createNodeFromPayload(payload, {
       x: 96 + (index % 4) * 220,
       y: 96 + Math.floor(index / 4) * 150,
@@ -519,9 +553,26 @@ function addPaletteItem(payload) {
   }, "Node added");
 }
 
+function addCustomBlockFromPalette() {
+  const labelInput = dom.blocksPane.querySelector("#customBlockLabel");
+  const subtitleInput = dom.blocksPane.querySelector("#customBlockSubtitle");
+  const fillInput = dom.blocksPane.querySelector("#customBlockFill");
+  const accentInput = dom.blocksPane.querySelector("#customBlockAccent");
+  commit(() => {
+    const block = createCustomBlock(state.snapshot, {
+      label: labelInput?.value,
+      subtitle: subtitleInput?.value,
+      fill: fillInput?.value,
+      accent: accentInput?.value,
+    });
+    state.snapshot.customBlocks = [...(state.snapshot.customBlocks || []), block];
+  }, "Custom block added");
+  setSidebarTab("blocks");
+}
+
 function createNodeFromPayload(payload, defaults) {
   const id = uniqueId(payload.blockId || payload.kind || "node");
-  const block = CORE_BLOCKS.find((item) => item.id === payload.blockId);
+  const block = payload.blockId ? resolveBlock(state.snapshot, payload.blockId) : null;
   const type = payload.kind === "infra" ? "infra" : payload.kind;
   const width = type === "text" ? 210 : type === "code" ? 230 : 170;
   const height = type === "text" ? 56 : type === "code" ? 120 : 78;
@@ -552,6 +603,30 @@ function updateSelectedNode(patch) {
     if (patch.data) node.data = patch.data;
   }, "Node updated", { skipRender: true });
   renderAll();
+}
+
+function applyBlockToSelected(blockId) {
+  const node = selectedNode();
+  if (!node) return;
+  const block = resolveBlock(state.snapshot, blockId);
+  const oldBlock = resolveBlock(state.snapshot, node.data?.blockId);
+  const currentLabel = labelForNode(node);
+  const shouldAdoptLabel = !currentLabel || currentLabel === oldBlock.label || currentLabel === node.data?.blockId;
+  updateSelectedNode({
+    type: "infra",
+    data: {
+      ...node.data,
+      blockId: block.id,
+      label: shouldAdoptLabel ? block.label : currentLabel,
+      fillColor: block.fill,
+      strokeColor: block.accent,
+    },
+    style: {
+      ...node.style,
+      backgroundColor: block.fill,
+      borderColor: block.accent,
+    },
+  });
 }
 
 function updateSelectedEdge(patch) {
@@ -835,7 +910,7 @@ function uniqueId(prefix) {
 
 function subtitleFor(node) {
   if (node.type === "infra") {
-    return CORE_BLOCKS.find((block) => block.id === node.data?.blockId)?.subtitle || node.data?.blockId || "Infrastructure";
+    return resolveBlock(state.snapshot, node.data?.blockId)?.subtitle || node.data?.blockId || "Infrastructure";
   }
   if (node.type === "code") return "Snippet";
   if (node.type === "step") return "Workflow step";
@@ -846,12 +921,12 @@ function subtitleFor(node) {
 function nodeFill(node) {
   if (node.type === "code") return "#172033";
   if (node.type === "text") return "transparent";
-  return node.data?.fillColor || node.style?.backgroundColor || CORE_BLOCKS.find((block) => block.id === node.data?.blockId)?.fill || "#e8f2ff";
+  return node.data?.fillColor || node.style?.backgroundColor || resolveBlock(state.snapshot, node.data?.blockId)?.fill || "#e8f2ff";
 }
 
 function nodeStroke(node) {
   if (node.type === "text") return "transparent";
-  return node.data?.strokeColor || node.style?.borderColor || CORE_BLOCKS.find((block) => block.id === node.data?.blockId)?.accent || "#2463a6";
+  return node.data?.strokeColor || node.style?.borderColor || resolveBlock(state.snapshot, node.data?.blockId)?.accent || "#2463a6";
 }
 
 function numberFrom(value, fallback) {

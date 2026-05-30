@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { normalizeSnapshot, validateSnapshot } from "../src/core.js";
 import { drawioToNetviz, netvizToDrawio } from "../src/drawio.js";
 import { inspectPen } from "../src/pen-inspect.js";
+import { blocksForSnapshot, createCustomBlock, resolveBlock } from "../src/registry.js";
 import { sampleSnapshot } from "../src/sample.js";
 
 const normalized = normalizeSnapshot(sampleSnapshot);
@@ -24,6 +25,19 @@ assert.equal(validateSnapshot(imported.snapshot).ok, true);
 const pen = inspectPen(JSON.stringify({ pages: [], nodes: [], connectors: [] }), "sample.pen");
 assert.equal(pen.detectedFormat, "json");
 assert.equal(pen.supportDepth, "candidate-import");
+
+const customBlock = createCustomBlock(sampleSnapshot, {
+  label: "Redis Cache",
+  subtitle: "In-memory cache",
+  fill: "#fff0e6",
+  accent: "#b85c18",
+});
+const snapshotWithCustom = normalizeSnapshot({
+  ...sampleSnapshot,
+  customBlocks: [customBlock],
+});
+assert.equal(resolveBlock(snapshotWithCustom, customBlock.id).label, "Redis Cache");
+assert.ok(blocksForSnapshot(snapshotWithCustom).some((block) => block.id === customBlock.id && !block.builtin));
 
 const tmp = await mkdtemp(join(tmpdir(), "netviz-format-"));
 const snapshotPath = join(tmp, "basic.netviz.json");
@@ -46,7 +60,7 @@ const mcpList = runMcp([
   { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
   { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
 ]);
-assert.equal(mcpList[0].result.serverInfo.version, "0.0.4");
+assert.equal(mcpList[0].result.serverInfo.version, "0.0.5");
 assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "convert_netviz_to_drawio"));
 
 const mcpCall = runMcp([

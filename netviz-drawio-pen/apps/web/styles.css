@@ -219,8 +219,51 @@ input[type="file"] {
   gap: 6px;
 }
 
+.custom-block-panel {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.custom-block-panel summary {
+  cursor: pointer;
+  padding: 9px 10px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.custom-block-grid {
+  display: grid;
+  gap: 8px;
+  padding: 0 10px 10px;
+}
+
+.custom-block-grid input {
+  min-height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  padding: 6px 8px;
+}
+
+.inline-colors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.inline-colors label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 720;
+}
+
 .block-chip,
-.layer-row {
+.layer-row,
+.block-picker-card {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
   align-items: center;
@@ -236,7 +279,9 @@ input[type="file"] {
 
 .block-chip:hover,
 .layer-row:hover,
-.layer-row.is-selected {
+.layer-row.is-selected,
+.block-picker-card:hover,
+.block-picker-card.is-selected {
   border-color: var(--blue);
   background: #f2f8ff;
 }
@@ -510,6 +555,19 @@ input[type="file"] {
   gap: 6px;
 }
 
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label-row span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
 .control input,
 .control select,
 .control textarea {
@@ -530,10 +588,37 @@ input[type="file"] {
   line-height: 1.45;
 }
 
+.segmented-control {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.segmented-control button {
+  min-width: 0;
+  padding: 0 8px;
+}
+
 .control-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+
+.block-picker {
+  display: grid;
+  gap: 6px;
+  max-height: 210px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.block-picker-card {
+  min-height: 44px;
+}
+
+.block-picker-card.is-selected {
+  box-shadow: inset 3px 0 0 var(--blue);
 }
 
 .swatches {
