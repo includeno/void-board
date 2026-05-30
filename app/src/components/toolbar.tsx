@@ -18,6 +18,18 @@ export function wireToolbar({ dom, store, actions }) {
   document.querySelector("#duplicateBtn").addEventListener("click", () => actions.commit(() => store.duplicateSelected(), "Node duplicated"));
   document.querySelector("#deleteBtn").addEventListener("click", () => actions.commit(() => store.deleteSelected(), "Selection deleted"));
   document.querySelector("#fitBtn").addEventListener("click", actions.fitCanvas);
+  dom.themeToggleBtn.addEventListener("click", () => {
+    store.toggleThemeMode();
+    actions.updateStatus(store.state.themeMode === "day" ? "Day mode" : "Night mode");
+    actions.renderCanvasOnly();
+  });
+  dom.settingsBtn.addEventListener("click", () => {
+    store.setViewMode("design");
+    store.setSidebarTab("options");
+    actions.updateStatus("Settings");
+    actions.renderAll();
+    requestAnimationFrame(actions.fitCanvas);
+  });
   document.querySelector("#designViewBtn").addEventListener("click", () => {
     store.setViewMode("design");
     actions.updateStatus("Design view");

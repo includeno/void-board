@@ -1,6 +1,37 @@
 # Version Log
 
-Current version: `0.0.18`
+Current version: `0.0.19`
+
+## 0.0.19 - 2026-05-30
+
+Scope: remove the default sample annotation text node and add icon-only
+top-right application controls with a day/night chrome toggle immediately to
+the left of the settings button. The settings button opens the existing Options
+panel without changing canvas styling.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/components/toolbar.tsx`
+- `src/data/sample.ts`
+- `src/lib/dom.ts`
+- `src/store/app-store.ts`
+- `src/index.css`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.19`.
+- Browser smoke confirms the sample annotation is absent, the rightmost
+  topbar control is settings, the adjacent icon toggles day/night chrome modes,
+  settings opens Options, and no relevant console errors occur.
 
 ## 0.0.18 - 2026-05-30
 

@@ -19,6 +19,8 @@ export function queryDom() {
     snapToggle: document.querySelector("#snapToggle"),
     miniMapToggle: document.querySelector("#miniMapToggle"),
     canvasTitle: document.querySelector("#canvasTitle"),
+    themeToggleBtn: document.querySelector("#themeToggleBtn"),
+    settingsBtn: document.querySelector("#settingsBtn"),
   };
 }
 
@@ -51,6 +53,12 @@ export function updateToolbarButtons(state) {
   document.querySelector("#designViewBtn").setAttribute("aria-selected", String(state.viewMode === "design"));
   document.querySelector("#previewViewBtn").setAttribute("aria-selected", String(state.viewMode === "preview"));
   document.body.classList.toggle("is-preview", state.viewMode === "preview");
+  document.body.classList.toggle("is-day", state.themeMode === "day");
+  const themeIcon = document.querySelector("#themeToggleBtn span");
+  const themeLabel = state.themeMode === "day" ? "Switch to night mode" : "Switch to day mode";
+  if (themeIcon) themeIcon.textContent = state.themeMode === "day" ? "☾" : "☼";
+  document.querySelector("#themeToggleBtn").setAttribute("aria-label", themeLabel);
+  document.querySelector("#themeToggleBtn").setAttribute("title", themeLabel);
   const title = document.querySelector("#canvasTitle");
   if (title) title.textContent = state.viewMode === "preview" ? "Preview" : "Design";
 }

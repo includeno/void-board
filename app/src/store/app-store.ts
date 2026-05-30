@@ -9,6 +9,7 @@ export function createStore() {
     selectedEdgeId: "",
     mode: "select",
     viewMode: "design",
+    themeMode: "night",
     connectSourceId: "",
     zoom: 1,
     pan: { x: 0, y: 0 },
@@ -91,6 +92,9 @@ export function createStore() {
     },
     setSidebarTab(tab) {
       state.sidebarTab = tab;
+    },
+    toggleThemeMode() {
+      state.themeMode = state.themeMode === "night" ? "day" : "night";
     },
     setInspectorTab(tab) {
       state.inspectorTab = tab;

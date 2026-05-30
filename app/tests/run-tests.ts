@@ -263,7 +263,7 @@ const mcpList = runMcp([
   { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
   { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
 ]);
-assert.equal(mcpList[0].result.serverInfo.version, "0.0.18");
+assert.equal(mcpList[0].result.serverInfo.version, "0.0.19");
 assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "list_topoboard_examples"));
 assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "get_topoboard_example"));
 assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "convert_topoboard_to_drawio"));

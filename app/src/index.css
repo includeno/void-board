@@ -30,6 +30,18 @@
   --pan-y: 0px;
 }
 
+body.is-day {
+  --chrome-bg: #f8fafc;
+  --chrome-panel: #ffffff;
+  --chrome-panel-2: #f3f6fa;
+  --chrome-panel-3: #e8f0fa;
+  --chrome-line: #cfd8e3;
+  --chrome-line-strong: #aebccd;
+  --chrome-text: #172033;
+  --chrome-muted: #5d6877;
+  --chrome-blue: #1d65a6;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -98,13 +110,20 @@ h2 {
 }
 
 .version {
-  grid-column: 4;
   padding: 5px 9px;
   border: 1px solid var(--chrome-line);
   border-radius: 999px;
   background: var(--chrome-panel-2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   white-space: nowrap;
+}
+
+.topbar-actions {
+  grid-column: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 6px;
 }
 
 .toolbar {
@@ -260,10 +279,18 @@ h2 {
 
 .toolbar button:hover,
 .toolbar .file-button:hover,
-.menu-trigger:hover {
+.menu-trigger:hover,
+.topbar-actions .icon-button:hover {
   border-color: var(--chrome-line-strong);
   background: var(--chrome-panel-3);
   color: var(--chrome-text);
+}
+
+.topbar-icon {
+  border: 1px solid var(--chrome-line);
+  background: var(--chrome-panel-2);
+  color: var(--chrome-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .toolbar button.is-active,
@@ -1049,6 +1076,38 @@ body.is-preview .mini-map {
   color: #dceaff;
 }
 
+body.is-day .tabs,
+body.is-day .custom-block-panel,
+body.is-day .advanced-options[open] {
+  background: #eef3f8;
+}
+
+body.is-day .toolbar button.is-active {
+  border-color: rgba(29, 101, 166, 0.34);
+  background: #dbeafe;
+  color: #174f86;
+}
+
+body.is-day .panel button:not(.tab):not(.block-chip):not(.layer-row):not(.block-picker-card):not(.swatch),
+body.is-day .json-actions button,
+body.is-day .block-chip,
+body.is-day .layer-row,
+body.is-day .block-picker-card {
+  background: #ffffff;
+  color: var(--chrome-text);
+}
+
+body.is-day .panel button:not(.tab):not(.block-chip):not(.layer-row):not(.block-picker-card):not(.swatch):hover,
+body.is-day .json-actions button:hover,
+body.is-day .block-chip:hover,
+body.is-day .layer-row:hover,
+body.is-day .layer-row.is-selected,
+body.is-day .block-picker-card:hover,
+body.is-day .block-picker-card.is-selected {
+  background: #e8f0fa;
+  color: var(--chrome-text);
+}
+
 .empty-state {
   padding: 18px 12px;
   color: var(--chrome-muted);
@@ -1107,7 +1166,7 @@ pre {
   .topbar {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "brand version"
+      "brand actions"
       "worktabs worktabs"
       "toolbar toolbar";
   }
@@ -1123,8 +1182,8 @@ pre {
     justify-self: center;
   }
 
-  .version {
-    grid-area: version;
+  .topbar-actions {
+    grid-area: actions;
   }
 
   .toolbar {
@@ -1142,7 +1201,7 @@ pre {
   .topbar {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "brand version"
+      "brand actions"
       "worktabs worktabs"
       "toolbar toolbar";
     gap: 8px;

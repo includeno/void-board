@@ -28,15 +28,6 @@ export const sampleSnapshot = {
       data: { label: "Postgres", blockId: "database" },
       style: { width: 160, height: 86 },
     },
-    {
-      id: "note",
-      type: "text",
-      position: { x: 306, y: 260 },
-      width: 210,
-      height: 56,
-      data: { label: "TopoBoard snapshot stays the source of truth" },
-      style: { width: 210, height: 56 },
-    },
   ],
   edges: [
     { id: "edge-client-gateway", source: "client", target: "gateway", type: "labeled", data: { label: "HTTPS" } },
