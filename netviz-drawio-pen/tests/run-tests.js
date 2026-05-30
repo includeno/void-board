@@ -42,6 +42,20 @@ const importedSnapshot = JSON.parse(await readFile(importedPath, "utf8"));
 assert.equal(importedSnapshot.nodes.length, sampleSnapshot.nodes.length);
 assert.equal(importedSnapshot.edges.length, sampleSnapshot.edges.length);
 
+const mcpList = runMcp([
+  { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
+  { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
+]);
+assert.equal(mcpList[0].result.serverInfo.version, "0.0.4");
+assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "convert_netviz_to_drawio"));
+
+const mcpCall = runMcp([
+  { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
+  { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "validate_netviz_snapshot", arguments: { snapshot: sampleSnapshot } } },
+]);
+const mcpValidation = JSON.parse(mcpCall[1].result.content[0].text);
+assert.equal(mcpValidation.ok, true);
+
 console.log("All netviz-drawio-pen checks passed.");
 
 function runCli(args) {
@@ -51,4 +65,36 @@ function runCli(args) {
   });
   assert.equal(result.status, 0, `${args.join(" ")}\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`);
   return result.stdout;
+}
+
+function runMcp(messages) {
+  const input = messages.map((message) => {
+    const body = JSON.stringify(message);
+    return `Content-Length: ${Buffer.byteLength(body, "utf8")}\r\n\r\n${body}`;
+  }).join("");
+  const result = spawnSync(process.execPath, ["./mcp/server.js"], {
+    cwd: new URL("..", import.meta.url),
+    input,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, `mcp\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`);
+  return parseMcpFrames(result.stdout);
+}
+
+function parseMcpFrames(output) {
+  const frames = [];
+  let rest = output;
+  while (rest.length > 0) {
+    const headerEnd = rest.indexOf("\r\n\r\n");
+    assert.notEqual(headerEnd, -1, `Missing MCP frame header in ${rest}`);
+    const header = rest.slice(0, headerEnd);
+    const match = header.match(/Content-Length:\s*(\d+)/i);
+    assert.ok(match, `Missing content length in ${header}`);
+    const length = Number(match[1]);
+    const start = headerEnd + 4;
+    const body = rest.slice(start, start + length);
+    frames.push(JSON.parse(body));
+    rest = rest.slice(start + length);
+  }
+  return frames;
 }

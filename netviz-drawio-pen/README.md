@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.3`
+Current release: `0.0.4`
 
 Version history and release rules are tracked in `docs/version.md`.
 
@@ -37,3 +37,20 @@ node ./bin/netviz-format.js export ./examples/basic.netviz.json --format drawio 
 node ./bin/netviz-format.js import ./out/basic.drawio -o ./out/basic.netviz.json
 node ./bin/netviz-format.js inspect ./samples/basic.pen
 ```
+
+## MCP
+
+Start the stdio MCP server:
+
+```bash
+npm run mcp
+```
+
+Tools exposed by `mcp/server.js`:
+
+- `validate_netviz_snapshot`
+- `convert_netviz_to_drawio`
+- `convert_drawio_to_netviz`
+- `inspect_pen_file`
+- `convert_pen_to_netviz`
+- `generate_conversion_report`

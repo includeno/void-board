@@ -1,6 +1,29 @@
 # Version Log
 
-Current version: `0.0.3`
+Current version: `0.0.4`
+
+## 0.0.4 - 2026-05-30
+
+Scope: MCP stdio server for agent and automation integration.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `apps/web/index.html`
+- `bin/netviz-format.js`
+- `mcp/server.js`
+- `tests/run-tests.js`
+- `docs/version.md`
+
+Verification:
+
+- MCP `initialize` responds with server metadata and tool capability.
+- MCP `tools/list` exposes Netviz validation, draw.io conversion, `.pen`
+  inspection, experimental `.pen` conversion, and report generation tools.
+- MCP `tools/call` validates the sample snapshot successfully.
+- Web and CLI version displays are synchronized to `0.0.4`.
+- `npm run test` exercises unit, CLI, and MCP checks.
 
 ## 0.0.3 - 2026-05-30
 
