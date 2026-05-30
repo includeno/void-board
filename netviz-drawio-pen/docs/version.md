@@ -1,6 +1,30 @@
 # Version Log
 
-Current version: `0.0.11`
+Current version: `0.0.12`
+
+## 0.0.12 - 2026-05-30
+
+Scope: make the project-local Skill content generic by removing project-specific
+keywords from the Skill body.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/netviz-format.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `.codex/skills/dev-workflow/SKILL.md`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.12`.
+- Browser smoke on `http://127.0.0.1:8788/?v=0.0.12` confirmed the Web
+  version badge shows `0.0.12` and the sample canvas renders.
 
 ## 0.0.11 - 2026-05-30
 

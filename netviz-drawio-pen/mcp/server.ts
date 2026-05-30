@@ -5,7 +5,7 @@ import { createReport, normalizeSnapshot, validateSnapshot } from "../src/format
 import { drawioToNetviz, netvizToDrawio } from "../src/format/drawio";
 import { inspectPen } from "../src/format/pen-inspect";
 
-const VERSION = "0.0.11";
+const VERSION = "0.0.12";
 const TOOLS = [
   {
     name: "validate_netviz_snapshot",

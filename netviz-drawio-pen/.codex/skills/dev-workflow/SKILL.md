@@ -5,7 +5,7 @@ description: Use for development work inside this project, especially Web/CLI/MC
 
 # Development Workflow
 
-Use this skill when changing `netviz-drawio-pen`.
+Use this skill when changing this project.
 
 ## Workflow
 
@@ -13,7 +13,7 @@ Use this skill when changing `netviz-drawio-pen`.
    files with `rg`, `sed`, or `git diff`.
 2. Keep source code in TypeScript/TSX by default. Do not add new source `.js`
    files; generated browser output in `dist/` is the exception.
-3. Match the `netviz-master` style: root `src/`, component folders, format
+3. Match the existing project style: root `src/`, component folders, format
    modules, Bun build scripts, Docker/Nginx/Coolify packaging.
 4. Keep edits scoped to the requested feature. Do not rewrite unrelated files
    or undo user changes.
@@ -21,7 +21,7 @@ Use this skill when changing `netviz-drawio-pen`.
    version surfaces:
    - `package.json`
    - `index.html`
-   - `bin/netviz-format.ts`
+   - CLI entrypoint under `bin/`
    - `mcp/server.ts`
    - `tests/run-tests.ts`
    - `README.md`
@@ -38,7 +38,7 @@ Before committing, run:
 ```bash
 bun run test
 bun run build
-bun ./bin/netviz-format.ts version
+bun run cli version
 ```
 
 `bun run test` is the required coverage gate. It runs Bun coverage and fails
