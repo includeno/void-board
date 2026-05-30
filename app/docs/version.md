@@ -1,6 +1,31 @@
 # Version Log
 
-Current version: `0.0.21`
+Current version: `0.0.22`
+
+## 0.0.22 - 2026-05-30
+
+Scope: remove the top-left descriptive subtitle from the Web header and move
+the visible Web version from the top-right chrome into the bottom of the
+Options settings panel.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/index.css`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.22`.
+- Browser smoke confirms the header subtitle is absent, the top-right version
+  badge is gone, and the Options panel shows the version at the bottom.
 
 ## 0.0.21 - 2026-05-30
 

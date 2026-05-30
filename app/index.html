@@ -11,7 +11,6 @@
       <header class="topbar">
         <div class="brand">
           <h1>TopoBoard Workbench</h1>
-          <p>Architecture diagram editor with draw.io and .pen tools</p>
         </div>
         <div class="work-tabs" role="tablist" aria-label="Workspace view">
           <button id="designViewBtn" class="work-tab is-active" type="button" role="tab" aria-selected="true">Design</button>
@@ -70,7 +69,6 @@
           </details>
         </nav>
         <div class="topbar-actions" aria-label="Application controls">
-          <div class="version">0.0.21</div>
           <button id="themeToggleBtn" class="icon-button topbar-icon" type="button" title="Switch to day mode" aria-label="Switch to day mode"><span aria-hidden="true">☼</span></button>
           <button id="settingsBtn" class="icon-button topbar-icon" type="button" title="Open settings" aria-label="Open settings"><span aria-hidden="true">⚙</span></button>
         </div>
@@ -88,7 +86,7 @@
           <div class="side-content">
             <section id="blocksPane" class="pane is-active" aria-label="Blocks"></section>
             <section id="layersPane" class="pane" aria-label="Layers"></section>
-            <section id="optionsPane" class="pane" aria-label="Options">
+            <section id="optionsPane" class="pane settings-pane" aria-label="Options">
               <label class="toggle-row">
                 <input id="gridToggle" type="checkbox" checked />
                 <span>Grid</span>
@@ -109,6 +107,7 @@
                 <button id="loadSample" type="button">Sample</button>
                 <button id="clearBtn" type="button">Clear</button>
               </div>
+              <div class="settings-version" aria-label="TopoBoard version">Version 0.0.22</div>
             </section>
           </div>
         </aside>

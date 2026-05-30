@@ -127,21 +127,6 @@ h2 {
   font-weight: 730;
 }
 
-.topbar p,
-.version {
-  color: var(--chrome-muted);
-  font-size: 12px;
-}
-
-.version {
-  padding: 5px 9px;
-  border: 1px solid var(--chrome-line);
-  border-radius: 999px;
-  background: var(--chrome-panel-2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  white-space: nowrap;
-}
-
 .topbar-actions {
   grid-column: 4;
   display: inline-flex;
@@ -750,6 +735,20 @@ input[type="file"] {
   grid-template-columns: 1fr 1fr;
   gap: 6px;
   padding: 12px;
+}
+
+.settings-pane.is-active {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-version {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--chrome-line);
+  color: var(--chrome-muted);
+  font-size: 12px;
+  font-weight: 650;
 }
 
 .canvas-panel {
