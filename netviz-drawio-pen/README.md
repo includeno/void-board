@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.9`
+Current release: `0.0.10`
 
 Version history and release rules are tracked in `docs/version.md`.
 
@@ -95,3 +95,12 @@ The deployment files follow the `netviz-master` pattern:
 - `nginx.conf`: static SPA serving with security headers.
 - `coolify.yaml`: Coolify service declaration.
 - `Taskfile.yaml` and `deployment.conf`: optional deployment-pipeline bridge.
+
+## Development
+
+The project-local workflow skill lives at
+`.codex/skills/netviz-drawio-pen-dev-workflow/SKILL.md`.
+
+`bun run test` is the required gate for releases. It runs the local checks with
+Bun coverage and fails unless both `src/` line coverage and function coverage
+are at least 95%.

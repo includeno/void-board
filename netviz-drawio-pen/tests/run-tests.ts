@@ -4,10 +4,19 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-import { normalizeSnapshot, validateSnapshot } from "../src/format/core";
+import {
+  assertValidSnapshot,
+  createReport,
+  finiteNumber,
+  isObject,
+  labelForNode,
+  normalizeSnapshot,
+  stringOrEmpty,
+  validateSnapshot,
+} from "../src/format/core";
 import { drawioToNetviz, netvizToDrawio } from "../src/format/drawio";
 import { inspectPen } from "../src/format/pen-inspect";
-import { blocksForSnapshot, createCustomBlock, normalizeColor, resolveBlock } from "../src/blocks/registry";
+import { blockExists, blocksForSnapshot, createCustomBlock, normalizeColor, resolveBlock } from "../src/blocks/registry";
 import { sampleSnapshot } from "../src/data/sample";
 
 const normalized = normalizeSnapshot(sampleSnapshot);
@@ -76,6 +85,135 @@ const customImported = drawioToNetviz(customDrawio.xml, { fileName: "custom.draw
 assert.equal(customImported.snapshot.nodes[0].type, "partner-provider");
 assert.equal(customImported.snapshot.nodes[0].data.blockId, "partner-provider");
 
+const warningReport = createReport("netviz", "netviz");
+const normalizedFallbacks = normalizeSnapshot({
+  nodes: [
+    {},
+    {
+      id: "node-1",
+      type: "",
+      position: { x: "42", y: "not-a-number" },
+      style: { width: "96", height: "bad" },
+      data: { title: "Generated" },
+    },
+  ],
+  edges: [{ value: "edge label", data: {}, style: "bad-style" }],
+  groups: [{ id: "group-1" }, {}, null],
+  customBlocks: "bad",
+  settings: "bad",
+}, { report: warningReport });
+assert.equal(normalizedFallbacks.nodes[0].id, "node-1");
+assert.equal(normalizedFallbacks.nodes[1].position.x, 42);
+assert.equal(normalizedFallbacks.nodes[1].position.y, 220);
+assert.equal(normalizedFallbacks.edges[0].data.label, "edge label");
+assert.equal(normalizedFallbacks.groups.length, 1);
+assert.ok(warningReport.warnings.some((item) => item.code === "NODE_ID_GENERATED"));
+assert.ok(warningReport.warnings.some((item) => item.code === "DUPLICATE_NODE_ID"));
+assert.equal(labelForNode({ data: { title: "Title" } }), "Title");
+assert.equal(labelForNode({ label: "Legacy label" }), "Legacy label");
+assert.equal(labelForNode({ data: { blockId: "cache" } }), "cache");
+assert.equal(labelForNode({ type: "worker" }), "worker");
+assert.equal(labelForNode({}), "Node");
+assert.equal(finiteNumber("12.5", 0), 12.5);
+assert.equal(finiteNumber("bad", 7), 7);
+assert.equal(stringOrEmpty("  ok  "), "ok");
+assert.equal(stringOrEmpty(12), "");
+assert.equal(isObject({ a: 1 }), true);
+assert.equal(isObject([1]), false);
+assert.throws(() => assertValidSnapshot({ nodes: [{}], edges: [] }), /Every node must have an id/);
+
+const invalidValidation = validateSnapshot({
+  nodes: [
+    "bad",
+    { id: "dup", type: "", position: { x: Infinity, y: 1 }, width: -1, height: 0, style: {} },
+    { id: "dup", type: "shape", position: { x: 0, y: 0 }, width: 1, height: 1, style: {} },
+  ],
+  edges: [
+    "bad",
+    { id: "", source: "missing", target: "dup" },
+    { id: "edge-1", source: "dup", target: "missing" },
+    { id: "edge-1", source: "dup", target: "dup" },
+  ],
+  groups: [{}, { id: "g" }, { id: "g" }],
+});
+for (const code of [
+  "NODE_NOT_OBJECT",
+  "NODE_ID_DUPLICATE",
+  "NODE_TYPE_MISSING",
+  "NODE_POSITION_INVALID",
+  "NODE_SIZE_INVALID",
+  "EDGE_NOT_OBJECT",
+  "EDGE_ID_MISSING",
+  "EDGE_ID_DUPLICATE",
+  "EDGE_SOURCE_MISSING",
+  "EDGE_TARGET_MISSING",
+  "GROUP_ID_DUPLICATE",
+]) {
+  assert.ok(invalidValidation.errors.some((item) => item.code === code), code);
+}
+assert.ok(invalidValidation.warnings.some((item) => item.code === "GROUP_ID_MISSING"));
+assert.equal(validateSnapshot(null).errors[0].code, "SNAPSHOT_NOT_OBJECT");
+assert.ok(validateSnapshot({}).errors.some((item) => item.code === "NODES_NOT_ARRAY"));
+
+assert.equal(blockExists(snapshotWithCustom, customBlock.id), true);
+assert.equal(resolveBlock(snapshotWithCustom, "missing").id, "server");
+assert.equal(createCustomBlock(snapshotWithCustom, { id: customBlock.id, label: "Redis Cache" }).id, `${customBlock.id}-2`);
+assert.equal(blocksForSnapshot({ customBlocks: [{ id: "", label: "ignored" }, null] }).length, 7);
+assert.equal(normalizeColor("<bad>", "#fff"), "#fff");
+assert.equal(normalizeColor("var(--brand-color)", "#fff"), "var(--brand-color)");
+
+assert.equal(inspectPen("").detectedFormat, "empty");
+assert.equal(inspectPen(new Uint8Array([0x50, 0x4b, 0x03, 0x04])).detectedFormat, "zip-like");
+assert.equal(inspectPen("SQLite format 3\0anything").detectedFormat, "sqlite");
+assert.equal(inspectPen("{ broken").detectedFormat, "json-like");
+assert.equal(inspectPen(JSON.stringify({ meta: true })).supportDepth, "inspect-only");
+assert.equal(inspectPen(JSON.stringify([{ id: "root" }])).signals[0], "JSON root keys: array-root");
+assert.equal(inspectPen("plain text page node connector").detectedFormat, "text");
+assert.equal(inspectPen(new Uint8Array([0, 1, 2, 3, 255])).detectedFormat, "unknown-binary");
+assert.equal(inspectPen(new TextEncoder().encode(JSON.stringify({ layers: [] })).buffer).supportDepth, "candidate-import");
+
+assert.throws(() => drawioToNetviz("not drawio"), /uncompressed draw.io/);
+assert.equal(drawioToNetviz("<mxfile></mxfile>").snapshot.nodes.length, 0);
+const manualDrawio = [
+  '<mxfile><diagram><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>',
+  '<mxCell id="db" value="Redis db" style="rounded=1;fillColor=#fff;strokeColor=#111;" vertex="1" parent="1"><mxGeometry x="1" y="2" width="80" height="40" as="geometry"/></mxCell>',
+  '<mxCell id="image" value="Image" style="shape=image;image=https%3A%2F%2Fexample.com%2Fa.png;" vertex="1" parent="1"><mxGeometry x="2" y="3" width="80" height="40" as="geometry"/></mxCell>',
+  '<mxCell id="ellipse" value="Circle" style="shape=ellipse;fillColor=none;" vertex="1" parent="1"><mxGeometry x="3" y="4" width="80" height="40" as="geometry"/></mxCell>',
+  '<mxCell id="diamond" value="Diamond" style="shape=rhombus;" vertex="1" parent="1"><mxGeometry x="4" y="5" width="80" height="40" as="geometry"/></mxCell>',
+  '<mxCell id="text" value="Text" style="text=1;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="5" y="6" width="80" height="40" as="geometry"/></mxCell>',
+  '<mxCell id="unknown" value="Mystery" style="sketch=1;" vertex="1" parent="1"><mxGeometry x="6" y="7" width="80" height="40" as="geometry"/></mxCell>',
+  '<mxCell id="edge-valid" value="flow" style="endArrow=block;dashed=1;strokeColor=#222;" edge="1" parent="1" source="db" target="ellipse"><mxGeometry relative="1" as="geometry"/></mxCell>',
+  '<mxCell id="edge-missing" edge="1" parent="1" source="db" target="missing"><mxGeometry relative="1" as="geometry"/></mxCell>',
+  "</root></mxGraphModel></diagram></mxfile>",
+].join("");
+const manualImported = drawioToNetviz(manualDrawio);
+assert.equal(manualImported.snapshot.nodes.find((node) => node.id === "db").data.blockId, "database");
+assert.equal(manualImported.snapshot.nodes.find((node) => node.id === "image").type, "image");
+assert.equal(manualImported.snapshot.nodes.find((node) => node.id === "ellipse").data.shape, "circle");
+assert.equal(manualImported.snapshot.nodes.find((node) => node.id === "diamond").data.shape, "diamond");
+assert.equal(manualImported.snapshot.nodes.find((node) => node.id === "text").type, "text");
+assert.equal(manualImported.snapshot.edges[0].style.strokeDasharray, "6 4");
+assert.ok(manualImported.report.unsupported.some((item) => item.objectId === "edge-missing"));
+
+const styleSnapshot = normalizeSnapshot({
+  version: "1",
+  nodes: [
+    { id: "txt", type: "text", position: { x: 0, y: 0 }, width: 80, height: 40, data: { label: "Text", fontColor: "#333" }, style: {} },
+    { id: "img", type: "image", position: { x: 0, y: 0 }, width: 80, height: 40, data: { label: "Image", src: "https://example.com/a.png" }, style: {} },
+    { id: "circle", type: "shape", position: { x: 0, y: 0 }, width: 80, height: 40, data: { label: "Circle", shape: "circle" }, style: {} },
+    { id: "diamond", type: "shape", position: { x: 0, y: 0 }, width: 80, height: 40, data: { label: "Diamond", shape: "diamond" }, style: {} },
+  ],
+  edges: [{ id: "dashed", source: "txt", target: "img", data: { lineStyle: "dashed", strokeColor: "var(--edge)" }, style: {} }],
+  groups: [],
+  customBlocks: [],
+  settings: {},
+});
+const styleDrawio = netvizToDrawio(styleSnapshot, { preserveNetvizMetadata: false });
+assert.match(styleDrawio.xml, /shape=image/);
+assert.match(styleDrawio.xml, /ellipse/);
+assert.match(styleDrawio.xml, /rhombus/);
+assert.doesNotMatch(styleDrawio.xml, /netvizType=/);
+
 const tmp = await mkdtemp(join(tmpdir(), "netviz-format-"));
 const snapshotPath = join(tmp, "basic.netviz.json");
 const drawioPath = join(tmp, "basic.drawio");
@@ -97,7 +235,7 @@ const mcpList = runMcp([
   { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
   { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
 ]);
-assert.equal(mcpList[0].result.serverInfo.version, "0.0.9");
+assert.equal(mcpList[0].result.serverInfo.version, "0.0.10");
 assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "convert_netviz_to_drawio"));
 
 const mcpCall = runMcp([

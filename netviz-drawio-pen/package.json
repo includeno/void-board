@@ -1,6 +1,6 @@
 {
   "name": "netviz-drawio-pen",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "private": true,
   "type": "module",
   "bin": {
@@ -11,8 +11,10 @@
     "build": "bun ./scripts/build-web.ts",
     "preview": "bun ./scripts/serve-web.ts",
     "cli": "bun ./bin/netviz-format.ts",
-    "validate": "bun ./tests/run-tests.ts",
-    "test": "bun ./tests/run-tests.ts",
+    "validate": "bun ./scripts/check-coverage.ts",
+    "test": "bun ./scripts/check-coverage.ts",
+    "test:unit": "bun ./tests/run-tests.ts",
+    "coverage": "bun ./scripts/check-coverage.ts",
     "mcp": "bun ./mcp/server.ts"
   },
   "engines": {

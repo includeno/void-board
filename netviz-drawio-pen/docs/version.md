@@ -1,6 +1,32 @@
 # Version Log
 
-Current version: `0.0.9`
+Current version: `0.0.10`
+
+## 0.0.10 - 2026-05-30
+
+Scope: add the project-local development workflow as a Codex Skill and enforce
+95%+ source coverage for the test gate.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/netviz-format.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `.codex/skills/netviz-drawio-pen-dev-workflow/SKILL.md`
+- `scripts/check-coverage.ts`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage at 98.82% lines and
+  98.44% functions, above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun ./bin/netviz-format.ts version` prints `0.0.10`.
+- Browser smoke on `http://127.0.0.1:8788/?v=0.0.10` confirmed the Web
+  version badge shows `0.0.10` and the sample canvas renders.
 
 ## 0.0.9 - 2026-05-30
 
