@@ -1,0 +1,270 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "users",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Users",
+        "blockId": "user"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "edge",
+      "type": "infra",
+      "position": {
+        "x": 280,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Edge Proxy",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "lb",
+      "type": "infra",
+      "position": {
+        "x": 480,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Traffic Splitter",
+        "blockId": "loadbalancer"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "blue",
+      "type": "infra",
+      "position": {
+        "x": 700,
+        "y": 70
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Blue Pool",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "green",
+      "type": "infra",
+      "position": {
+        "x": 700,
+        "y": 190
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Green Pool",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "db",
+      "type": "infra",
+      "position": {
+        "x": 920,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Shared DB",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "smoke",
+      "type": "infra",
+      "position": {
+        "x": 700,
+        "y": 320
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Smoke Tests",
+        "blockId": "worker"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "metrics",
+      "type": "infra",
+      "position": {
+        "x": 920,
+        "y": 320
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Metrics",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-users-edge",
+      "source": "users",
+      "target": "edge",
+      "type": "labeled",
+      "data": {
+        "label": "HTTPS"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-edge-lb",
+      "source": "edge",
+      "target": "lb",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-lb-blue",
+      "source": "lb",
+      "target": "blue",
+      "type": "labeled",
+      "data": {
+        "label": "90%"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-lb-green",
+      "source": "lb",
+      "target": "green",
+      "type": "labeled",
+      "data": {
+        "label": "10%"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-blue-db",
+      "source": "blue",
+      "target": "db",
+      "type": "labeled",
+      "data": {
+        "label": "SQL"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-green-db",
+      "source": "green",
+      "target": "db",
+      "type": "labeled",
+      "data": {
+        "label": "SQL"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-smoke-green",
+      "source": "smoke",
+      "target": "green",
+      "type": "labeled",
+      "data": {
+        "label": "Probe"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-green-metrics",
+      "source": "green",
+      "target": "metrics",
+      "type": "labeled",
+      "data": {
+        "label": "Emit"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-metrics-lb",
+      "source": "metrics",
+      "target": "lb",
+      "type": "labeled",
+      "data": {
+        "label": "Shift"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "user",
+      "label": "User",
+      "subtitle": "Human actor",
+      "accent": "#2563eb",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "subtitle": "Background job",
+      "accent": "#036985",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Blue Green Deployment",
+    "complexity": "medium",
+    "description": "Traffic shifting between blue and green app pools with smoke checks."
+  }
+}

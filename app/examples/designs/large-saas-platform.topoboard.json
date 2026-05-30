@@ -1,0 +1,737 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "web",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Public Web",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "api-gw",
+      "type": "infra",
+      "position": {
+        "x": 280,
+        "y": 150
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "API Gateway",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "auth",
+      "type": "infra",
+      "position": {
+        "x": 500,
+        "y": 40
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Auth",
+        "blockId": "identity"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "billing",
+      "type": "infra",
+      "position": {
+        "x": 500,
+        "y": 150
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Billing",
+        "blockId": "payment"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "tenant",
+      "type": "infra",
+      "position": {
+        "x": 500,
+        "y": 260
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Tenant Service",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "workflow",
+      "type": "infra",
+      "position": {
+        "x": 720,
+        "y": 40
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Workflow",
+        "blockId": "workflow"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "scheduler",
+      "type": "infra",
+      "position": {
+        "x": 720,
+        "y": 150
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Scheduler",
+        "blockId": "scheduler"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "workers",
+      "type": "infra",
+      "position": {
+        "x": 720,
+        "y": 260
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Workers",
+        "blockId": "worker"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "bus",
+      "type": "infra",
+      "position": {
+        "x": 940,
+        "y": 150
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Message Bus",
+        "blockId": "message-bus"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "cache",
+      "type": "infra",
+      "position": {
+        "x": 940,
+        "y": 40
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Cache",
+        "blockId": "cache"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "db",
+      "type": "infra",
+      "position": {
+        "x": 940,
+        "y": 260
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Primary DB",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "search",
+      "type": "infra",
+      "position": {
+        "x": 1160,
+        "y": 40
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Search",
+        "blockId": "search"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "objects",
+      "type": "infra",
+      "position": {
+        "x": 1160,
+        "y": 150
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Object Store",
+        "blockId": "object-store"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "analytics",
+      "type": "infra",
+      "position": {
+        "x": 1160,
+        "y": 260
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Analytics",
+        "blockId": "analytics"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "warehouse",
+      "type": "infra",
+      "position": {
+        "x": 1380,
+        "y": 260
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Warehouse",
+        "blockId": "warehouse"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "observability",
+      "type": "infra",
+      "position": {
+        "x": 1380,
+        "y": 40
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Observability",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "alerts",
+      "type": "infra",
+      "position": {
+        "x": 1600,
+        "y": 40
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Alerts",
+        "blockId": "alerting"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "admin",
+      "type": "infra",
+      "position": {
+        "x": 1380,
+        "y": 150
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Admin Console",
+        "blockId": "admin-console"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "support",
+      "type": "infra",
+      "position": {
+        "x": 1600,
+        "y": 150
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Support Desk",
+        "blockId": "support"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "audit",
+      "type": "infra",
+      "position": {
+        "x": 1600,
+        "y": 260
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Audit",
+        "blockId": "audit"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-web-api-gw",
+      "source": "web",
+      "target": "api-gw",
+      "type": "labeled",
+      "data": {
+        "label": "HTTPS"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-gw-auth",
+      "source": "api-gw",
+      "target": "auth",
+      "type": "labeled",
+      "data": {
+        "label": "Token"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-gw-billing",
+      "source": "api-gw",
+      "target": "billing",
+      "type": "labeled",
+      "data": {
+        "label": "Payments"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-gw-tenant",
+      "source": "api-gw",
+      "target": "tenant",
+      "type": "labeled",
+      "data": {
+        "label": "Tenant API"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-tenant-workflow",
+      "source": "tenant",
+      "target": "workflow",
+      "type": "labeled",
+      "data": {
+        "label": "Start"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-workflow-scheduler",
+      "source": "workflow",
+      "target": "scheduler",
+      "type": "labeled",
+      "data": {
+        "label": "Timers"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-scheduler-workers",
+      "source": "scheduler",
+      "target": "workers",
+      "type": "labeled",
+      "data": {
+        "label": "Dispatch"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-workers-bus",
+      "source": "workers",
+      "target": "bus",
+      "type": "labeled",
+      "data": {
+        "label": "Publish"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-billing-bus",
+      "source": "billing",
+      "target": "bus",
+      "type": "labeled",
+      "data": {
+        "label": "Events"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-tenant-cache",
+      "source": "tenant",
+      "target": "cache",
+      "type": "labeled",
+      "data": {
+        "label": "Read"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-tenant-db",
+      "source": "tenant",
+      "target": "db",
+      "type": "labeled",
+      "data": {
+        "label": "SQL"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-workers-db",
+      "source": "workers",
+      "target": "db",
+      "type": "labeled",
+      "data": {
+        "label": "SQL"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-tenant-search",
+      "source": "tenant",
+      "target": "search",
+      "type": "labeled",
+      "data": {
+        "label": "Index"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-tenant-objects",
+      "source": "tenant",
+      "target": "objects",
+      "type": "labeled",
+      "data": {
+        "label": "Files"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-bus-analytics",
+      "source": "bus",
+      "target": "analytics",
+      "type": "labeled",
+      "data": {
+        "label": "Stream"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-analytics-warehouse",
+      "source": "analytics",
+      "target": "warehouse",
+      "type": "labeled",
+      "data": {
+        "label": "Load"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-gw-observability",
+      "source": "api-gw",
+      "target": "observability",
+      "type": "labeled",
+      "data": {
+        "label": "Metrics"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-workers-observability",
+      "source": "workers",
+      "target": "observability",
+      "type": "labeled",
+      "data": {
+        "label": "Logs"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-observability-alerts",
+      "source": "observability",
+      "target": "alerts",
+      "type": "labeled",
+      "data": {
+        "label": "Rules"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-admin-tenant",
+      "source": "admin",
+      "target": "tenant",
+      "type": "labeled",
+      "data": {
+        "label": "Operate"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-support-admin",
+      "source": "support",
+      "target": "admin",
+      "type": "labeled",
+      "data": {
+        "label": "Escalate"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-audit-admin",
+      "source": "audit",
+      "target": "admin",
+      "type": "labeled",
+      "data": {
+        "label": "Access"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-billing-audit",
+      "source": "billing",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Append"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-tenant-audit",
+      "source": "tenant",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Append"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-warehouse-support",
+      "source": "warehouse",
+      "target": "support",
+      "type": "labeled",
+      "data": {
+        "label": "Customer context"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "identity",
+      "label": "Identity",
+      "subtitle": "AuthN/AuthZ",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "payment",
+      "label": "Payment",
+      "subtitle": "External money flow",
+      "accent": "#0f766e",
+      "fill": "#e8f7f3"
+    },
+    {
+      "id": "workflow",
+      "label": "Workflow",
+      "subtitle": "Orchestration",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "scheduler",
+      "label": "Scheduler",
+      "subtitle": "Timed jobs",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "subtitle": "Background job",
+      "accent": "#036985",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "message-bus",
+      "label": "Message Bus",
+      "subtitle": "Pub/sub",
+      "accent": "#1d7c82",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "cache",
+      "label": "Cache",
+      "subtitle": "Low latency",
+      "accent": "#b85c18",
+      "fill": "#fff0e6"
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "subtitle": "Index service",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "object-store",
+      "label": "Object Store",
+      "subtitle": "Blob storage",
+      "accent": "#20865a",
+      "fill": "#e9f7ef"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "subtitle": "Reporting",
+      "accent": "#2463a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse",
+      "subtitle": "Column store",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "alerting",
+      "label": "Alerting",
+      "subtitle": "Incident signal",
+      "accent": "#a33b3b",
+      "fill": "#fff0e6"
+    },
+    {
+      "id": "admin-console",
+      "label": "Admin Console",
+      "subtitle": "Operations UI",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "support",
+      "label": "Support",
+      "subtitle": "Customer ops",
+      "accent": "#0f766e",
+      "fill": "#e8f7f3"
+    },
+    {
+      "id": "audit",
+      "label": "Audit",
+      "subtitle": "Compliance trail",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Large SaaS Platform",
+    "complexity": "enterprise",
+    "description": "A broader SaaS reference with public edge, identity, billing, workflow, search, analytics, and ops."
+  }
+}

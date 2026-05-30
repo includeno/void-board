@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.13`
+Current release: `0.0.14`
 
 Version history and release rules are tracked in `docs/version.md`.
 
@@ -68,7 +68,14 @@ bun ./bin/topoboard.ts validate ./examples/basic.topoboard.json
 bun ./bin/topoboard.ts export ./examples/basic.topoboard.json --format drawio -o ./out/basic.drawio
 bun ./bin/topoboard.ts import ./out/basic.drawio -o ./out/basic.topoboard.json
 bun ./bin/topoboard.ts inspect ./samples/basic.pen
+bun ./bin/topoboard.ts examples --json
+bun ./bin/topoboard.ts example large-saas-platform -o ./out/large-saas-platform.topoboard.json
 ```
+
+The bundled `examples/` catalog contains more than 20 diagrams across simple,
+medium, complex, and enterprise levels. The release test gate validates and
+exports every bundled example through the CLI path, and exercises list/get
+access through MCP.
 
 ## MCP
 
@@ -83,6 +90,8 @@ Tools exposed by `mcp/server.ts`:
 - `validate_topoboard_snapshot`
 - `convert_topoboard_to_drawio`
 - `convert_drawio_to_topoboard`
+- `list_topoboard_examples`
+- `get_topoboard_example`
 - `inspect_pen_file`
 - `convert_pen_to_topoboard`
 - `generate_conversion_report`

@@ -1,0 +1,274 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "git",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 120
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Git Repo",
+        "blockId": "object-store"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "ci",
+      "type": "infra",
+      "position": {
+        "x": 280,
+        "y": 120
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "CI Runner",
+        "blockId": "worker"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "registry",
+      "type": "infra",
+      "position": {
+        "x": 480,
+        "y": 120
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Image Registry",
+        "blockId": "object-store"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "deployer",
+      "type": "infra",
+      "position": {
+        "x": 680,
+        "y": 120
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Release Bot",
+        "blockId": "workflow"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "staging",
+      "type": "infra",
+      "position": {
+        "x": 880,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Staging",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "prod",
+      "type": "infra",
+      "position": {
+        "x": 880,
+        "y": 180
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Production",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "monitor",
+      "type": "infra",
+      "position": {
+        "x": 1080,
+        "y": 120
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Release Monitor",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "rollback",
+      "type": "infra",
+      "position": {
+        "x": 680,
+        "y": 250
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Rollback Plan",
+        "blockId": "backup"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-git-ci",
+      "source": "git",
+      "target": "ci",
+      "type": "labeled",
+      "data": {
+        "label": "Push"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ci-registry",
+      "source": "ci",
+      "target": "registry",
+      "type": "labeled",
+      "data": {
+        "label": "Build"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-registry-deployer",
+      "source": "registry",
+      "target": "deployer",
+      "type": "labeled",
+      "data": {
+        "label": "Pull"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-deployer-staging",
+      "source": "deployer",
+      "target": "staging",
+      "type": "labeled",
+      "data": {
+        "label": "Deploy"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-staging-prod",
+      "source": "staging",
+      "target": "prod",
+      "type": "labeled",
+      "data": {
+        "label": "Promote"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-prod-monitor",
+      "source": "prod",
+      "target": "monitor",
+      "type": "labeled",
+      "data": {
+        "label": "Health"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-monitor-rollback",
+      "source": "monitor",
+      "target": "rollback",
+      "type": "labeled",
+      "data": {
+        "label": "Trigger"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-rollback-deployer",
+      "source": "rollback",
+      "target": "deployer",
+      "type": "labeled",
+      "data": {
+        "label": "Revert"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "object-store",
+      "label": "Object Store",
+      "subtitle": "Blob storage",
+      "accent": "#20865a",
+      "fill": "#e9f7ef"
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "subtitle": "Background job",
+      "accent": "#036985",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "workflow",
+      "label": "Workflow",
+      "subtitle": "Orchestration",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "backup",
+      "label": "Backup",
+      "subtitle": "Recovery point",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "CI/CD Release",
+    "complexity": "medium",
+    "description": "Commit to build, image, staging, production, monitoring, and rollback."
+  }
+}

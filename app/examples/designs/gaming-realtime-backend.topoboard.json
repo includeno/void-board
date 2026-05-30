@@ -1,0 +1,535 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "client",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Game Client",
+        "blockId": "game-client"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "edge",
+      "type": "infra",
+      "position": {
+        "x": 280,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Edge Gateway",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "matchmaker",
+      "type": "infra",
+      "position": {
+        "x": 480,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Matchmaker",
+        "blockId": "matchmaker"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "realtime",
+      "type": "infra",
+      "position": {
+        "x": 480,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Realtime Session",
+        "blockId": "realtime"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "chat",
+      "type": "infra",
+      "position": {
+        "x": 680,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Chat Service",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "inventory",
+      "type": "infra",
+      "position": {
+        "x": 680,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Inventory",
+        "blockId": "inventory"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "content",
+      "type": "infra",
+      "position": {
+        "x": 880,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Content CDN",
+        "blockId": "content"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "leaderboard",
+      "type": "infra",
+      "position": {
+        "x": 880,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Leaderboard",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "cache",
+      "type": "infra",
+      "position": {
+        "x": 1080,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "State Cache",
+        "blockId": "cache"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "db",
+      "type": "infra",
+      "position": {
+        "x": 1080,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Player DB",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "queue",
+      "type": "infra",
+      "position": {
+        "x": 1280,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Game Events",
+        "blockId": "queue"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "analytics",
+      "type": "infra",
+      "position": {
+        "x": 1480,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Analytics",
+        "blockId": "analytics"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "anti-cheat",
+      "type": "infra",
+      "position": {
+        "x": 680,
+        "y": 340
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Anti-cheat",
+        "blockId": "policy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "monitor",
+      "type": "infra",
+      "position": {
+        "x": 1080,
+        "y": 340
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Session Monitor",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "region-b",
+      "type": "infra",
+      "position": {
+        "x": 1480,
+        "y": 300
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Region B Standby",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-client-edge",
+      "source": "client",
+      "target": "edge",
+      "type": "labeled",
+      "data": {
+        "label": "WebSocket"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-edge-matchmaker",
+      "source": "edge",
+      "target": "matchmaker",
+      "type": "labeled",
+      "data": {
+        "label": "Find"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-edge-realtime",
+      "source": "edge",
+      "target": "realtime",
+      "type": "labeled",
+      "data": {
+        "label": "Play"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-edge-chat",
+      "source": "edge",
+      "target": "chat",
+      "type": "labeled",
+      "data": {
+        "label": "Chat"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-edge-inventory",
+      "source": "edge",
+      "target": "inventory",
+      "type": "labeled",
+      "data": {
+        "label": "Items"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-client-content",
+      "source": "client",
+      "target": "content",
+      "type": "labeled",
+      "data": {
+        "label": "Assets"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-matchmaker-cache",
+      "source": "matchmaker",
+      "target": "cache",
+      "type": "labeled",
+      "data": {
+        "label": "State"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-realtime-cache",
+      "source": "realtime",
+      "target": "cache",
+      "type": "labeled",
+      "data": {
+        "label": "Ticks"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-inventory-db",
+      "source": "inventory",
+      "target": "db",
+      "type": "labeled",
+      "data": {
+        "label": "Profile"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-realtime-leaderboard",
+      "source": "realtime",
+      "target": "leaderboard",
+      "type": "labeled",
+      "data": {
+        "label": "Scores"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-chat-queue",
+      "source": "chat",
+      "target": "queue",
+      "type": "labeled",
+      "data": {
+        "label": "Events"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-realtime-queue",
+      "source": "realtime",
+      "target": "queue",
+      "type": "labeled",
+      "data": {
+        "label": "Events"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-queue-analytics",
+      "source": "queue",
+      "target": "analytics",
+      "type": "labeled",
+      "data": {
+        "label": "Stream"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-anti-cheat-realtime",
+      "source": "anti-cheat",
+      "target": "realtime",
+      "type": "labeled",
+      "data": {
+        "label": "Inspect"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-monitor-realtime",
+      "source": "monitor",
+      "target": "realtime",
+      "type": "labeled",
+      "data": {
+        "label": "Health"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-monitor-region-b",
+      "source": "monitor",
+      "target": "region-b",
+      "type": "labeled",
+      "data": {
+        "label": "Failover"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-db-region-b",
+      "source": "db",
+      "target": "region-b",
+      "type": "labeled",
+      "data": {
+        "label": "Replica"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-content-region-b",
+      "source": "content",
+      "target": "region-b",
+      "type": "labeled",
+      "data": {
+        "label": "Sync"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "game-client",
+      "label": "Game Client",
+      "subtitle": "Player app",
+      "accent": "#2563eb",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "matchmaker",
+      "label": "Matchmaker",
+      "subtitle": "Session pairing",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "realtime",
+      "label": "Realtime",
+      "subtitle": "Low-latency session",
+      "accent": "#036985",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "inventory",
+      "label": "Inventory",
+      "subtitle": "Stock state",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "content",
+      "label": "Content",
+      "subtitle": "Asset delivery",
+      "accent": "#20865a",
+      "fill": "#e9f7ef"
+    },
+    {
+      "id": "cache",
+      "label": "Cache",
+      "subtitle": "Low latency",
+      "accent": "#b85c18",
+      "fill": "#fff0e6"
+    },
+    {
+      "id": "queue",
+      "label": "Queue",
+      "subtitle": "Async work",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "subtitle": "Reporting",
+      "accent": "#2463a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "policy",
+      "label": "Policy",
+      "subtitle": "Decision point",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Gaming Realtime Backend",
+    "complexity": "enterprise",
+    "description": "Game clients, matchmaking, realtime sessions, chat, inventory, content, analytics, and regional failover."
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "users",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Users",
+        "blockId": "user"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "dns",
+      "type": "infra",
+      "position": {
+        "x": 280,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Global DNS",
+        "blockId": "dns"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "lb-a",
+      "type": "infra",
+      "position": {
+        "x": 500,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Region A LB",
+        "blockId": "loadbalancer"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "lb-b",
+      "type": "infra",
+      "position": {
+        "x": 500,
+        "y": 220
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Region B LB",
+        "blockId": "loadbalancer"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "api-a",
+      "type": "infra",
+      "position": {
+        "x": 720,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "API A",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "api-b",
+      "type": "infra",
+      "position": {
+        "x": 720,
+        "y": 220
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "API B",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "primary",
+      "type": "infra",
+      "position": {
+        "x": 940,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Primary DB",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "replica",
+      "type": "infra",
+      "position": {
+        "x": 940,
+        "y": 220
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Read Replica",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "objects",
+      "type": "infra",
+      "position": {
+        "x": 1160,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Shared Objects",
+        "blockId": "object-store"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "stream",
+      "type": "infra",
+      "position": {
+        "x": 1160,
+        "y": 220
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Change Stream",
+        "blockId": "stream"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "monitor",
+      "type": "infra",
+      "position": {
+        "x": 720,
+        "y": 360
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Global Monitor",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-users-dns",
+      "source": "users",
+      "target": "dns",
+      "type": "labeled",
+      "data": {
+        "label": "Lookup"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-dns-lb-a",
+      "source": "dns",
+      "target": "lb-a",
+      "type": "labeled",
+      "data": {
+        "label": "Primary"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-dns-lb-b",
+      "source": "dns",
+      "target": "lb-b",
+      "type": "labeled",
+      "data": {
+        "label": "Failover"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-lb-a-api-a",
+      "source": "lb-a",
+      "target": "api-a",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-lb-b-api-b",
+      "source": "lb-b",
+      "target": "api-b",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-a-primary",
+      "source": "api-a",
+      "target": "primary",
+      "type": "labeled",
+      "data": {
+        "label": "Write"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-b-replica",
+      "source": "api-b",
+      "target": "replica",
+      "type": "labeled",
+      "data": {
+        "label": "Read"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-primary-replica",
+      "source": "primary",
+      "target": "replica",
+      "type": "labeled",
+      "data": {
+        "label": "Replicate"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-a-objects",
+      "source": "api-a",
+      "target": "objects",
+      "type": "labeled",
+      "data": {
+        "label": "Blob"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-primary-stream",
+      "source": "primary",
+      "target": "stream",
+      "type": "labeled",
+      "data": {
+        "label": "CDC"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-stream-api-b",
+      "source": "stream",
+      "target": "api-b",
+      "type": "labeled",
+      "data": {
+        "label": "Invalidate"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-monitor-dns",
+      "source": "monitor",
+      "target": "dns",
+      "type": "labeled",
+      "data": {
+        "label": "Health"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "user",
+      "label": "User",
+      "subtitle": "Human actor",
+      "accent": "#2563eb",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "dns",
+      "label": "DNS",
+      "subtitle": "Traffic routing",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "object-store",
+      "label": "Object Store",
+      "subtitle": "Blob storage",
+      "accent": "#20865a",
+      "fill": "#e9f7ef"
+    },
+    {
+      "id": "stream",
+      "label": "Stream",
+      "subtitle": "Event log",
+      "accent": "#1d7c82",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Multi Region Read Replica",
+    "complexity": "complex",
+    "description": "Global routing across two regions with primary and replica data stores."
+  }
+}

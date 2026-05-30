@@ -1,6 +1,6 @@
 {
   "name": "topoboard",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "private": true,
   "type": "module",
   "bin": {
@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "bun ./scripts/dev.ts",
+    "examples:generate": "bun ./scripts/generate-examples.ts",
     "build": "bun ./scripts/build-web.ts",
     "preview": "bun ./scripts/serve-web.ts",
     "cli": "bun ./bin/topoboard.ts",

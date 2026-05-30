@@ -1,0 +1,319 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "employee",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Employee",
+        "blockId": "user"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "identity",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 70
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Identity Provider",
+        "blockId": "identity"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "posture",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 190
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Device Posture",
+        "blockId": "policy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "gateway",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "ZTNA Gateway",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "app-a",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 70
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Finance App",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "app-b",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 190
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "HR App",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "secrets",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 70
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Secrets Vault",
+        "blockId": "secrets"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "audit",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 190
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Audit Trail",
+        "blockId": "audit"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "monitor",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 300
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Security Monitor",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-employee-identity",
+      "source": "employee",
+      "target": "identity",
+      "type": "labeled",
+      "data": {
+        "label": "Login"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-employee-posture",
+      "source": "employee",
+      "target": "posture",
+      "type": "labeled",
+      "data": {
+        "label": "Check"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-identity-gateway",
+      "source": "identity",
+      "target": "gateway",
+      "type": "labeled",
+      "data": {
+        "label": "Token"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-posture-gateway",
+      "source": "posture",
+      "target": "gateway",
+      "type": "labeled",
+      "data": {
+        "label": "Risk"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-gateway-app-a",
+      "source": "gateway",
+      "target": "app-a",
+      "type": "labeled",
+      "data": {
+        "label": "Allow"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-gateway-app-b",
+      "source": "gateway",
+      "target": "app-b",
+      "type": "labeled",
+      "data": {
+        "label": "Allow"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-app-a-secrets",
+      "source": "app-a",
+      "target": "secrets",
+      "type": "labeled",
+      "data": {
+        "label": "Fetch"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-app-b-secrets",
+      "source": "app-b",
+      "target": "secrets",
+      "type": "labeled",
+      "data": {
+        "label": "Fetch"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-gateway-audit",
+      "source": "gateway",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Decision"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-monitor-audit",
+      "source": "monitor",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Read"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "user",
+      "label": "User",
+      "subtitle": "Human actor",
+      "accent": "#2563eb",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "identity",
+      "label": "Identity",
+      "subtitle": "AuthN/AuthZ",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "policy",
+      "label": "Policy",
+      "subtitle": "Decision point",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "secrets",
+      "label": "Secrets",
+      "subtitle": "Key material",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "audit",
+      "label": "Audit",
+      "subtitle": "Compliance trail",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Zero Trust Edge",
+    "complexity": "complex",
+    "description": "Identity, policy, gateway, services, secrets, audit, and monitoring."
+  }
+}

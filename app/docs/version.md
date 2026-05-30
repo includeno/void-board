@@ -1,6 +1,39 @@
 # Version Log
 
-Current version: `0.0.13`
+Current version: `0.0.14`
+
+## 0.0.14 - 2026-05-30
+
+Scope: add a bundled example catalog with more than 20 architecture design
+snapshots across simple, medium, complex, and enterprise complexity levels,
+and expose the catalog through CLI and MCP automation paths.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `examples/README.md`
+- `examples/blueprints.ts`
+- `examples/catalog.ts`
+- `examples/designs/*.topoboard.json`
+- `scripts/generate-examples.ts`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.14`.
+- Tests validate the full example catalog, export every bundled example through
+  the CLI path, and exercise MCP list/get plus draw.io conversion for the
+  enterprise SaaS example.
+- Browser smoke on `http://127.0.0.1:8789/?v=0.0.14` confirms the Web version
+  badge shows `0.0.14`, 4 sample nodes and 2 sample edges render, and no
+  relevant console errors appear.
 
 ## 0.0.13 - 2026-05-30
 

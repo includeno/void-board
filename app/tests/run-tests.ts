@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
+import { exampleFilePath, listExamples, readExampleSnapshot } from "../examples/catalog";
 import {
   assertValidSnapshot,
   createReport,
@@ -231,11 +232,40 @@ const importedSnapshot = JSON.parse(await readFile(importedPath, "utf8"));
 assert.equal(importedSnapshot.nodes.length, sampleSnapshot.nodes.length);
 assert.equal(importedSnapshot.edges.length, sampleSnapshot.edges.length);
 
+const examples = listExamples();
+assert.ok(examples.length >= 21);
+assert.deepEqual(new Set(examples.map((example) => example.complexity)), new Set(["simple", "medium", "complex", "enterprise"]));
+
+const examplesList = JSON.parse(runCli(["examples", "--json"]));
+assert.equal(examplesList.count, examples.length);
+assert.ok(examplesList.examples.some((example) => example.id === "large-saas-platform"));
+
+const simpleExamples = JSON.parse(runCli(["examples", "--complexity", "simple", "--json"]));
+assert.ok(simpleExamples.count >= 4);
+assert.ok(simpleExamples.examples.every((example) => example.complexity === "simple"));
+
+const generatedExamplePath = join(tmp, "large-saas-platform.topoboard.json");
+runCli(["example", "large-saas-platform", "-o", generatedExamplePath]);
+runCli(["validate", generatedExamplePath]);
+
+for (const example of examples) {
+  const snapshot = await readExampleSnapshot(example.id);
+  assert.equal(snapshot.nodes.length, example.nodes, example.id);
+  assert.equal(snapshot.edges.length, example.edges, example.id);
+  assert.equal(validateSnapshot(normalizeSnapshot(snapshot)).ok, true, example.id);
+  const sourcePath = exampleFilePath(example);
+  const exportedPath = join(tmp, "examples", `${example.id}.drawio`);
+  runCli(["validate", sourcePath]);
+  runCli(["export", sourcePath, "--format", "drawio", "-o", exportedPath]);
+}
+
 const mcpList = runMcp([
   { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
   { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
 ]);
-assert.equal(mcpList[0].result.serverInfo.version, "0.0.13");
+assert.equal(mcpList[0].result.serverInfo.version, "0.0.14");
+assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "list_topoboard_examples"));
+assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "get_topoboard_example"));
 assert.ok(mcpList[1].result.tools.some((tool) => tool.name === "convert_topoboard_to_drawio"));
 
 const mcpCall = runMcp([
@@ -244,6 +274,34 @@ const mcpCall = runMcp([
 ]);
 const mcpValidation = JSON.parse(mcpCall[1].result.content[0].text);
 assert.equal(mcpValidation.ok, true);
+
+const mcpExamples = runMcp([
+  { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
+  { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "list_topoboard_examples", arguments: {} } },
+  ...examples.map((example, index) => ({
+    jsonrpc: "2.0",
+    id: index + 3,
+    method: "tools/call",
+    params: { name: "get_topoboard_example", arguments: { id: example.id } },
+  })),
+]);
+const mcpExamplesById = new Map(mcpExamples.map((frame) => [frame.id, frame]));
+const mcpExampleList = JSON.parse(mcpExamplesById.get(2).result.content[0].text);
+assert.equal(mcpExampleList.count, examples.length);
+for (let index = 0; index < examples.length; index += 1) {
+  const payload = JSON.parse(mcpExamplesById.get(index + 3).result.content[0].text);
+  assert.equal(payload.example.id, examples[index].id);
+  assert.equal(validateSnapshot(normalizeSnapshot(payload.snapshot)).ok, true);
+}
+
+const largeSaasSnapshot = await readExampleSnapshot("large-saas-platform");
+const mcpConvert = runMcp([
+  { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
+  { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "convert_topoboard_to_drawio", arguments: { snapshot: largeSaasSnapshot, pageName: "Large SaaS Platform" } } },
+]);
+const mcpDrawio = JSON.parse(mcpConvert[1].result.content[0].text);
+assert.match(mcpDrawio.xml, /Public Web/);
+assert.equal(mcpDrawio.report.converted.nodes, largeSaasSnapshot.nodes.length);
 
 console.log("All topoboard checks passed.");
 

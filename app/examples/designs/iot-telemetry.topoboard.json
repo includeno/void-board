@@ -1,0 +1,396 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "devices",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Sensors",
+        "blockId": "iot-device"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "edge",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Edge Gateway",
+        "blockId": "gateway-device"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "mqtt",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "MQTT Broker",
+        "blockId": "message-bus"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "ingest",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Ingest Service",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "rules",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Rules Engine",
+        "blockId": "workflow"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "hot",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Hot Store",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "lake",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Telemetry Lake",
+        "blockId": "data-lake"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "alerts",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Alerting",
+        "blockId": "alerting"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "dashboard",
+      "type": "infra",
+      "position": {
+        "x": 1400,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Ops Dashboard",
+        "blockId": "analytics"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "device-mgmt",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 300
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Device Mgmt",
+        "blockId": "admin-console"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "ota",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 300
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "OTA Updates",
+        "blockId": "object-store"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-devices-edge",
+      "source": "devices",
+      "target": "edge",
+      "type": "labeled",
+      "data": {
+        "label": "Telemetry"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-edge-mqtt",
+      "source": "edge",
+      "target": "mqtt",
+      "type": "labeled",
+      "data": {
+        "label": "Publish"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-mqtt-ingest",
+      "source": "mqtt",
+      "target": "ingest",
+      "type": "labeled",
+      "data": {
+        "label": "Subscribe"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ingest-rules",
+      "source": "ingest",
+      "target": "rules",
+      "type": "labeled",
+      "data": {
+        "label": "Evaluate"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ingest-hot",
+      "source": "ingest",
+      "target": "hot",
+      "type": "labeled",
+      "data": {
+        "label": "Write"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ingest-lake",
+      "source": "ingest",
+      "target": "lake",
+      "type": "labeled",
+      "data": {
+        "label": "Archive"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-rules-alerts",
+      "source": "rules",
+      "target": "alerts",
+      "type": "labeled",
+      "data": {
+        "label": "Trigger"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-hot-dashboard",
+      "source": "hot",
+      "target": "dashboard",
+      "type": "labeled",
+      "data": {
+        "label": "Live query"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-lake-dashboard",
+      "source": "lake",
+      "target": "dashboard",
+      "type": "labeled",
+      "data": {
+        "label": "History"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-device-mgmt-edge",
+      "source": "device-mgmt",
+      "target": "edge",
+      "type": "labeled",
+      "data": {
+        "label": "Command"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ota-device-mgmt",
+      "source": "ota",
+      "target": "device-mgmt",
+      "type": "labeled",
+      "data": {
+        "label": "Package"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-device-mgmt-devices",
+      "source": "device-mgmt",
+      "target": "devices",
+      "type": "labeled",
+      "data": {
+        "label": "Update"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "iot-device",
+      "label": "IoT Device",
+      "subtitle": "Field sensor",
+      "accent": "#1d65a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "gateway-device",
+      "label": "Gateway Device",
+      "subtitle": "Edge bridge",
+      "accent": "#1b7c63",
+      "fill": "#e9f7ef"
+    },
+    {
+      "id": "message-bus",
+      "label": "Message Bus",
+      "subtitle": "Pub/sub",
+      "accent": "#1d7c82",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "workflow",
+      "label": "Workflow",
+      "subtitle": "Orchestration",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "data-lake",
+      "label": "Data Lake",
+      "subtitle": "Raw data zone",
+      "accent": "#20865a",
+      "fill": "#e9f7ef"
+    },
+    {
+      "id": "alerting",
+      "label": "Alerting",
+      "subtitle": "Incident signal",
+      "accent": "#a33b3b",
+      "fill": "#fff0e6"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "subtitle": "Reporting",
+      "accent": "#2463a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "admin-console",
+      "label": "Admin Console",
+      "subtitle": "Operations UI",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "object-store",
+      "label": "Object Store",
+      "subtitle": "Blob storage",
+      "accent": "#20865a",
+      "fill": "#e9f7ef"
+    }
+  ],
+  "settings": {
+    "title": "IoT Telemetry",
+    "complexity": "complex",
+    "description": "Field telemetry through edge gateways into streaming rules, hot storage, lake, and alerts."
+  }
+}

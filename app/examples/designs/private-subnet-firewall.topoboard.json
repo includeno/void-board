@@ -1,0 +1,218 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "internet",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Internet",
+        "blockId": "service-provider"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "firewall",
+      "type": "infra",
+      "position": {
+        "x": 280,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Firewall",
+        "blockId": "firewall"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "lb",
+      "type": "infra",
+      "position": {
+        "x": 480,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Internal LB",
+        "blockId": "loadbalancer"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "web-a",
+      "type": "infra",
+      "position": {
+        "x": 700,
+        "y": 70
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Web A",
+        "blockId": "server"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "web-b",
+      "type": "infra",
+      "position": {
+        "x": 700,
+        "y": 190
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Web B",
+        "blockId": "server"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "db",
+      "type": "infra",
+      "position": {
+        "x": 920,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Private DB",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "backup",
+      "type": "infra",
+      "position": {
+        "x": 920,
+        "y": 260
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Backup Vault",
+        "blockId": "backup"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-internet-firewall",
+      "source": "internet",
+      "target": "firewall",
+      "type": "labeled",
+      "data": {
+        "label": "443"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-firewall-lb",
+      "source": "firewall",
+      "target": "lb",
+      "type": "labeled",
+      "data": {
+        "label": "Allow"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-lb-web-a",
+      "source": "lb",
+      "target": "web-a",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-lb-web-b",
+      "source": "lb",
+      "target": "web-b",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-web-a-db",
+      "source": "web-a",
+      "target": "db",
+      "type": "labeled",
+      "data": {
+        "label": "SQL"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-web-b-db",
+      "source": "web-b",
+      "target": "db",
+      "type": "labeled",
+      "data": {
+        "label": "SQL"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-db-backup",
+      "source": "db",
+      "target": "backup",
+      "type": "labeled",
+      "data": {
+        "label": "Snapshot"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "backup",
+      "label": "Backup",
+      "subtitle": "Recovery point",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Private Subnet Firewall",
+    "complexity": "medium",
+    "description": "Public entry, perimeter firewall, private app tier, and protected data tier."
+  }
+}

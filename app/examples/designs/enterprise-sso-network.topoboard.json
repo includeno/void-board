@@ -1,0 +1,459 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "employee",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Employee",
+        "blockId": "user"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "sso",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 70
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "SSO",
+        "blockId": "identity"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "posture",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 210
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Device Posture",
+        "blockId": "policy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "ztna",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "ZTNA Edge",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "portal",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "App Portal",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "erp",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 40
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "ERP",
+        "blockId": "erp"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "crm",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "CRM",
+        "blockId": "crm"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "warehouse",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 240
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Data Warehouse",
+        "blockId": "warehouse"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "audit",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 70
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Audit Trail",
+        "blockId": "audit"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "siem",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 210
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "SIEM",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "secrets",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 300
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Secrets",
+        "blockId": "secrets"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "firewall",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 320
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Egress Firewall",
+        "blockId": "firewall"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "admin",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 330
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Admin Console",
+        "blockId": "admin-console"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-employee-sso",
+      "source": "employee",
+      "target": "sso",
+      "type": "labeled",
+      "data": {
+        "label": "Login"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-employee-posture",
+      "source": "employee",
+      "target": "posture",
+      "type": "labeled",
+      "data": {
+        "label": "Check"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-sso-ztna",
+      "source": "sso",
+      "target": "ztna",
+      "type": "labeled",
+      "data": {
+        "label": "Token"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-posture-ztna",
+      "source": "posture",
+      "target": "ztna",
+      "type": "labeled",
+      "data": {
+        "label": "Score"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ztna-portal",
+      "source": "ztna",
+      "target": "portal",
+      "type": "labeled",
+      "data": {
+        "label": "Session"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-portal-erp",
+      "source": "portal",
+      "target": "erp",
+      "type": "labeled",
+      "data": {
+        "label": "SAML"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-portal-crm",
+      "source": "portal",
+      "target": "crm",
+      "type": "labeled",
+      "data": {
+        "label": "OIDC"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-portal-warehouse",
+      "source": "portal",
+      "target": "warehouse",
+      "type": "labeled",
+      "data": {
+        "label": "JDBC"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-erp-audit",
+      "source": "erp",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Events"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-crm-audit",
+      "source": "crm",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Events"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-warehouse-siem",
+      "source": "warehouse",
+      "target": "siem",
+      "type": "labeled",
+      "data": {
+        "label": "Logs"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-portal-secrets",
+      "source": "portal",
+      "target": "secrets",
+      "type": "labeled",
+      "data": {
+        "label": "Fetch"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-firewall-ztna",
+      "source": "firewall",
+      "target": "ztna",
+      "type": "labeled",
+      "data": {
+        "label": "Policy"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-admin-siem",
+      "source": "admin",
+      "target": "siem",
+      "type": "labeled",
+      "data": {
+        "label": "Investigate"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "user",
+      "label": "User",
+      "subtitle": "Human actor",
+      "accent": "#2563eb",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "identity",
+      "label": "Identity",
+      "subtitle": "AuthN/AuthZ",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "policy",
+      "label": "Policy",
+      "subtitle": "Decision point",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "erp",
+      "label": "ERP",
+      "subtitle": "Enterprise system",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "crm",
+      "label": "CRM",
+      "subtitle": "Customer system",
+      "accent": "#2463a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse",
+      "subtitle": "Column store",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "audit",
+      "label": "Audit",
+      "subtitle": "Compliance trail",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "secrets",
+      "label": "Secrets",
+      "subtitle": "Key material",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "admin-console",
+      "label": "Admin Console",
+      "subtitle": "Operations UI",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    }
+  ],
+  "settings": {
+    "title": "Enterprise SSO Network",
+    "complexity": "enterprise",
+    "description": "Enterprise access across SSO, device posture, app portal, SaaS systems, SIEM, and admin."
+  }
+}

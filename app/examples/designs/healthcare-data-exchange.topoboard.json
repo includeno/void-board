@@ -1,0 +1,504 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "patient",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Patient App",
+        "blockId": "mobile"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "provider",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 220
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Provider Portal",
+        "blockId": "admin-console"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "consent",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Consent Service",
+        "blockId": "consent"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "gateway",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 220
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "FHIR Gateway",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "fhir",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 150
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "FHIR Server",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "lab",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 50
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Lab System",
+        "blockId": "lab-system"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "imaging",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Imaging Store",
+        "blockId": "object-store"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "ehr",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 270
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "EHR DB",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "audit",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Audit",
+        "blockId": "audit"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "deid",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 220
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "De-identify Job",
+        "blockId": "worker"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "warehouse",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 220
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Research Warehouse",
+        "blockId": "warehouse"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "analytics",
+      "type": "infra",
+      "position": {
+        "x": 1400,
+        "y": 220
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Population Analytics",
+        "blockId": "analytics"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "alerts",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Clinical Alerts",
+        "blockId": "alerting"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "backup",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 360
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Encrypted Backup",
+        "blockId": "backup"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-patient-consent",
+      "source": "patient",
+      "target": "consent",
+      "type": "labeled",
+      "data": {
+        "label": "Grant"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-patient-gateway",
+      "source": "patient",
+      "target": "gateway",
+      "type": "labeled",
+      "data": {
+        "label": "Read"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-provider-gateway",
+      "source": "provider",
+      "target": "gateway",
+      "type": "labeled",
+      "data": {
+        "label": "Query"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-consent-gateway",
+      "source": "consent",
+      "target": "gateway",
+      "type": "labeled",
+      "data": {
+        "label": "Policy"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-gateway-fhir",
+      "source": "gateway",
+      "target": "fhir",
+      "type": "labeled",
+      "data": {
+        "label": "FHIR"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-fhir-lab",
+      "source": "fhir",
+      "target": "lab",
+      "type": "labeled",
+      "data": {
+        "label": "Orders"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-fhir-imaging",
+      "source": "fhir",
+      "target": "imaging",
+      "type": "labeled",
+      "data": {
+        "label": "Images"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-fhir-ehr",
+      "source": "fhir",
+      "target": "ehr",
+      "type": "labeled",
+      "data": {
+        "label": "Records"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-fhir-audit",
+      "source": "fhir",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Access"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ehr-deid",
+      "source": "ehr",
+      "target": "deid",
+      "type": "labeled",
+      "data": {
+        "label": "Extract"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-deid-warehouse",
+      "source": "deid",
+      "target": "warehouse",
+      "type": "labeled",
+      "data": {
+        "label": "Load"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-warehouse-analytics",
+      "source": "warehouse",
+      "target": "analytics",
+      "type": "labeled",
+      "data": {
+        "label": "Query"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-alerts-provider",
+      "source": "alerts",
+      "target": "provider",
+      "type": "labeled",
+      "data": {
+        "label": "Notify"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-fhir-alerts",
+      "source": "fhir",
+      "target": "alerts",
+      "type": "labeled",
+      "data": {
+        "label": "Signals"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ehr-backup",
+      "source": "ehr",
+      "target": "backup",
+      "type": "labeled",
+      "data": {
+        "label": "Snapshot"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-backup-audit",
+      "source": "backup",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Record"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "mobile",
+      "label": "Mobile App",
+      "subtitle": "Client app",
+      "accent": "#0f766e",
+      "fill": "#e8f7f3"
+    },
+    {
+      "id": "admin-console",
+      "label": "Admin Console",
+      "subtitle": "Operations UI",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "consent",
+      "label": "Consent",
+      "subtitle": "Permission state",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "lab-system",
+      "label": "Lab System",
+      "subtitle": "Clinical source",
+      "accent": "#1d65a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "object-store",
+      "label": "Object Store",
+      "subtitle": "Blob storage",
+      "accent": "#20865a",
+      "fill": "#e9f7ef"
+    },
+    {
+      "id": "audit",
+      "label": "Audit",
+      "subtitle": "Compliance trail",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "subtitle": "Background job",
+      "accent": "#036985",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse",
+      "subtitle": "Column store",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "subtitle": "Reporting",
+      "accent": "#2463a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "alerting",
+      "label": "Alerting",
+      "subtitle": "Incident signal",
+      "accent": "#a33b3b",
+      "fill": "#fff0e6"
+    },
+    {
+      "id": "backup",
+      "label": "Backup",
+      "subtitle": "Recovery point",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Healthcare Data Exchange",
+    "complexity": "enterprise",
+    "description": "Patient and provider access around consent, FHIR, labs, imaging, audit, and analytics."
+  }
+}

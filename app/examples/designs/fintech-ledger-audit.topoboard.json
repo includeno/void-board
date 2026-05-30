@@ -1,0 +1,521 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "mobile",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Mobile App",
+        "blockId": "mobile"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "edge",
+      "type": "infra",
+      "position": {
+        "x": 280,
+        "y": 140
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "API Edge",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "auth",
+      "type": "infra",
+      "position": {
+        "x": 480,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Auth",
+        "blockId": "identity"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "payment",
+      "type": "infra",
+      "position": {
+        "x": 480,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Payment API",
+        "blockId": "payment"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "cache",
+      "type": "infra",
+      "position": {
+        "x": 680,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Session Cache",
+        "blockId": "cache"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "fraud",
+      "type": "infra",
+      "position": {
+        "x": 680,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Fraud Engine",
+        "blockId": "fraud"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "risk",
+      "type": "infra",
+      "position": {
+        "x": 880,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Risk Rules",
+        "blockId": "policy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "ledger",
+      "type": "infra",
+      "position": {
+        "x": 880,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Ledger",
+        "blockId": "ledger"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "settlement",
+      "type": "infra",
+      "position": {
+        "x": 1080,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Settlement",
+        "blockId": "worker"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "bank",
+      "type": "infra",
+      "position": {
+        "x": 1280,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Bank Network",
+        "blockId": "service-provider"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "audit",
+      "type": "infra",
+      "position": {
+        "x": 1080,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Audit Log",
+        "blockId": "audit"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "queue",
+      "type": "infra",
+      "position": {
+        "x": 880,
+        "y": 340
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Payment Events",
+        "blockId": "queue"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "warehouse",
+      "type": "infra",
+      "position": {
+        "x": 1080,
+        "y": 340
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Warehouse",
+        "blockId": "warehouse"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "monitor",
+      "type": "infra",
+      "position": {
+        "x": 1280,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Monitor",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-mobile-edge",
+      "source": "mobile",
+      "target": "edge",
+      "type": "labeled",
+      "data": {
+        "label": "HTTPS"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-edge-auth",
+      "source": "edge",
+      "target": "auth",
+      "type": "labeled",
+      "data": {
+        "label": "Token"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-edge-payment",
+      "source": "edge",
+      "target": "payment",
+      "type": "labeled",
+      "data": {
+        "label": "Request"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-auth-cache",
+      "source": "auth",
+      "target": "cache",
+      "type": "labeled",
+      "data": {
+        "label": "Session"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-payment-fraud",
+      "source": "payment",
+      "target": "fraud",
+      "type": "labeled",
+      "data": {
+        "label": "Score"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-fraud-risk",
+      "source": "fraud",
+      "target": "risk",
+      "type": "labeled",
+      "data": {
+        "label": "Rules"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-payment-ledger",
+      "source": "payment",
+      "target": "ledger",
+      "type": "labeled",
+      "data": {
+        "label": "Post"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ledger-settlement",
+      "source": "ledger",
+      "target": "settlement",
+      "type": "labeled",
+      "data": {
+        "label": "Batch"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-settlement-bank",
+      "source": "settlement",
+      "target": "bank",
+      "type": "labeled",
+      "data": {
+        "label": "ACH"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-ledger-audit",
+      "source": "ledger",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Append"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-payment-queue",
+      "source": "payment",
+      "target": "queue",
+      "type": "labeled",
+      "data": {
+        "label": "Events"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-queue-warehouse",
+      "source": "queue",
+      "target": "warehouse",
+      "type": "labeled",
+      "data": {
+        "label": "Load"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-monitor-audit",
+      "source": "monitor",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Read"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-risk-audit",
+      "source": "risk",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Policy"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-bank-settlement",
+      "source": "bank",
+      "target": "settlement",
+      "type": "labeled",
+      "data": {
+        "label": "Confirm"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-warehouse-monitor",
+      "source": "warehouse",
+      "target": "monitor",
+      "type": "labeled",
+      "data": {
+        "label": "Dashboards"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-edge-monitor",
+      "source": "edge",
+      "target": "monitor",
+      "type": "labeled",
+      "data": {
+        "label": "Metrics"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "mobile",
+      "label": "Mobile App",
+      "subtitle": "Client app",
+      "accent": "#0f766e",
+      "fill": "#e8f7f3"
+    },
+    {
+      "id": "identity",
+      "label": "Identity",
+      "subtitle": "AuthN/AuthZ",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "payment",
+      "label": "Payment",
+      "subtitle": "External money flow",
+      "accent": "#0f766e",
+      "fill": "#e8f7f3"
+    },
+    {
+      "id": "cache",
+      "label": "Cache",
+      "subtitle": "Low latency",
+      "accent": "#b85c18",
+      "fill": "#fff0e6"
+    },
+    {
+      "id": "fraud",
+      "label": "Fraud",
+      "subtitle": "Risk checks",
+      "accent": "#a33b3b",
+      "fill": "#fff0e6"
+    },
+    {
+      "id": "policy",
+      "label": "Policy",
+      "subtitle": "Decision point",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "ledger",
+      "label": "Ledger",
+      "subtitle": "Immutable records",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "subtitle": "Background job",
+      "accent": "#036985",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "audit",
+      "label": "Audit",
+      "subtitle": "Compliance trail",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "queue",
+      "label": "Queue",
+      "subtitle": "Async work",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse",
+      "subtitle": "Column store",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Fintech Ledger Audit",
+    "complexity": "enterprise",
+    "description": "Payments, fraud, ledger, settlement, bank integration, audit, and analytics."
+  }
+}

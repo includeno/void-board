@@ -1,0 +1,368 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "primary-edge",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Primary Edge",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "primary-app",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Primary App",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "primary-db",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Primary DB",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "backup",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 80
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Backup Vault",
+        "blockId": "backup"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "dns",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 250
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Failover DNS",
+        "blockId": "dns"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "dr-edge",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 250
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "DR Edge",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "dr-app",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 250
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "DR App",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "dr-db",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 250
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "DR DB",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "runbook",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 160
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Restore Runbook",
+        "blockId": "workflow"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "monitor",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 400
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Health Monitor",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "audit",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 400
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Recovery Audit",
+        "blockId": "audit"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-primary-edge-primary-app",
+      "source": "primary-edge",
+      "target": "primary-app",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-primary-app-primary-db",
+      "source": "primary-app",
+      "target": "primary-db",
+      "type": "labeled",
+      "data": {
+        "label": "SQL"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-primary-db-backup",
+      "source": "primary-db",
+      "target": "backup",
+      "type": "labeled",
+      "data": {
+        "label": "Snapshot"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-primary-db-dr-db",
+      "source": "primary-db",
+      "target": "dr-db",
+      "type": "labeled",
+      "data": {
+        "label": "Async replica"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-dns-primary-edge",
+      "source": "dns",
+      "target": "primary-edge",
+      "type": "labeled",
+      "data": {
+        "label": "Active"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-dns-dr-edge",
+      "source": "dns",
+      "target": "dr-edge",
+      "type": "labeled",
+      "data": {
+        "label": "Failover"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-dr-edge-dr-app",
+      "source": "dr-edge",
+      "target": "dr-app",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-dr-app-dr-db",
+      "source": "dr-app",
+      "target": "dr-db",
+      "type": "labeled",
+      "data": {
+        "label": "SQL"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-monitor-dns",
+      "source": "monitor",
+      "target": "dns",
+      "type": "labeled",
+      "data": {
+        "label": "Health"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-monitor-runbook",
+      "source": "monitor",
+      "target": "runbook",
+      "type": "labeled",
+      "data": {
+        "label": "Trigger"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-runbook-backup",
+      "source": "runbook",
+      "target": "backup",
+      "type": "labeled",
+      "data": {
+        "label": "Restore"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-runbook-audit",
+      "source": "runbook",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Record"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "backup",
+      "label": "Backup",
+      "subtitle": "Recovery point",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "dns",
+      "label": "DNS",
+      "subtitle": "Traffic routing",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "workflow",
+      "label": "Workflow",
+      "subtitle": "Orchestration",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "audit",
+      "label": "Audit",
+      "subtitle": "Compliance trail",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Disaster Recovery Runbook",
+    "complexity": "complex",
+    "description": "Primary site replication, backup vault, failover DNS, and restore runbook."
+  }
+}

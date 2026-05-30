@@ -1,0 +1,420 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "web",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Storefront",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "catalog",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Catalog API",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "cart",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Cart API",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "checkout",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Checkout API",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "payment",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Payment",
+        "blockId": "payment"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "fraud",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Fraud Check",
+        "blockId": "fraud"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "inventory",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Inventory",
+        "blockId": "inventory"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "orders",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Order DB",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "queue",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Order Events",
+        "blockId": "queue"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "email",
+      "type": "infra",
+      "position": {
+        "x": 1400,
+        "y": 60
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Email Worker",
+        "blockId": "worker"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "analytics",
+      "type": "infra",
+      "position": {
+        "x": 1400,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Analytics",
+        "blockId": "analytics"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "warehouse",
+      "type": "infra",
+      "position": {
+        "x": 1620,
+        "y": 200
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Warehouse",
+        "blockId": "warehouse"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-web-catalog",
+      "source": "web",
+      "target": "catalog",
+      "type": "labeled",
+      "data": {
+        "label": "Browse"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-web-cart",
+      "source": "web",
+      "target": "cart",
+      "type": "labeled",
+      "data": {
+        "label": "Add"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-web-checkout",
+      "source": "web",
+      "target": "checkout",
+      "type": "labeled",
+      "data": {
+        "label": "Buy"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-checkout-cart",
+      "source": "checkout",
+      "target": "cart",
+      "type": "labeled",
+      "data": {
+        "label": "Read"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-checkout-payment",
+      "source": "checkout",
+      "target": "payment",
+      "type": "labeled",
+      "data": {
+        "label": "Authorize"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-checkout-fraud",
+      "source": "checkout",
+      "target": "fraud",
+      "type": "labeled",
+      "data": {
+        "label": "Score"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-checkout-inventory",
+      "source": "checkout",
+      "target": "inventory",
+      "type": "labeled",
+      "data": {
+        "label": "Reserve"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-checkout-orders",
+      "source": "checkout",
+      "target": "orders",
+      "type": "labeled",
+      "data": {
+        "label": "Write"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-orders-queue",
+      "source": "orders",
+      "target": "queue",
+      "type": "labeled",
+      "data": {
+        "label": "Publish"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-queue-email",
+      "source": "queue",
+      "target": "email",
+      "type": "labeled",
+      "data": {
+        "label": "Notify"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-queue-analytics",
+      "source": "queue",
+      "target": "analytics",
+      "type": "labeled",
+      "data": {
+        "label": "Events"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-analytics-warehouse",
+      "source": "analytics",
+      "target": "warehouse",
+      "type": "labeled",
+      "data": {
+        "label": "Load"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-catalog-inventory",
+      "source": "catalog",
+      "target": "inventory",
+      "type": "labeled",
+      "data": {
+        "label": "Stock"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-fraud-payment",
+      "source": "fraud",
+      "target": "payment",
+      "type": "labeled",
+      "data": {
+        "label": "Decision"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "payment",
+      "label": "Payment",
+      "subtitle": "External money flow",
+      "accent": "#0f766e",
+      "fill": "#e8f7f3"
+    },
+    {
+      "id": "fraud",
+      "label": "Fraud",
+      "subtitle": "Risk checks",
+      "accent": "#a33b3b",
+      "fill": "#fff0e6"
+    },
+    {
+      "id": "inventory",
+      "label": "Inventory",
+      "subtitle": "Stock state",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "queue",
+      "label": "Queue",
+      "subtitle": "Async work",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "subtitle": "Background job",
+      "accent": "#036985",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "subtitle": "Reporting",
+      "accent": "#2463a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse",
+      "subtitle": "Column store",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    }
+  ],
+  "settings": {
+    "title": "Ecommerce Checkout",
+    "complexity": "complex",
+    "description": "Catalog, cart, checkout, payment, fraud, inventory, events, and analytics."
+  }
+}

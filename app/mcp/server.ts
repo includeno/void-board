@@ -1,12 +1,35 @@
 #!/usr/bin/env bun
 import { Buffer } from "node:buffer";
 
+import { findExample, listExamples, readExampleSnapshot } from "../examples/catalog";
 import { createReport, normalizeSnapshot, validateSnapshot } from "../src/format/core";
 import { drawioToTopoBoard, topoboardToDrawio } from "../src/format/drawio";
 import { inspectPen } from "../src/format/pen-inspect";
 
-const VERSION = "0.0.13";
+const VERSION = "0.0.14";
 const TOOLS = [
+  {
+    name: "list_topoboard_examples",
+    description: "List bundled TopoBoard example snapshots by complexity.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        complexity: { type: "string", enum: ["simple", "medium", "complex", "enterprise"] },
+      },
+    },
+  },
+  {
+    name: "get_topoboard_example",
+    description: "Return a bundled TopoBoard example snapshot by id.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        id: { type: "string" },
+        includeSnapshot: { type: "boolean", default: true },
+      },
+      required: ["id"],
+    },
+  },
   {
     name: "validate_topoboard_snapshot",
     description: "Validate and normalize a TopoBoard snapshot.",
@@ -87,6 +110,8 @@ const TOOLS = [
 ];
 
 let buffer = Buffer.alloc(0);
+let inputEnded = false;
+let pendingResponses = 0;
 
 process.stdin.on("data", (chunk) => {
   buffer = Buffer.concat([buffer, chunk]);
@@ -94,7 +119,8 @@ process.stdin.on("data", (chunk) => {
 });
 
 process.stdin.on("end", () => {
-  process.exit(0);
+  inputEnded = true;
+  maybeExit();
 });
 
 function drainMessages() {
@@ -128,10 +154,14 @@ function handleMessage(body) {
 
   if (!("id" in message)) return;
 
+  pendingResponses += 1;
   Promise.resolve(route(message)).then((result) => {
     send({ jsonrpc: "2.0", id: message.id, result });
   }).catch((error) => {
     sendError(message.id, error.code || -32603, error.message || "Internal error", error.details);
+  }).finally(() => {
+    pendingResponses -= 1;
+    maybeExit();
   });
 }
 
@@ -150,7 +180,20 @@ async function route(message) {
   throw rpcError(-32601, `Method not found: ${message.method}`);
 }
 
-function callTool(name, args) {
+async function callTool(name, args) {
+  if (name === "list_topoboard_examples") {
+    const examples = listExamples({ complexity: args.complexity });
+    return toolJson({ count: examples.length, examples });
+  }
+
+  if (name === "get_topoboard_example") {
+    const id = requireString(args.id, "id");
+    const example = findExample(id);
+    if (!example) throw rpcError(-32602, `Unknown example: ${id}`);
+    const snapshot = args.includeSnapshot === false ? undefined : await readExampleSnapshot(id);
+    return toolJson({ example, snapshot });
+  }
+
   if (name === "validate_topoboard_snapshot") {
     const snapshot = normalizeSnapshot(parseSnapshotArg(args.snapshot));
     const validation = validateSnapshot(snapshot);
@@ -284,4 +327,8 @@ function sendError(id, code, message, data) {
 function send(message) {
   const body = JSON.stringify(message);
   process.stdout.write(`Content-Length: ${Buffer.byteLength(body, "utf8")}\r\n\r\n${body}`);
+}
+
+function maybeExit() {
+  if (inputEnded && pendingResponses === 0) process.exit(0);
 }

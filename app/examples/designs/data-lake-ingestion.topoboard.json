@@ -1,0 +1,403 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "sources",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Data Sources",
+        "blockId": "partner-api"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "collector",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Ingestion API",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "stream",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 70
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Event Stream",
+        "blockId": "stream"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "raw",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 210
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Raw Lake",
+        "blockId": "data-lake"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "transform",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Transform Jobs",
+        "blockId": "worker"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "warehouse",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Warehouse",
+        "blockId": "warehouse"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "catalog",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 280
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Data Catalog",
+        "blockId": "search"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "notebook",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 70
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Notebook",
+        "blockId": "notebook"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "dashboard",
+      "type": "infra",
+      "position": {
+        "x": 1180,
+        "y": 210
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Dashboard",
+        "blockId": "analytics"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "audit",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 280
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Access Audit",
+        "blockId": "audit"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "scheduler",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 280
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Scheduler",
+        "blockId": "scheduler"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-sources-collector",
+      "source": "sources",
+      "target": "collector",
+      "type": "labeled",
+      "data": {
+        "label": "Push"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-collector-stream",
+      "source": "collector",
+      "target": "stream",
+      "type": "labeled",
+      "data": {
+        "label": "Events"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-collector-raw",
+      "source": "collector",
+      "target": "raw",
+      "type": "labeled",
+      "data": {
+        "label": "Files"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-stream-transform",
+      "source": "stream",
+      "target": "transform",
+      "type": "labeled",
+      "data": {
+        "label": "Microbatch"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-raw-transform",
+      "source": "raw",
+      "target": "transform",
+      "type": "labeled",
+      "data": {
+        "label": "Read"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-transform-warehouse",
+      "source": "transform",
+      "target": "warehouse",
+      "type": "labeled",
+      "data": {
+        "label": "Load"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-warehouse-dashboard",
+      "source": "warehouse",
+      "target": "dashboard",
+      "type": "labeled",
+      "data": {
+        "label": "Query"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-warehouse-notebook",
+      "source": "warehouse",
+      "target": "notebook",
+      "type": "labeled",
+      "data": {
+        "label": "Explore"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-warehouse-catalog",
+      "source": "warehouse",
+      "target": "catalog",
+      "type": "labeled",
+      "data": {
+        "label": "Register"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-catalog-audit",
+      "source": "catalog",
+      "target": "audit",
+      "type": "labeled",
+      "data": {
+        "label": "Policy"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-scheduler-transform",
+      "source": "scheduler",
+      "target": "transform",
+      "type": "labeled",
+      "data": {
+        "label": "Trigger"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-audit-raw",
+      "source": "audit",
+      "target": "raw",
+      "type": "labeled",
+      "data": {
+        "label": "Access"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "partner-api",
+      "label": "Partner API",
+      "subtitle": "External integration",
+      "accent": "#0f766e",
+      "fill": "#e8f7f3"
+    },
+    {
+      "id": "stream",
+      "label": "Stream",
+      "subtitle": "Event log",
+      "accent": "#1d7c82",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "data-lake",
+      "label": "Data Lake",
+      "subtitle": "Raw data zone",
+      "accent": "#20865a",
+      "fill": "#e9f7ef"
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "subtitle": "Background job",
+      "accent": "#036985",
+      "fill": "#e9fbfb"
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse",
+      "subtitle": "Column store",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "subtitle": "Index service",
+      "accent": "#6d55b8",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "subtitle": "Exploration",
+      "accent": "#2463a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "subtitle": "Reporting",
+      "accent": "#2463a6",
+      "fill": "#e8f2ff"
+    },
+    {
+      "id": "audit",
+      "label": "Audit",
+      "subtitle": "Compliance trail",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "scheduler",
+      "label": "Scheduler",
+      "subtitle": "Timed jobs",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    }
+  ],
+  "settings": {
+    "title": "Data Lake Ingestion",
+    "complexity": "complex",
+    "description": "Batch and streaming sources flowing into raw lake, transforms, warehouse, and notebooks."
+  }
+}

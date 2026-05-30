@@ -1,0 +1,423 @@
+{
+  "version": "1",
+  "nodes": [
+    {
+      "id": "ingress",
+      "type": "infra",
+      "position": {
+        "x": 80,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Ingress",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "mesh",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 130
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Service Mesh",
+        "blockId": "proxy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "auth",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 50
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Auth Service",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "api",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 160
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "API Service",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "worker",
+      "type": "infra",
+      "position": {
+        "x": 520,
+        "y": 270
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Worker Service",
+        "blockId": "container"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "cache",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 50
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Cache",
+        "blockId": "cache"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "db",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 160
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Database",
+        "blockId": "database"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "queue",
+      "type": "infra",
+      "position": {
+        "x": 740,
+        "y": 270
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Queue",
+        "blockId": "queue"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "secrets",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 50
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Secrets",
+        "blockId": "secrets"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "observability",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 160
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Telemetry",
+        "blockId": "observability"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "policy",
+      "type": "infra",
+      "position": {
+        "x": 960,
+        "y": 270
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Network Policy",
+        "blockId": "policy"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    },
+    {
+      "id": "registry",
+      "type": "infra",
+      "position": {
+        "x": 300,
+        "y": 320
+      },
+      "width": 170,
+      "height": 78,
+      "data": {
+        "label": "Image Registry",
+        "blockId": "object-store"
+      },
+      "style": {
+        "width": 170,
+        "height": 78
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-ingress-mesh",
+      "source": "ingress",
+      "target": "mesh",
+      "type": "labeled",
+      "data": {
+        "label": "mTLS"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-mesh-auth",
+      "source": "mesh",
+      "target": "auth",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-mesh-api",
+      "source": "mesh",
+      "target": "api",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-mesh-worker",
+      "source": "mesh",
+      "target": "worker",
+      "type": "labeled",
+      "data": {
+        "label": "Route"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-auth-cache",
+      "source": "auth",
+      "target": "cache",
+      "type": "labeled",
+      "data": {
+        "label": "Session"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-db",
+      "source": "api",
+      "target": "db",
+      "type": "labeled",
+      "data": {
+        "label": "SQL"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-queue",
+      "source": "api",
+      "target": "queue",
+      "type": "labeled",
+      "data": {
+        "label": "Publish"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-worker-queue",
+      "source": "worker",
+      "target": "queue",
+      "type": "labeled",
+      "data": {
+        "label": "Consume"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-auth-secrets",
+      "source": "auth",
+      "target": "secrets",
+      "type": "labeled",
+      "data": {
+        "label": "Token key"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-api-secrets",
+      "source": "api",
+      "target": "secrets",
+      "type": "labeled",
+      "data": {
+        "label": "Config"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-mesh-observability",
+      "source": "mesh",
+      "target": "observability",
+      "type": "labeled",
+      "data": {
+        "label": "Traces"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-policy-mesh",
+      "source": "policy",
+      "target": "mesh",
+      "type": "labeled",
+      "data": {
+        "label": "Rules"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-registry-api",
+      "source": "registry",
+      "target": "api",
+      "type": "labeled",
+      "data": {
+        "label": "Image"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-registry-worker",
+      "source": "registry",
+      "target": "worker",
+      "type": "labeled",
+      "data": {
+        "label": "Image"
+      },
+      "style": {}
+    },
+    {
+      "id": "edge-worker-observability",
+      "source": "worker",
+      "target": "observability",
+      "type": "labeled",
+      "data": {
+        "label": "Metrics"
+      },
+      "style": {}
+    }
+  ],
+  "groups": [],
+  "customBlocks": [
+    {
+      "id": "cache",
+      "label": "Cache",
+      "subtitle": "Low latency",
+      "accent": "#b85c18",
+      "fill": "#fff0e6"
+    },
+    {
+      "id": "queue",
+      "label": "Queue",
+      "subtitle": "Async work",
+      "accent": "#a86216",
+      "fill": "#fff7df"
+    },
+    {
+      "id": "secrets",
+      "label": "Secrets",
+      "subtitle": "Key material",
+      "accent": "#111827",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "subtitle": "Telemetry",
+      "accent": "#475569",
+      "fill": "#f8fafc"
+    },
+    {
+      "id": "policy",
+      "label": "Policy",
+      "subtitle": "Decision point",
+      "accent": "#7c3aed",
+      "fill": "#f1edff"
+    },
+    {
+      "id": "object-store",
+      "label": "Object Store",
+      "subtitle": "Blob storage",
+      "accent": "#20865a",
+      "fill": "#e9f7ef"
+    }
+  ],
+  "settings": {
+    "title": "Kubernetes Service Mesh",
+    "complexity": "complex",
+    "description": "Ingress, mesh, microservices, stateful dependencies, secrets, and policy."
+  }
+}
