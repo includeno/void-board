@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.8`
+Current release: `0.0.9`
 
 Version history and release rules are tracked in `docs/version.md`.
 
@@ -35,8 +35,9 @@ inspector picker, node renderer, and custom block persistence all share the
 same extensible block model.
 
 The Inspector supports arbitrary node type strings, custom block id/label/
-subtitle/color definitions, and free-form CSS color values in addition to the
-quick preset buttons.
+subtitle/color definitions, and free-form CSS color values. Custom blocks only
+need a name by default; ID, subtitle, and colors stay available under
+Advanced.
 
 Build and preview the production bundle:
 

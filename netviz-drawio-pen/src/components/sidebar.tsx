@@ -31,13 +31,16 @@ function renderPalette({ dom, store, commit }) {
       <details class="custom-block-panel">
         <summary>New custom block</summary>
         <div class="custom-block-grid">
-          <input id="customBlockId" placeholder="ID, e.g. redis-cache" />
-          <input id="customBlockLabel" placeholder="Label, e.g. Redis Cache" />
-          <input id="customBlockSubtitle" placeholder="Subtitle, e.g. In-memory cache" />
-          <div class="inline-colors">
-            <label>Fill <input id="customBlockFill" spellcheck="false" value="#f8fafc" /></label>
-            <label>Stroke <input id="customBlockAccent" spellcheck="false" value="#475569" /></label>
-          </div>
+          <input id="customBlockLabel" placeholder="Name, e.g. Redis Cache" />
+          <details class="advanced-options">
+            <summary>Advanced</summary>
+            <input id="customBlockId" placeholder="ID, e.g. redis-cache" />
+            <input id="customBlockSubtitle" placeholder="Subtitle, e.g. In-memory cache" />
+            <div class="inline-colors">
+              <label>Fill <input id="customBlockFill" spellcheck="false" value="#f8fafc" /></label>
+              <label>Stroke <input id="customBlockAccent" spellcheck="false" value="#475569" /></label>
+            </div>
+          </details>
           <button id="addCustomBlockBtn" type="button">Add Block</button>
         </div>
       </details>

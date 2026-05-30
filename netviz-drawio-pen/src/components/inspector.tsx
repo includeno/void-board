@@ -72,11 +72,14 @@ function nodeInspectorHtml(store, node) {
             <span>Create + apply</span>
           </div>
           <div class="custom-block-fields">
-            <input id="inspectorBlockId" spellcheck="false" placeholder="id, e.g. payment-api" value="${escapeAttr(activeBlock.builtin ? "" : activeBlock.id)}" />
-            <input id="inspectorBlockLabel" placeholder="Label" value="${escapeAttr(labelForNode(node))}" />
-            <input id="inspectorBlockSubtitle" placeholder="Subtitle" value="${escapeAttr(activeBlock.builtin ? "" : activeBlock.subtitle)}" />
-            <input id="inspectorBlockFill" spellcheck="false" placeholder="Fill, e.g. #e8f2ff / hsl() / var()" value="${escapeAttr(fillValue)}" />
-            <input id="inspectorBlockAccent" spellcheck="false" placeholder="Stroke, e.g. #2463a6 / rgb()" value="${escapeAttr(strokeValue)}" />
+            <input id="inspectorBlockLabel" placeholder="Name" value="${escapeAttr(labelForNode(node))}" />
+            <details class="advanced-options">
+              <summary>Advanced</summary>
+              <input id="inspectorBlockId" spellcheck="false" placeholder="id, e.g. payment-api" value="${escapeAttr(activeBlock.builtin ? "" : activeBlock.id)}" />
+              <input id="inspectorBlockSubtitle" placeholder="Subtitle" value="${escapeAttr(activeBlock.builtin ? "" : activeBlock.subtitle)}" />
+              <input id="inspectorBlockFill" spellcheck="false" placeholder="Fill, e.g. #e8f2ff / hsl() / var()" value="${escapeAttr(fillValue)}" />
+              <input id="inspectorBlockAccent" spellcheck="false" placeholder="Stroke, e.g. #2463a6 / rgb()" value="${escapeAttr(strokeValue)}" />
+            </details>
             <button id="inspectorCreateBlockBtn" type="button">Create + Apply</button>
           </div>
         </div>

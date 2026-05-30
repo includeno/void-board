@@ -1,6 +1,34 @@
 # Version Log
 
-Current version: `0.0.8`
+Current version: `0.0.9`
+
+## 0.0.9 - 2026-05-30
+
+Scope: simplify custom block creation so common use only requires a name while
+keeping full customization behind Advanced details.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/netviz-format.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/components/inspector.tsx`
+- `src/components/sidebar.tsx`
+- `src/index.css`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes unit, CLI, and MCP checks.
+- `bun run build` emits the production `dist/` bundle.
+- `bun ./bin/netviz-format.ts version` prints `0.0.9`.
+- Browser smoke on `http://127.0.0.1:8788/?v=0.0.9-fixed` confirmed Sidebar and
+  Inspector custom block forms show one visible text input plus an Advanced
+  section, and creating a block from only a name still derives id, subtitle,
+  fill, and stroke defaults.
 
 ## 0.0.8 - 2026-05-30
 
