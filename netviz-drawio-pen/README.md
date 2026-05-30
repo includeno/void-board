@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.5`
+Current release: `0.0.6`
 
 Version history and release rules are tracked in `docs/version.md`.
 
@@ -32,6 +32,16 @@ export `.drawio`, import uncompressed `.drawio`, and inspect `.pen` files.
 Blocks are resolved through `src/registry.js`, so the sidebar palette,
 inspector picker, canvas rendering, and custom block persistence all share the
 same block model.
+
+## Web Architecture
+
+The browser app mirrors the `netviz-master` shape with separate folders for
+components, state, and shared helpers:
+
+- `apps/web/main.js`: bootstrap and app-level command orchestration.
+- `apps/web/components/`: sidebar, canvas, inspector, and toolbar wiring.
+- `apps/web/state/`: snapshot selection, undo/redo, mutation helpers.
+- `apps/web/lib/`: DOM helpers, downloads, icons, and escaping utilities.
 
 ## CLI
 

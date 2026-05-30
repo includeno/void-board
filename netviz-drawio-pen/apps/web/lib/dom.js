@@ -1,0 +1,53 @@
+export function queryDom() {
+  return {
+    blocksPane: document.querySelector("#blocksPane"),
+    layersPane: document.querySelector("#layersPane"),
+    optionsPane: document.querySelector("#optionsPane"),
+    inspectPane: document.querySelector("#inspectPane"),
+    jsonPane: document.querySelector("#jsonPane"),
+    reportPane: document.querySelector("#reportPane"),
+    snapshotInput: document.querySelector("#snapshotInput"),
+    reportOutput: document.querySelector("#reportOutput"),
+    canvasViewport: document.querySelector("#canvasViewport"),
+    canvasStage: document.querySelector("#canvasStage"),
+    nodeLayer: document.querySelector("#nodeLayer"),
+    edgeLayer: document.querySelector("#edgeLayer"),
+    miniMap: document.querySelector("#miniMap"),
+    statusLine: document.querySelector("#statusLine"),
+    zoomSlider: document.querySelector("#zoomSlider"),
+    gridToggle: document.querySelector("#gridToggle"),
+    snapToggle: document.querySelector("#snapToggle"),
+    miniMapToggle: document.querySelector("#miniMapToggle"),
+  };
+}
+
+export function setSidebarTab(tab) {
+  for (const name of ["blocks", "layers", "options"]) {
+    document.querySelector(`#${name}Pane`).classList.toggle("is-active", name === tab);
+    document.querySelector(`#${name}Tab`).classList.toggle("is-active", name === tab);
+  }
+}
+
+export function setInspectorTab(tab) {
+  for (const name of ["inspect", "json", "report"]) {
+    document.querySelector(`#${name}Pane`).classList.toggle("is-active", name === tab);
+    document.querySelector(`#${name}Tab`).classList.toggle("is-active", name === tab);
+  }
+}
+
+export function updateToolbarButtons(state) {
+  document.querySelector("#undoBtn").disabled = state.history.length === 0;
+  document.querySelector("#redoBtn").disabled = state.future.length === 0;
+  document.querySelector("#duplicateBtn").disabled = !state.selectedNodeId;
+  document.querySelector("#deleteBtn").disabled = !state.selectedNodeId && !state.selectedEdgeId;
+  document.querySelector("#selectModeBtn").classList.toggle("is-active", state.mode === "select");
+  document.querySelector("#connectModeBtn").classList.toggle("is-active", state.mode === "connect");
+}
+
+export function writeReport(dom, value) {
+  dom.reportOutput.textContent = `${JSON.stringify(value, null, 2)}\n`;
+}
+
+export function updateStatus(dom, state, message) {
+  dom.statusLine.textContent = `${message} · ${state.snapshot.nodes.length} nodes · ${state.snapshot.edges.length} edges`;
+}

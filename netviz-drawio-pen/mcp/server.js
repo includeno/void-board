@@ -5,7 +5,7 @@ import { createReport, normalizeSnapshot, validateSnapshot } from "../src/core.j
 import { drawioToNetviz, netvizToDrawio } from "../src/drawio.js";
 import { inspectPen } from "../src/pen-inspect.js";
 
-const VERSION = "0.0.5";
+const VERSION = "0.0.6";
 const TOOLS = [
   {
     name: "validate_netviz_snapshot",

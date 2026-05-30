@@ -1,6 +1,42 @@
 # Version Log
 
-Current version: `0.0.5`
+Current version: `0.0.6`
+
+## 0.0.6 - 2026-05-30
+
+Scope: restructure the Web editor into a component-oriented architecture.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `apps/web/index.html`
+- `apps/web/main.js`
+- `apps/web/components/sidebar.js`
+- `apps/web/components/canvas.js`
+- `apps/web/components/inspector.js`
+- `apps/web/components/toolbar.js`
+- `apps/web/state/store.js`
+- `apps/web/lib/dom.js`
+- `apps/web/lib/files.js`
+- `apps/web/lib/icons.js`
+- `apps/web/lib/template.js`
+- `apps/web/app.js`
+- `bin/netviz-format.js`
+- `mcp/server.js`
+- `tests/run-tests.js`
+- `docs/version.md`
+
+Verification:
+
+- Removed the monolithic `apps/web/app.js` and replaced it with a small
+  bootstrap entry plus focused component/state/lib modules.
+- Ran syntax checks for `main.js`, `components/sidebar.js`,
+  `components/canvas.js`, and `components/inspector.js`.
+- Browser smoke confirmed the page loads from `/apps/web/main.js`, keeps the
+  registry-driven Inspector, and still persists custom blocks.
+- Project version displays are synchronized to `0.0.6`.
+- `npm run test` passes after the architecture split.
 
 ## 0.0.5 - 2026-05-30
 
