@@ -11,6 +11,7 @@ export function createStore() {
     viewMode: "design",
     connectSourceId: "",
     zoom: 1,
+    pan: { x: 0, y: 0 },
     showGrid: true,
     snap: true,
     showMiniMap: true,
@@ -61,6 +62,8 @@ export function createStore() {
       state.selectedNodeId = "";
       state.selectedEdgeId = "";
       state.connectSourceId = "";
+      state.zoom = 1;
+      state.pan = { x: 0, y: 0 };
     },
     importSnapshot(snapshot) {
       state.snapshot = normalizeSnapshot(snapshot);
@@ -81,6 +84,8 @@ export function createStore() {
       state.viewMode = mode === "preview" ? "preview" : "design";
       if (state.viewMode === "preview") {
         state.mode = "select";
+        state.selectedNodeId = "";
+        state.selectedEdgeId = "";
         state.connectSourceId = "";
       }
     },
@@ -90,8 +95,8 @@ export function createStore() {
     setInspectorTab(tab) {
       state.inspectorTab = tab;
     },
-    setZoom(zoom) {
-      state.zoom = zoom;
+    setPan(pan) {
+      state.pan = { x: pan.x, y: pan.y };
     },
     setShowGrid(value) {
       state.showGrid = value;
@@ -269,6 +274,8 @@ function snapshotState(state) {
     selectedNodeId: state.selectedNodeId,
     selectedEdgeId: state.selectedEdgeId,
     viewMode: state.viewMode,
+    zoom: state.zoom,
+    pan: { ...state.pan },
   };
 }
 
@@ -277,6 +284,8 @@ function restoreState(state, saved) {
   state.selectedNodeId = saved.selectedNodeId;
   state.selectedEdgeId = saved.selectedEdgeId;
   state.viewMode = saved.viewMode || state.viewMode || "design";
+  state.zoom = saved.zoom || state.zoom || 1;
+  state.pan = saved.pan || state.pan || { x: 0, y: 0 };
   state.connectSourceId = "";
 }
 

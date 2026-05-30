@@ -8,7 +8,7 @@ import { normalizeSnapshot, validateSnapshot } from "../src/format/core";
 import { drawioToTopoBoard, topoboardToDrawio } from "../src/format/drawio";
 import { inspectPen } from "../src/format/pen-inspect";
 
-const VERSION = "0.0.16";
+const VERSION = "0.0.17";
 
 async function main(argv) {
   const [command, ...rest] = argv;

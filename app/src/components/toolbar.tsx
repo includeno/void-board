@@ -1,7 +1,10 @@
 import { setInspectorTab, setSidebarTab } from "../lib/dom";
 
 export function wireToolbar({ dom, store, actions }) {
-  document.querySelector("#loadSample").addEventListener("click", () => actions.commit(() => store.resetSample(), "Sample loaded"));
+  document.querySelector("#loadSample").addEventListener("click", () => {
+    actions.commit(() => store.resetSample(), "Sample loaded");
+    requestAnimationFrame(actions.fitCanvas);
+  });
   document.querySelector("#clearBtn").addEventListener("click", () => actions.commit(() => store.clearCanvas(), "Canvas cleared"));
   document.querySelector("#validateBtn").addEventListener("click", actions.validateCurrent);
   document.querySelector("#downloadJsonBtn").addEventListener("click", actions.downloadJson);
@@ -19,6 +22,7 @@ export function wireToolbar({ dom, store, actions }) {
     store.setViewMode("design");
     actions.updateStatus("Design view");
     actions.renderAll();
+    requestAnimationFrame(actions.fitCanvas);
   });
   document.querySelector("#previewViewBtn").addEventListener("click", () => {
     store.setViewMode("preview");
@@ -51,8 +55,8 @@ export function wireToolbar({ dom, store, actions }) {
   }
 
   dom.zoomSlider.addEventListener("input", () => {
-    store.setZoom(Number(dom.zoomSlider.value) / 100);
-    actions.renderCanvasOnly();
+    const rect = dom.canvasViewport.getBoundingClientRect();
+    actions.zoomAt({ x: rect.width / 2, y: rect.height / 2 }, Number(dom.zoomSlider.value) / 100);
   });
   dom.gridToggle.addEventListener("change", () => {
     store.setShowGrid(dom.gridToggle.checked);
@@ -68,16 +72,33 @@ export function wireToolbar({ dom, store, actions }) {
   });
 
   dom.canvasViewport.addEventListener("pointerdown", (event) => {
+    if (event.button === 2) {
+      startCanvasPan({ event, dom, store, actions });
+      return;
+    }
+    if (store.state.viewMode === "preview" || event.button !== 0) return;
     if (event.target === dom.canvasViewport || event.target === dom.canvasStage || event.target === dom.nodeLayer) {
       store.clearSelection();
       actions.renderAll();
     }
   });
+  dom.canvasViewport.addEventListener("contextmenu", (event) => event.preventDefault());
+  dom.canvasViewport.addEventListener("wheel", (event) => {
+    if (!event.metaKey && !event.ctrlKey) return;
+    event.preventDefault();
+    const rect = dom.canvasViewport.getBoundingClientRect();
+    const factor = Math.exp(-event.deltaY * 0.001);
+    actions.zoomAt({ x: event.clientX - rect.left, y: event.clientY - rect.top }, store.state.zoom * factor);
+  }, { passive: false });
 
   window.addEventListener("keydown", (event) => {
     const target = event.target;
     if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
     const mod = event.metaKey || event.ctrlKey;
+    if (store.state.viewMode === "preview" && (event.key === "Delete" || event.key === "Backspace" || (mod && ["z", "y"].includes(event.key.toLowerCase())))) {
+      event.preventDefault();
+      return;
+    }
     if (mod && event.key.toLowerCase() === "z" && !event.shiftKey) {
       event.preventDefault();
       actions.undo();
@@ -91,4 +112,44 @@ export function wireToolbar({ dom, store, actions }) {
       actions.renderAll();
     }
   });
+}
+
+function startCanvasPan({ event, dom, store, actions }) {
+  event.preventDefault();
+  event.stopPropagation();
+  try {
+    dom.canvasViewport.setPointerCapture?.(event.pointerId);
+  } catch {
+    // Pointer capture is best-effort; window listeners keep panning usable.
+  }
+  const start = {
+    x: event.clientX,
+    y: event.clientY,
+    panX: store.state.pan.x,
+    panY: store.state.pan.y,
+  };
+  dom.canvasViewport.classList.add("is-panning");
+  const onMove = (moveEvent) => {
+    if ((moveEvent.buttons & 2) !== 2) {
+      onUp();
+      return;
+    }
+    store.setPan({
+      x: start.panX + moveEvent.clientX - start.x,
+      y: start.panY + moveEvent.clientY - start.y,
+    });
+    actions.renderCanvasOnly();
+  };
+  const onUp = () => {
+    dom.canvasViewport.classList.remove("is-panning");
+    try {
+      dom.canvasViewport.releasePointerCapture?.(event.pointerId);
+    } catch {
+      // The pointer may already be released by the browser.
+    }
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", onUp);
+  };
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", onUp);
 }

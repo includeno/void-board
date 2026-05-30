@@ -26,6 +26,8 @@ export function renderNodes({ dom, store, commit, renderAll, renderDragFrame, up
     `;
   }).join("");
 
+  if (state.viewMode === "preview") return;
+
   dom.nodeLayer.querySelectorAll("[data-node-id]").forEach((element) => {
     element.addEventListener("pointerdown", (event) => startNodePointer({ event, id: element.dataset.nodeId, store, renderAll, renderDragFrame, updateStatus }));
     element.addEventListener("click", (event) => {
@@ -41,7 +43,7 @@ export function nodeStroke(snapshot, node) {
 }
 
 function startNodePointer({ event, id, store, renderAll, renderDragFrame, updateStatus }) {
-  if (store.state.mode === "connect") return;
+  if (store.state.viewMode === "preview" || store.state.mode === "connect" || event.button !== 0) return;
   event.preventDefault();
   event.stopPropagation();
   const node = store.startNodeMove(id);
@@ -70,6 +72,7 @@ function startNodePointer({ event, id, store, renderAll, renderDragFrame, update
 }
 
 function handleNodeClick({ id, store, commit, renderAll, updateStatus }) {
+  if (store.state.viewMode === "preview") return;
   if (store.state.mode === "connect") {
     if (!store.state.connectSourceId) {
       store.beginConnect(id);

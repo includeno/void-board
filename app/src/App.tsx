@@ -1,7 +1,7 @@
 import { validateSnapshot } from "./format/core";
 import { drawioToTopoBoard, topoboardToDrawio } from "./format/drawio";
 import { inspectPen } from "./format/pen-inspect";
-import { renderCanvas, fitCanvas as fitCanvasView } from "./components/canvas";
+import { renderCanvas, fitCanvas as fitCanvasView, zoomCanvasAt } from "./components/canvas";
 import { renderInspector, renderJson } from "./components/inspector";
 import { renderSidebar } from "./components/sidebar";
 import { wireToolbar } from "./components/toolbar";
@@ -27,6 +27,7 @@ const actions = {
   undo,
   redo,
   fitCanvas,
+  zoomAt,
 };
 
 wireToolbar({ dom, store, actions });
@@ -98,6 +99,7 @@ async function openJson(event) {
   try {
     const parsed = JSON.parse(await file.text());
     commit(() => store.importSnapshot(parsed), `Imported ${file.name}`);
+    requestAnimationFrame(fitCanvas);
   } catch (error) {
     writeReport(dom, { status: "error", error: error.message });
     store.setInspectorTab("report");
@@ -113,6 +115,7 @@ async function importDrawio(event) {
   try {
     const result = drawioToTopoBoard(await file.text(), { fileName: file.name });
     commit(() => store.importSnapshot(result.snapshot), `Imported ${file.name}`);
+    requestAnimationFrame(fitCanvas);
     writeReport(dom, { status: "ok", conversion: result.report });
     store.setInspectorTab("report");
     setInspectorTab("report");
@@ -144,6 +147,7 @@ function applyJson() {
   try {
     const parsed = JSON.parse(dom.snapshotInput.value);
     commit(() => store.importSnapshot(parsed), "JSON applied");
+    requestAnimationFrame(fitCanvas);
   } catch (error) {
     writeReport(dom, { status: "error", error: error.message });
     store.setInspectorTab("report");
@@ -153,6 +157,12 @@ function applyJson() {
 
 function fitCanvas() {
   fitCanvasView(dom, store.state);
+  renderCanvasOnly();
+}
+
+function zoomAt(point, zoom) {
+  zoomCanvasAt(dom, store.state, point, zoom);
+  renderCanvasOnly();
 }
 
 function undo() {

@@ -1,6 +1,41 @@
 # Version Log
 
-Current version: `0.0.16`
+Current version: `0.0.17`
+
+## 0.0.17 - 2026-05-30
+
+Scope: replace scroll-based canvas navigation with a shared pan/zoom viewport
+for both Design and Preview, fit the current diagram into the visible canvas by
+default, add right-button canvas panning, add Command/Ctrl-wheel zooming, hide
+canvas scrollbars, and make Preview strictly read-only for node and edge
+editing.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/App.tsx`
+- `src/components/canvas.tsx`
+- `src/components/edges/edge-view.tsx`
+- `src/components/nodes/node-view.tsx`
+- `src/components/toolbar.tsx`
+- `src/lib/dom.ts`
+- `src/store/app-store.ts`
+- `src/index.css`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.17`.
+- Browser smoke confirms Design and Preview use the same fit-to-view canvas,
+  canvas scrollbars are hidden, right-button panning and Command-wheel zooming
+  work, Preview node dragging is blocked, and no relevant console errors occur.
 
 ## 0.0.16 - 2026-05-30
 

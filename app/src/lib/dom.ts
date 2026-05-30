@@ -37,10 +37,13 @@ export function setInspectorTab(tab) {
 }
 
 export function updateToolbarButtons(state) {
-  document.querySelector("#undoBtn").disabled = state.history.length === 0;
-  document.querySelector("#redoBtn").disabled = state.future.length === 0;
-  document.querySelector("#duplicateBtn").disabled = !state.selectedNodeId;
-  document.querySelector("#deleteBtn").disabled = !state.selectedNodeId && !state.selectedEdgeId;
+  const isPreview = state.viewMode === "preview";
+  document.querySelector("#undoBtn").disabled = isPreview || state.history.length === 0;
+  document.querySelector("#redoBtn").disabled = isPreview || state.future.length === 0;
+  document.querySelector("#duplicateBtn").disabled = isPreview || !state.selectedNodeId;
+  document.querySelector("#deleteBtn").disabled = isPreview || (!state.selectedNodeId && !state.selectedEdgeId);
+  document.querySelector("#selectModeBtn").disabled = isPreview;
+  document.querySelector("#connectModeBtn").disabled = isPreview;
   document.querySelector("#selectModeBtn").classList.toggle("is-active", state.mode === "select");
   document.querySelector("#connectModeBtn").classList.toggle("is-active", state.mode === "connect");
   document.querySelector("#designViewBtn").classList.toggle("is-active", state.viewMode === "design");

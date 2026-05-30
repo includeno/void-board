@@ -33,6 +33,7 @@ export function renderEdges({ dom, store, renderAll }) {
     `;
   }).join("");
   dom.edgeLayer.innerHTML = marker + paths;
+  if (state.viewMode === "preview") return;
   dom.edgeLayer.querySelectorAll("[data-edge-id]").forEach((element) => {
     element.addEventListener("click", (event) => {
       event.stopPropagation();
