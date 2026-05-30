@@ -106,7 +106,7 @@ h2 {
 
 .workspace {
   display: grid;
-  grid-template-columns: 270px minmax(480px, 1fr) 310px;
+  grid-template-columns: 310px minmax(480px, 1fr) 390px;
   gap: 10px;
   min-height: 0;
   padding: 10px;
@@ -608,7 +608,7 @@ input[type="file"] {
 .block-picker {
   display: grid;
   gap: 6px;
-  max-height: 210px;
+  max-height: 180px;
   overflow: auto;
   padding-right: 2px;
 }
@@ -619,6 +619,30 @@ input[type="file"] {
 
 .block-picker-card.is-selected {
   box-shadow: inset 3px 0 0 var(--blue);
+}
+
+.custom-block-editor {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.custom-block-fields {
+  display: grid;
+  gap: 7px;
+}
+
+.custom-block-fields input {
+  width: 100%;
+  min-height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: #ffffff;
+  color: var(--text);
 }
 
 .swatches {
@@ -632,6 +656,27 @@ input[type="file"] {
   min-height: 24px;
   padding: 0;
   border-radius: 6px;
+}
+
+.color-control {
+  gap: 8px;
+}
+
+.color-editor {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.color-editor input[type="color"] {
+  width: 38px;
+  min-height: 32px;
+  padding: 2px;
+}
+
+.color-editor button {
+  min-height: 32px;
 }
 
 .empty-state {

@@ -1,5 +1,5 @@
 import { labelForNode } from "../../format/core";
-import { resolveBlock } from "../../blocks/registry";
+import { normalizeColor, resolveBlock } from "../../blocks/registry";
 import { iconSvg } from "../../blocks/icons";
 import { escapeAttr, escapeHtml } from "../../lib/template";
 
@@ -11,11 +11,12 @@ export function renderNodes({ dom, store, commit, renderAll, renderDragFrame, up
     const data = node.data || {};
     const selected = node.id === state.selectedNodeId ? "is-selected" : "";
     const connectSource = node.id === state.connectSourceId ? "is-connect-source" : "";
+    const typeClass = classNameForType(node.type);
     const fill = nodeFill(state.snapshot, node);
     const stroke = nodeStroke(state.snapshot, node);
     const color = node.type === "code" ? "#f8fafc" : "#172033";
     return `
-      <div class="diagram-node type-${node.type} ${selected} ${connectSource}" data-node-id="${escapeAttr(node.id)}" data-shape="${escapeAttr(data.shape || "")}" style="left:${node.position.x}px;top:${node.position.y}px;width:${node.width}px;height:${node.height}px;background:${fill};border-color:${stroke};color:${color}">
+      <div class="diagram-node type-${typeClass} ${selected} ${connectSource}" data-node-id="${escapeAttr(node.id)}" data-shape="${escapeAttr(data.shape || "")}" style="left:${node.position.x}px;top:${node.position.y}px;width:${node.width}px;height:${node.height}px;background:${fill};border-color:${stroke};color:${color}">
         ${node.type === "text" ? "" : `<span class="node-icon">${iconSvg(data.blockId || node.type)}</span>`}
         <span>
           <span class="node-title">${escapeHtml(labelForNode(node))}</span>
@@ -36,7 +37,7 @@ export function renderNodes({ dom, store, commit, renderAll, renderDragFrame, up
 
 export function nodeStroke(snapshot, node) {
   if (node.type === "text") return "transparent";
-  return node.data?.strokeColor || node.style?.borderColor || resolveBlock(snapshot, node.data?.blockId)?.accent || "#2463a6";
+  return normalizeColor(node.data?.strokeColor || node.style?.borderColor, resolveBlock(snapshot, node.data?.blockId)?.accent || "#2463a6");
 }
 
 function startNodePointer({ event, id, store, renderAll, renderDragFrame, updateStatus }) {
@@ -95,5 +96,9 @@ function subtitleFor(snapshot, node) {
 function nodeFill(snapshot, node) {
   if (node.type === "code") return "#172033";
   if (node.type === "text") return "transparent";
-  return node.data?.fillColor || node.style?.backgroundColor || resolveBlock(snapshot, node.data?.blockId)?.fill || "#e8f2ff";
+  return normalizeColor(node.data?.fillColor || node.style?.backgroundColor, resolveBlock(snapshot, node.data?.blockId)?.fill || "#e8f2ff");
+}
+
+function classNameForType(type) {
+  return String(type || "shape").toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "shape";
 }

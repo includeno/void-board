@@ -1,6 +1,41 @@
 # Version Log
 
-Current version: `0.0.7`
+Current version: `0.0.8`
+
+## 0.0.8 - 2026-05-30
+
+Scope: make the Inspector type, block, fill, and stroke controls fully
+customizable instead of limited to fixed presets.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/netviz-format.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/blocks/registry.ts`
+- `src/components/edges/edge-view.tsx`
+- `src/components/inspector.tsx`
+- `src/components/nodes/node-view.tsx`
+- `src/components/sidebar.tsx`
+- `src/format/core.ts`
+- `src/format/drawio.ts`
+- `src/index.css`
+- `src/store/app-store.ts`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes unit, CLI, and MCP checks.
+- `bun run build` emits the production `dist/` bundle.
+- `bun ./bin/netviz-format.ts version` prints `0.0.8`.
+- Browser smoke on `http://127.0.0.1:8788/?v=0.0.8-final` confirmed Sidebar
+  custom blocks expose custom id/fill/stroke text inputs, and a selected
+  node can use custom type `partner-provider`, create and apply custom block
+  `partner-provider`, persist custom fill `hsl(210 80% 92%)`, persist custom
+  stroke `rgb(10 20 30)`, and show the created block in the picker.
 
 ## 0.0.7 - 2026-05-30
 

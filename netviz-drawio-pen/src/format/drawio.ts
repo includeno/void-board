@@ -175,6 +175,7 @@ function cellToNode(cell, report) {
   const id = decodeXml(cell.attrs.id || `node-${Math.random().toString(16).slice(2)}`);
   const metadataType = decodeXml(cell.attrs.netvizType || "");
   const metadata = parseMetadata(cell.attrs.netvizData);
+  const metadataBlockId = stringOrEmpty(cell.attrs.netvizBlockId) || stringOrEmpty(metadata?.data?.blockId);
   const inferred = inferNodeType(style, label, metadataType);
 
   if (inferred.warning) addWarning(report, "NODE_TYPE_INFERRED", inferred.warning, id);
@@ -192,8 +193,8 @@ function cellToNode(cell, report) {
     data: {
       ...(isObject(metadata?.data) ? metadata.data : {}),
       label,
-      blockId: inferred.blockId,
-      shape: inferred.shape,
+      blockId: inferred.blockId || metadataBlockId,
+      shape: inferred.shape || metadata?.data?.shape,
       rawDrawioStyle: cell.attrs.style || "",
     },
     style: {
@@ -207,7 +208,7 @@ function cellToNode(cell, report) {
 }
 
 function inferNodeType(style, label, metadataType) {
-  if (metadataType === "infra" || metadataType === "text" || metadataType === "image" || metadataType === "shape") {
+  if (metadataType) {
     return {
       type: metadataType,
       blockId: metadataType === "infra" ? "server" : undefined,
@@ -286,7 +287,7 @@ function parseMetadata(value) {
 function colorFrom(...values) {
   for (const value of values) {
     const candidate = stringOrEmpty(value);
-    if (/^#[0-9a-f]{3,8}$/i.test(candidate) || candidate === "none") return candidate;
+    if (candidate && !/[;"'{}<>]/.test(candidate)) return candidate;
   }
   return "#f8fafc";
 }

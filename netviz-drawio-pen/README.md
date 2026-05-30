@@ -8,7 +8,7 @@ conversion primitives through a browser page, a CLI, and an MCP server.
 
 ## Version
 
-Current release: `0.0.7`
+Current release: `0.0.8`
 
 Version history and release rules are tracked in `docs/version.md`.
 
@@ -33,6 +33,10 @@ export `.drawio`, import uncompressed `.drawio`, and inspect `.pen` files.
 Blocks are resolved through `src/blocks/registry.ts`, so the sidebar palette,
 inspector picker, node renderer, and custom block persistence all share the
 same extensible block model.
+
+The Inspector supports arbitrary node type strings, custom block id/label/
+subtitle/color definitions, and free-form CSS color values in addition to the
+quick preset buttons.
 
 Build and preview the production bundle:
 

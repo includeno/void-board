@@ -59,11 +59,7 @@ export function normalizeSnapshot(input, options = {}) {
     }
     nodeIds.add(id);
 
-    const requestedType = stringOrEmpty(node?.type);
-    const type = NODE_TYPES.has(requestedType) ? requestedType : "shape";
-    if (requestedType && type !== requestedType) {
-      addWarning(report, "NODE_TYPE_FALLBACK", `Unsupported node type '${requestedType}' became shape.`, id);
-    }
+    const type = stringOrEmpty(node?.type) || "shape";
 
     const [fallbackWidth, fallbackHeight] = DEFAULT_SIZE_BY_TYPE[type] ?? DEFAULT_SIZE_BY_TYPE.shape;
     const style = isObject(node?.style) ? { ...node.style } : {};
@@ -148,8 +144,8 @@ export function validateSnapshot(input) {
     if (nodeIds.has(id)) errors.push({ code: "NODE_ID_DUPLICATE", message: `Duplicate node id '${id}'.`, objectId: id });
     nodeIds.add(id);
 
-    if (!NODE_TYPES.has(stringOrEmpty(node.type))) {
-      errors.push({ code: "NODE_TYPE_INVALID", message: `Node '${id}' has an unsupported type.`, objectId: id });
+    if (!stringOrEmpty(node.type)) {
+      errors.push({ code: "NODE_TYPE_MISSING", message: `Node '${id}' must have a type.`, objectId: id });
     }
     if (!Number.isFinite(node.position?.x) || !Number.isFinite(node.position?.y)) {
       errors.push({ code: "NODE_POSITION_INVALID", message: `Node '${id}' position must be finite.`, objectId: id });

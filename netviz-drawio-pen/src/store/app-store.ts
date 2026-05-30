@@ -1,4 +1,4 @@
-import { normalizeSnapshot, labelForNode } from "../format/core";
+import { NODE_TYPES, normalizeSnapshot, labelForNode } from "../format/core";
 import { sampleSnapshot } from "../data/sample";
 import { createCustomBlock, resolveBlock } from "../blocks/registry";
 
@@ -149,22 +149,15 @@ export function createStore() {
       const node = state.snapshot.nodes.find((item) => item.id === state.selectedNodeId);
       if (!node) return;
       const block = resolveBlock(state.snapshot, blockId);
-      const oldBlock = resolveBlock(state.snapshot, node.data?.blockId);
-      const currentLabel = labelForNode(node);
-      const shouldAdoptLabel = !currentLabel || currentLabel === oldBlock.label || currentLabel === node.data?.blockId;
-      node.type = "infra";
-      node.data = {
-        ...node.data,
-        blockId: block.id,
-        label: shouldAdoptLabel ? block.label : currentLabel,
-        fillColor: block.fill,
-        strokeColor: block.accent,
-      };
-      node.style = {
-        ...node.style,
-        backgroundColor: block.fill,
-        borderColor: block.accent,
-      };
+      applyBlockToNode(state, node, block);
+    },
+    createAndApplyBlockToSelected(input) {
+      const node = state.snapshot.nodes.find((item) => item.id === state.selectedNodeId);
+      if (!node) return null;
+      const block = createCustomBlock(state.snapshot, input);
+      state.snapshot.customBlocks = [...(state.snapshot.customBlocks || []), block];
+      applyBlockToNode(state, node, block);
+      return block;
     },
     moveSelectedLayer(direction) {
       const index = state.snapshot.nodes.findIndex((node) => node.id === state.selectedNodeId);
@@ -211,6 +204,25 @@ export function createStore() {
       state.connectSourceId = "";
       return true;
     },
+  };
+}
+
+function applyBlockToNode(state, node, block) {
+  const oldBlock = resolveBlock(state.snapshot, node.data?.blockId);
+  const currentLabel = labelForNode(node);
+  const shouldAdoptLabel = !currentLabel || currentLabel === oldBlock.label || currentLabel === node.data?.blockId;
+  if (!node.type || NODE_TYPES.has(node.type)) node.type = "infra";
+  node.data = {
+    ...node.data,
+    blockId: block.id,
+    label: shouldAdoptLabel ? block.label : currentLabel,
+    fillColor: block.fill,
+    strokeColor: block.accent,
+  };
+  node.style = {
+    ...node.style,
+    backgroundColor: block.fill,
+    borderColor: block.accent,
   };
 }
 

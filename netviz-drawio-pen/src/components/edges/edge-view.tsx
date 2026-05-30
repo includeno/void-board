@@ -1,3 +1,4 @@
+import { normalizeColor } from "../../blocks/registry";
 import { escapeAttr, escapeHtml } from "../../lib/template";
 
 export function renderEdges({ dom, store, renderAll }) {
@@ -23,7 +24,7 @@ export function renderEdges({ dom, store, renderAll }) {
     const midX = (sx + tx) / 2;
     const midY = (sy + ty) / 2 - 10;
     const selected = edge.id === state.selectedEdgeId ? "is-selected" : "";
-    const stroke = edge.data?.strokeColor || edge.style?.strokeColor || "#44546a";
+    const stroke = normalizeColor(edge.data?.strokeColor || edge.style?.strokeColor, "#44546a");
     const label = edge.data?.label || "";
     return `
       <path class="edge-hit ${selected}" data-edge-id="${escapeAttr(edge.id)}" d="${path}"></path>

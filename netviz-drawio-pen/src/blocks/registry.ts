@@ -48,14 +48,14 @@ export function blockExists(snapshot, blockId) {
 }
 
 export function createCustomBlock(snapshot, input) {
-  const label = clean(input.label) || "Custom Block";
-  const baseId = slugify(input.id || label) || "custom-block";
+  const label = clean(input?.label) || "Custom Block";
+  const baseId = slugify(input?.id || label) || "custom-block";
   const block = {
     id: uniqueBlockId(snapshot, baseId),
     label,
-    subtitle: clean(input.subtitle) || "Custom",
-    accent: normalizeColor(input.accent, "#475569"),
-    fill: normalizeColor(input.fill, "#f8fafc"),
+    subtitle: clean(input?.subtitle) || "Custom",
+    accent: normalizeColor(input?.accent, "#475569"),
+    fill: normalizeColor(input?.fill, "#f8fafc"),
     builtin: false,
   };
   return block;
@@ -95,7 +95,15 @@ function clean(value) {
   return String(value || "").trim();
 }
 
-function normalizeColor(value, fallback) {
+export function normalizeColor(value, fallback) {
   const color = clean(value);
-  return /^#[0-9a-f]{3,8}$/i.test(color) ? color : fallback;
+  if (!color) return fallback;
+  if (/[;"'{}<>]/.test(color)) return fallback;
+  if (globalThis.CSS?.supports?.("color", color)) return color;
+  const safeColor =
+    /^#[0-9a-f]{3,8}$/i.test(color) ||
+    /^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([a-z0-9#%.,/ +*-]+\)$/i.test(color) ||
+    /^var\(--[a-z0-9_-]+(?:,\s*[a-z0-9#%.,/ +*-]+)?\)$/i.test(color) ||
+    /^[a-z]+$/i.test(color);
+  return safeColor ? color : fallback;
 }

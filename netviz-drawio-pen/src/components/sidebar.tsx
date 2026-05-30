@@ -31,11 +31,12 @@ function renderPalette({ dom, store, commit }) {
       <details class="custom-block-panel">
         <summary>New custom block</summary>
         <div class="custom-block-grid">
+          <input id="customBlockId" placeholder="ID, e.g. redis-cache" />
           <input id="customBlockLabel" placeholder="Label, e.g. Redis Cache" />
           <input id="customBlockSubtitle" placeholder="Subtitle, e.g. In-memory cache" />
           <div class="inline-colors">
-            <label>Fill <input id="customBlockFill" type="color" value="#f8fafc" /></label>
-            <label>Stroke <input id="customBlockAccent" type="color" value="#475569" /></label>
+            <label>Fill <input id="customBlockFill" spellcheck="false" value="#f8fafc" /></label>
+            <label>Stroke <input id="customBlockAccent" spellcheck="false" value="#475569" /></label>
           </div>
           <button id="addCustomBlockBtn" type="button">Add Block</button>
         </div>
@@ -47,6 +48,7 @@ function renderPalette({ dom, store, commit }) {
   });
   dom.blocksPane.querySelector("#addCustomBlockBtn")?.addEventListener("click", () => {
     commit(() => store.addCustomBlock({
+      id: dom.blocksPane.querySelector("#customBlockId")?.value,
       label: dom.blocksPane.querySelector("#customBlockLabel")?.value,
       subtitle: dom.blocksPane.querySelector("#customBlockSubtitle")?.value,
       fill: dom.blocksPane.querySelector("#customBlockFill")?.value,
