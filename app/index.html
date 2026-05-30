@@ -14,32 +14,74 @@
           <p>Architecture diagram editor with draw.io and .pen tools</p>
         </div>
         <nav class="toolbar" aria-label="Editor commands">
-          <button id="undoBtn" type="button" title="Undo">↶</button>
-          <button id="redoBtn" type="button" title="Redo">↷</button>
-          <button id="duplicateBtn" type="button" title="Duplicate selected">⧉</button>
-          <button id="deleteBtn" type="button" title="Delete selected">⌫</button>
-          <span class="divider"></span>
-          <button id="selectModeBtn" class="is-active" type="button" title="Select and move">Select</button>
-          <button id="connectModeBtn" type="button" title="Connect nodes">Connect</button>
-          <button id="fitBtn" type="button" title="Fit canvas">Fit</button>
-          <span class="divider"></span>
-          <button id="validateBtn" type="button" title="Validate snapshot">Validate</button>
-          <label class="file-button" title="Open TopoBoard JSON">
-            JSON
-            <input id="jsonFile" type="file" accept=".json,application/json" />
-          </label>
-          <label class="file-button" title="Import draw.io XML">
-            .drawio
-            <input id="drawioFile" type="file" accept=".drawio,.xml,text/xml" />
-          </label>
-          <label class="file-button" title="Inspect Pencil .pen">
-            .pen
-            <input id="penFile" type="file" accept=".pen,application/octet-stream" />
-          </label>
-          <button id="downloadJsonBtn" type="button" title="Save TopoBoard JSON">Save JSON</button>
-          <button id="exportDrawioBtn" type="button" title="Export draw.io XML">Export .drawio</button>
+          <div class="toolbar-cluster compact-cluster" aria-label="History">
+            <span class="cluster-label">History</span>
+            <button id="undoBtn" class="icon-button" type="button" title="Undo last change" aria-label="Undo last change"><span aria-hidden="true">↶</span></button>
+            <button id="redoBtn" class="icon-button" type="button" title="Redo last change" aria-label="Redo last change"><span aria-hidden="true">↷</span></button>
+          </div>
+          <div class="toolbar-cluster compact-cluster" aria-label="Edit selection">
+            <span class="cluster-label">Edit</span>
+            <button id="duplicateBtn" class="icon-button" type="button" title="Duplicate selected node" aria-label="Duplicate selected node"><span aria-hidden="true">⧉</span></button>
+            <button id="deleteBtn" class="icon-button danger-action" type="button" title="Delete selected node or edge" aria-label="Delete selected node or edge"><span aria-hidden="true">⌫</span></button>
+          </div>
+          <div class="toolbar-cluster mode-cluster" aria-label="Work mode">
+            <span class="cluster-label">Mode</span>
+            <button id="selectModeBtn" class="command-button is-active" type="button" title="Select and move nodes">
+              <span class="command-icon" aria-hidden="true">⌁</span>
+              <span class="command-copy"><strong>Select</strong><small>Move nodes</small></span>
+            </button>
+            <button id="connectModeBtn" class="command-button" type="button" title="Connect nodes with an edge">
+              <span class="command-icon" aria-hidden="true">⛓</span>
+              <span class="command-copy"><strong>Connect</strong><small>Draw edge</small></span>
+            </button>
+          </div>
+          <div class="toolbar-cluster compact-cluster" aria-label="View">
+            <span class="cluster-label">View</span>
+            <button id="fitBtn" class="command-button slim-command" type="button" title="Fit the canvas into view">
+              <span class="command-icon" aria-hidden="true">⛶</span>
+              <span class="command-copy"><strong>Fit</strong></span>
+            </button>
+          </div>
+          <div class="toolbar-cluster compact-cluster" aria-label="Validation">
+            <span class="cluster-label">Check</span>
+            <button id="validateBtn" class="command-button slim-command" type="button" title="Validate the current TopoBoard snapshot">
+              <span class="command-icon" aria-hidden="true">✓</span>
+              <span class="command-copy"><strong>Validate</strong></span>
+            </button>
+          </div>
+          <details class="toolbar-menu">
+            <summary class="menu-trigger" title="Import, inspect, save, and export files">
+              <span class="command-icon" aria-hidden="true">▤</span>
+              <span class="command-copy"><strong>Files</strong><small>Import / export</small></span>
+            </summary>
+            <div class="menu-panel">
+              <label class="menu-item" title="Open a TopoBoard JSON snapshot">
+                <span class="menu-icon" aria-hidden="true">{ }</span>
+                <span><strong>Open JSON</strong><small>Load a TopoBoard snapshot</small></span>
+                <input id="jsonFile" type="file" accept=".json,application/json" />
+              </label>
+              <label class="menu-item" title="Import uncompressed draw.io XML">
+                <span class="menu-icon" aria-hidden="true">↧</span>
+                <span><strong>Import .drawio</strong><small>Convert XML into editable nodes</small></span>
+                <input id="drawioFile" type="file" accept=".drawio,.xml,text/xml" />
+              </label>
+              <label class="menu-item" title="Inspect a Pencil .pen file">
+                <span class="menu-icon" aria-hidden="true">⌕</span>
+                <span><strong>Inspect .pen</strong><small>Report format support depth</small></span>
+                <input id="penFile" type="file" accept=".pen,application/octet-stream" />
+              </label>
+              <button id="downloadJsonBtn" class="menu-item" type="button" title="Save the current TopoBoard JSON snapshot">
+                <span class="menu-icon" aria-hidden="true">⇩</span>
+                <span><strong>Save JSON</strong><small>Download the source snapshot</small></span>
+              </button>
+              <button id="exportDrawioBtn" class="menu-item" type="button" title="Export uncompressed draw.io XML">
+                <span class="menu-icon" aria-hidden="true">⇢</span>
+                <span><strong>Export .drawio</strong><small>Open in diagrams.net</small></span>
+              </button>
+            </div>
+          </details>
         </nav>
-        <div class="version">0.0.14</div>
+        <div class="version">0.0.15</div>
       </header>
 
       <section class="workspace" aria-label="TopoBoard architecture editor">

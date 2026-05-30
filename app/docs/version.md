@@ -1,6 +1,33 @@
 # Version Log
 
-Current version: `0.0.14`
+Current version: `0.0.15`
+
+## 0.0.15 - 2026-05-30
+
+Scope: improve the Web chrome controls by replacing the flat top toolbar with
+clear grouped command buttons, adding a file actions menu panel, and restyling
+buttons, tabs, and menu panels with the darker reference treatment while
+leaving canvas and diagram behavior unchanged.
+
+Changed files:
+
+- `README.md`
+- `package.json`
+- `index.html`
+- `bin/topoboard.ts`
+- `mcp/server.ts`
+- `docs/version.md`
+- `src/index.css`
+- `tests/run-tests.ts`
+
+Verification:
+
+- `bun run test` passes and reports source coverage above the 95% gate.
+- `bun run build` emits the production `dist/` bundle.
+- `bun run cli version` prints `0.0.15`.
+- Browser smoke on `http://127.0.0.1:8789/?v=0.0.15-final` confirms the
+  grouped toolbar, file menu, version badge, sample canvas rendering, and no
+  relevant console errors.
 
 ## 0.0.14 - 2026-05-30
 
